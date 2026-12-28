@@ -22,7 +22,8 @@
     "db:migrate": "npm run db:migrate -w @payroll/api",
     "db:deploy": "npm run db:deploy -w @payroll/api",
     "db:seed": "npm run db:seed -w @payroll/api",
-    "db:test-data": "npm run db:test-data -w @payroll/api --"
+    "db:test-data": "npm run db:test-data -w @payroll/api --",
+    "test:golden": "vitest run --config vitest.golden.config.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

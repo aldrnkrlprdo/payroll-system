@@ -1,0 +1,165 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 1,
+    "statementNo": "SOA-2026-0001",
+    "status": "ISSUED",
+    "client": {
+      "id": 1,
+      "code": "DEMO",
+      "name": "Demo Client (test data)",
+      "paymentTermsDays": 30
+    },
+    "detachment": {
+      "id": 1,
+      "name": "DEMO POST MAKATI",
+      "buCode": "D001"
+    },
+    "period": {
+      "id": 1,
+      "code": "2026-09-A",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-15",
+      "status": "LOCKED"
+    },
+    "statementDate": "2026-09-15",
+    "dueDate": "2026-10-15",
+    "wagesTotal": "46193.00",
+    "agencyFeeTotal": "4620.42",
+    "vatRate": "0.1200",
+    "vatAmount": "554.45",
+    "adjustments": "0.00",
+    "deductions": [],
+    "deductionsTotal": "0.00",
+    "addOns": [],
+    "totalAmount": "51367.87",
+    "paid": "0.00",
+    "balance": "51367.87",
+    "issuedAt": "<datetime>",
+    "guards": [
+      {
+        "employeeId": 3,
+        "employeeNo": "DEMO-003",
+        "name": "CRUZ, PEDRO",
+        "position": "Security Guard",
+        "lines": [
+          {
+            "id": 4,
+            "category": "RWD",
+            "rendered": "52.00",
+            "confirmed": "52.00",
+            "wageRate": "86.88",
+            "agencyFeeRate": "8.69",
+            "wages": "4517.76",
+            "agencyFee": "451.88",
+            "payrollRate": "86.88"
+          },
+          {
+            "id": 5,
+            "category": "RWN",
+            "rendered": "52.00",
+            "confirmed": "52.00",
+            "wageRate": "95.57",
+            "agencyFeeRate": "9.56",
+            "wages": "4969.64",
+            "agencyFee": "497.12",
+            "payrollRate": "95.56"
+          },
+          {
+            "id": 6,
+            "category": "RWN_OT",
+            "rendered": "52.00",
+            "confirmed": "52.00",
+            "wageRate": "119.45",
+            "agencyFeeRate": "11.95",
+            "wages": "6211.40",
+            "agencyFee": "621.40",
+            "payrollRate": "119.45"
+          }
+        ]
+      },
+      {
+        "employeeId": 2,
+        "employeeNo": "DEMO-002",
+        "name": "REYES, MARIA",
+        "position": "Lady Guard",
+        "lines": [
+          {
+            "id": 3,
+            "category": "RWD",
+            "rendered": "104.00",
+            "confirmed": "104.00",
+            "wageRate": "86.88",
+            "agencyFeeRate": "8.69",
+            "wages": "9035.52",
+            "agencyFee": "903.76",
+            "payrollRate": "86.88"
+          }
+        ]
+      },
+      {
+        "employeeId": 1,
+        "employeeNo": "DEMO-001",
+        "name": "SANTOS, JUAN",
+        "position": "Security Guard",
+        "lines": [
+          {
+            "id": 1,
+            "category": "RWD",
+            "rendered": "104.00",
+            "confirmed": "104.00",
+            "wageRate": "86.88",
+            "agencyFeeRate": "8.69",
+            "wages": "9035.52",
+            "agencyFee": "903.76",
+            "payrollRate": "86.88"
+          },
+          {
+            "id": 2,
+            "category": "RWD_OT",
+            "rendered": "52.00",
+            "confirmed": "52.00",
+            "wageRate": "108.59",
+            "agencyFeeRate": "10.86",
+            "wages": "5646.68",
+            "agencyFee": "564.72",
+            "payrollRate": "108.59"
+          }
+        ]
+      },
+      {
+        "employeeId": 5,
+        "employeeNo": "DEMO-005",
+        "name": "VILLANUEVA, RAMON",
+        "position": "Officer-in-Charge",
+        "lines": [
+          {
+            "id": 7,
+            "category": "RWD",
+            "rendered": "58.00",
+            "confirmed": "58.00",
+            "wageRate": "86.88",
+            "agencyFeeRate": "8.69",
+            "wages": "5039.04",
+            "agencyFee": "504.02",
+            "payrollRate": "86.88"
+          },
+          {
+            "id": 8,
+            "category": "RWD_OT",
+            "rendered": "16.00",
+            "confirmed": "16.00",
+            "wageRate": "108.59",
+            "agencyFeeRate": "10.86",
+            "wages": "1737.44",
+            "agencyFee": "173.76",
+            "payrollRate": "108.59"
+          }
+        ]
+      }
+    ]
+  }
+}

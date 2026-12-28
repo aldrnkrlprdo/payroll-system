@@ -1,0 +1,152 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"Employee list 2026-12-01.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "Employees",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "EMPLOYEE LIST — as of 2026-12-01"
+        ],
+        [
+          "All statuses · All clients · All detachments"
+        ],
+        [
+          "Highlighted: license expired (red) or expiring within 3 months (yellow)"
+        ],
+        [
+          "No.",
+          "Employee ID",
+          "Name",
+          "Position",
+          "Client",
+          "Detachment",
+          "Date hired",
+          "Status",
+          "Marital status",
+          "License No.",
+          "License expiry",
+          "License"
+        ],
+        [
+          1,
+          "DEMO-007",
+          "BAUTISTA, LIZA",
+          "Lady Guard",
+          "DEMO",
+          "DEMO POST PASIG",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ],
+        [
+          2,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          "Security Guard",
+          "DEMO",
+          "DEMO POST MAKATI",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ],
+        [
+          3,
+          "DEMO-004",
+          "GARCIA, ANA",
+          "Lady Guard",
+          "DEMO",
+          "DEMO POST MAKATI",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ],
+        [
+          4,
+          "DEMO-006",
+          "MENDOZA, CARLO",
+          "Security Guard",
+          "DEMO",
+          "DEMO POST PASIG",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ],
+        [
+          5,
+          "DEMO-008",
+          "NAVARRO, JOSE",
+          "Shift-in-Charge",
+          "DEMO",
+          "DEMO POST PASIG",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ],
+        [
+          6,
+          "DEMO-002",
+          "REYES, MARIA",
+          "Lady Guard",
+          "DEMO",
+          "DEMO POST MAKATI",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ],
+        [
+          7,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          "Security Guard",
+          "DEMO",
+          "DEMO POST MAKATI",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ],
+        [
+          8,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          "Officer-in-Charge",
+          "DEMO",
+          "DEMO POST MAKATI",
+          "<datetime>",
+          "Active",
+          "",
+          "",
+          null,
+          ""
+        ]
+      ]
+    }
+  ]
+}

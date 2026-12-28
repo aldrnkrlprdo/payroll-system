@@ -1,0 +1,43 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "runStatus": "DRAFT",
+    "creditDate": "2026-09-25",
+    "missingSettings": [
+      "the BOC company code",
+      "the BOC mother account"
+    ],
+    "fileName": null,
+    "count": 0,
+    "total": "0.00",
+    "skipped": [
+      {
+        "employeeNo": "DEMO-003",
+        "name": "CRUZ, PEDRO",
+        "netPay": "14720.69",
+        "reason": "No bank account"
+      },
+      {
+        "employeeNo": "DEMO-002",
+        "name": "REYES, MARIA",
+        "netPay": "7957.37",
+        "reason": "No bank account"
+      },
+      {
+        "employeeNo": "DEMO-001",
+        "name": "SANTOS, JUAN",
+        "netPay": "14104.25",
+        "reason": "No bank account"
+      },
+      {
+        "employeeNo": "DEMO-005",
+        "name": "VILLANUEVA, RAMON",
+        "netPay": "16415.13",
+        "reason": "No bank account"
+      }
+    ]
+  }
+}

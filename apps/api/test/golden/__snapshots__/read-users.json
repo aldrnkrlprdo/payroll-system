@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 1,
+      "username": "admin",
+      "fullName": "System Administrator",
+      "role": "ADMIN",
+      "isActive": true,
+      "lastLoginAt": "<datetime>",
+      "createdAt": "<datetime>",
+      "employeeId": null,
+      "employee": null
+    }
+  ]
+}

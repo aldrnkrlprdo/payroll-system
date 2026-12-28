@@ -1,0 +1,25 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "rates": [
+      {
+        "rateType": "AREA_MINIMUM",
+        "dailyRate": null,
+        "monthlyRate": null,
+        "effectiveFrom": "2025-03-01",
+        "effectiveTo": null
+      }
+    ],
+    "assignments": [
+      {
+        "detachment": "DEMO POST MAKATI",
+        "client": "DEMO",
+        "startDate": "2025-03-01",
+        "endDate": null
+      }
+    ]
+  }
+}

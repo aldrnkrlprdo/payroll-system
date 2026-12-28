@@ -1,0 +1,41 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "user": {
+      "id": 1,
+      "username": "admin",
+      "fullName": "System Administrator",
+      "role": "ADMIN",
+      "employeeId": null
+    },
+    "permissions": [
+      "users.manage",
+      "govTables.manage",
+      "settings.manage",
+      "periods.reopen",
+      "employees.read",
+      "employees.write",
+      "employees.readSensitive",
+      "clients.read",
+      "clients.write",
+      "dtr.upload",
+      "dtr.approve",
+      "expenses.file",
+      "expenses.approve",
+      "payroll.compute",
+      "periods.lockFinalize",
+      "billing.manage",
+      "payments.manage",
+      "reports.read",
+      "reports.export"
+    ],
+    "noDtr": false,
+    "dtr": {
+      "upload": "ALL",
+      "review": "ALL"
+    }
+  }
+}

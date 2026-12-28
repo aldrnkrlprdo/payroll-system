@@ -1,0 +1,195 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "positions": [
+      {
+        "id": 8,
+        "code": "ADMIN_MANAGER",
+        "name": "Admin Manager",
+        "isActive": true
+      },
+      {
+        "id": 7,
+        "code": "BODY_GUARD",
+        "name": "Body Guard",
+        "isActive": true
+      },
+      {
+        "id": 6,
+        "code": "CCTV_OPERATOR",
+        "name": "CCTV Operator",
+        "isActive": true
+      },
+      {
+        "id": 19,
+        "code": "COO",
+        "name": "COO",
+        "isActive": true
+      },
+      {
+        "id": 10,
+        "code": "COMP_BEN_ASSOCIATE",
+        "name": "Compensation & Benefits Associate",
+        "isActive": true
+      },
+      {
+        "id": 22,
+        "code": "CONSULTANT_ACCOUNTING",
+        "name": "Consultant, Accounting",
+        "isActive": true
+      },
+      {
+        "id": 24,
+        "code": "CONSULTANT_HR",
+        "name": "Consultant, Human Resources",
+        "isActive": true
+      },
+      {
+        "id": 23,
+        "code": "CONSULTANT_LEGAL",
+        "name": "Consultant, Legal",
+        "isActive": true
+      },
+      {
+        "id": 1,
+        "code": "CONTRACTUAL",
+        "name": "Contractual",
+        "isActive": true
+      },
+      {
+        "id": 9,
+        "code": "DEPUTY_PSS_TRAINER",
+        "name": "Deputy PSS/Trainer",
+        "isActive": true
+      },
+      {
+        "id": 21,
+        "code": "FINANCE_CONSULTANT",
+        "name": "Finance Consultant",
+        "isActive": true
+      },
+      {
+        "id": 12,
+        "code": "HR_ADMIN_SENIOR_ASSOCIATE",
+        "name": "HR & Admin Senior Associate",
+        "isActive": true
+      },
+      {
+        "id": 3,
+        "code": "LADY_GUARD",
+        "name": "Lady Guard",
+        "isActive": true
+      },
+      {
+        "id": 14,
+        "code": "LIAISON",
+        "name": "Liaison",
+        "isActive": true
+      },
+      {
+        "id": 4,
+        "code": "OIC",
+        "name": "Officer-in-Charge",
+        "isActive": true
+      },
+      {
+        "id": 13,
+        "code": "OPERATIONS_HEAD",
+        "name": "Operations Head",
+        "isActive": true
+      },
+      {
+        "id": 15,
+        "code": "OPERATIONS_MANAGER",
+        "name": "Operations Manager",
+        "isActive": true
+      },
+      {
+        "id": 16,
+        "code": "PAYROLL_MASTER_FINANCE_OFFICER",
+        "name": "Payroll Master & Finance Officer",
+        "isActive": true
+      },
+      {
+        "id": 18,
+        "code": "PAYROLL_BILLING_COLLECTION_ASSOCIATE",
+        "name": "Payroll/Billing & Collection Associate",
+        "isActive": true
+      },
+      {
+        "id": 17,
+        "code": "PROVINCIAL_SECURITY_SUPERVISOR",
+        "name": "Provincial Security Supervisor",
+        "isActive": true
+      },
+      {
+        "id": 2,
+        "code": "SECURITY_GUARD",
+        "name": "Security Guard",
+        "isActive": true
+      },
+      {
+        "id": 5,
+        "code": "SIC",
+        "name": "Shift-in-Charge",
+        "isActive": true
+      },
+      {
+        "id": 11,
+        "code": "TIMEKEEPING_ADMIN_ASSOCIATE",
+        "name": "Timekeeping/Admin Associate",
+        "isActive": true
+      },
+      {
+        "id": 20,
+        "code": "VP_ACCOUNTING_FINANCE",
+        "name": "VP, Accounting & Finance",
+        "isActive": true
+      }
+    ],
+    "detachments": [
+      {
+        "id": 1,
+        "name": "DEMO POST MAKATI",
+        "buCode": "D001",
+        "zenHours": false,
+        "client": {
+          "id": 1,
+          "code": "DEMO",
+          "name": "Demo Client (test data)"
+        },
+        "minimumWage": "695.00",
+        "minimumWageSince": "2025-07-18"
+      },
+      {
+        "id": 3,
+        "name": "DEMO POST PASIG",
+        "buCode": "D003",
+        "zenHours": true,
+        "client": {
+          "id": 1,
+          "code": "DEMO",
+          "name": "Demo Client (test data)"
+        },
+        "minimumWage": "695.00",
+        "minimumWageSince": "2025-07-18"
+      },
+      {
+        "id": 2,
+        "name": "DEMO POST TAGUIG",
+        "buCode": "D002",
+        "zenHours": false,
+        "client": {
+          "id": 1,
+          "code": "DEMO",
+          "name": "Demo Client (test data)"
+        },
+        "minimumWage": "695.00",
+        "minimumWageSince": "2025-07-18"
+      }
+    ]
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"Payroll summary 2026-09-A to 2026-09-B.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "Per employee",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "PAYROLL SUMMARY — 2026-09-A to 2026-09-B"
+        ],
+        [
+          "All clients · All detachments · 2 of 2 cut-offs computed · 2 still draft"
+        ],
+        [
+          "No.",
+          "Employee No.",
+          "Name",
+          "Cut-offs",
+          "Basic pay",
+          "Overtime, night diff. and holiday",
+          "Allowances",
+          "Gross pay",
+          "SSS",
+          "PhilHealth",
+          "Pag-IBIG",
+          "Tax",
+          "Other deductions and loans",
+          "Total deductions",
+          "Net pay",
+          "Employer shares",
+          "Labor cost"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          2,
+          18070,
+          13326.64,
+          500,
+          31896.64,
+          903.5,
+          451.76,
+          200,
+          0,
+          1700,
+          3255.26,
+          28641.38,
+          2468.76,
+          34365.4
+        ],
+        [
+          2,
+          "DEMO-004",
+          "GARCIA, ANA",
+          1,
+          9035,
+          5646.88,
+          250,
+          14931.88,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          827.63,
+          14104.25,
+          1234.38,
+          16166.26
+        ],
+        [
+          3,
+          "DEMO-002",
+          "REYES, MARIA",
+          2,
+          18070,
+          0,
+          500,
+          18570,
+          903.5,
+          451.76,
+          200,
+          0,
+          600,
+          2155.26,
+          16414.74,
+          2468.76,
+          21038.76
+        ],
+        [
+          4,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          2,
+          18070,
+          11293.76,
+          500,
+          29863.76,
+          903.5,
+          451.76,
+          200,
+          0,
+          1100,
+          2655.26,
+          27208.5,
+          2468.76,
+          32332.52
+        ],
+        [
+          5,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          2,
+          20850,
+          13344.02,
+          500,
+          34694.02,
+          1042.5,
+          521.26,
+          200,
+          0,
+          900,
+          2663.76,
+          32030.26,
+          2816.26,
+          37510.28
+        ],
+        [
+          "",
+          "",
+          "TOTAL",
+          "",
+          {
+            "formula": "SUM(E6:E10)"
+          },
+          {
+            "formula": "SUM(F6:F10)"
+          },
+          {
+            "formula": "SUM(G6:G10)"
+          },
+          {
+            "formula": "SUM(H6:H10)"
+          },
+          {
+            "formula": "SUM(I6:I10)"
+          },
+          {
+            "formula": "SUM(J6:J10)"
+          },
+          {
+            "formula": "SUM(K6:K10)"
+          },
+          {
+            "formula": "SUM(L6:L10)"
+          },
+          {
+            "formula": "SUM(M6:M10)"
+          },
+          {
+            "formula": "SUM(N6:N10)"
+          },
+          {
+            "formula": "SUM(O6:O10)"
+          },
+          {
+            "formula": "SUM(P6:P10)"
+          },
+          {
+            "formula": "SUM(Q6:Q10)"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Per cut-off",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "PAYROLL PER CUT-OFF — 2026-09-A to 2026-09-B"
+        ],
+        [
+          "All clients · All detachments · 2 of 2 cut-offs computed · 2 still draft"
+        ],
+        [
+          "Cut-off",
+          "Pay date",
+          "Payroll",
+          "Employees",
+          "Basic pay",
+          "Overtime, night diff. and holiday",
+          "Allowances",
+          "Gross pay",
+          "SSS",
+          "PhilHealth",
+          "Pag-IBIG",
+          "Tax",
+          "Other deductions and loans",
+          "Total deductions",
+          "Net pay",
+          "Employer shares",
+          "Labor cost"
+        ],
+        [
+          "2026-09-A",
+          "2026-09-25",
+          "Draft",
+          4,
+          37530,
+          18982.21,
+          1000,
+          57512.21,
+          1876.5,
+          938.27,
+          400,
+          0,
+          1100,
+          4314.77,
+          53197.44,
+          5111.27,
+          62623.48
+        ],
+        [
+          "2026-09-B",
+          "2026-10-10",
+          "Draft",
+          5,
+          46565,
+          24629.09,
+          1250,
+          72444.09,
+          2328.25,
+          1164.15,
+          500,
+          0,
+          3250,
+          7242.4,
+          65201.69,
+          6345.65,
+          78789.74
+        ],
+        [
+          "TOTAL",
+          "",
+          "",
+          "",
+          {
+            "formula": "SUM(E6:E7)"
+          },
+          {
+            "formula": "SUM(F6:F7)"
+          },
+          {
+            "formula": "SUM(G6:G7)"
+          },
+          {
+            "formula": "SUM(H6:H7)"
+          },
+          {
+            "formula": "SUM(I6:I7)"
+          },
+          {
+            "formula": "SUM(J6:J7)"
+          },
+          {
+            "formula": "SUM(K6:K7)"
+          },
+          {
+            "formula": "SUM(L6:L7)"
+          },
+          {
+            "formula": "SUM(M6:M7)"
+          },
+          {
+            "formula": "SUM(N6:N7)"
+          },
+          {
+            "formula": "SUM(O6:O7)"
+          },
+          {
+            "formula": "SUM(P6:P7)"
+          },
+          {
+            "formula": "SUM(Q6:Q7)"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Labor cost",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "LABOR COST PER DETACHMENT — 2026-09-A to 2026-09-B"
+        ],
+        [
+          "All clients · All detachments · 2 of 2 cut-offs computed · 2 still draft"
+        ],
+        [
+          "Client",
+          "Detachment",
+          "Employees",
+          "Gross pay",
+          "Employer shares",
+          "Labor cost"
+        ],
+        [
+          "DEMO",
+          "DEMO POST MAKATI",
+          4,
+          95262.28,
+          8640.66,
+          103902.93999999999
+        ],
+        [
+          "DEMO",
+          "DEMO POST TAGUIG",
+          1,
+          34694.02,
+          2816.26,
+          37510.28
+        ],
+        [
+          "TOTAL",
+          null,
+          {
+            "formula": "SUM(C6:C7)"
+          },
+          {
+            "formula": "SUM(D6:D7)"
+          },
+          {
+            "formula": "SUM(E6:E7)"
+          },
+          {
+            "formula": "SUM(F6:F7)"
+          }
+        ]
+      ]
+    }
+  ]
+}

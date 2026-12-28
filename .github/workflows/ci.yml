@@ -55,6 +55,40 @@ jobs:
       - run: npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
         working-directory: apps/api
 
+  golden:
+    # Golden master: the real API against the sample data, compared with recorded responses.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: payroll
+          POSTGRES_PASSWORD: payroll
+          POSTGRES_DB: payroll
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U payroll" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://payroll:payroll@localhost:5432/payroll?schema=public
+      GOLDEN_DATABASE_URL: postgresql://payroll:payroll@localhost:5432/payroll?schema=public
+      FIELD_ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      SEED_ADMIN_PASSWORD: golden-master-admin-pw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Load the sample data
+        working-directory: apps/api
+        run: |
+          npx prisma migrate deploy
+          npx tsx prisma/seed.ts
+          npx tsx prisma/test-data.ts
+      - run: npm run test:golden
+
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -1,0 +1,566 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"Payroll register 2026-09-A to 2026-09-B DRAFT.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "2026-09-A",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "PAYROLL REGISTER (DRAFT)"
+        ],
+        [
+          "Cut-off 2026-09-01 to 2026-09-15 (2026-09-A) · Pay date 2026-09-25"
+        ],
+        [
+          "No.",
+          "Employee No.",
+          "Name",
+          "Detachment",
+          "Daily rate",
+          "Basic pay",
+          "Leave pay",
+          "Night diff.",
+          "Overtime",
+          "Holiday",
+          "Allowances",
+          "Gross pay",
+          "SSS",
+          "PhilHealth",
+          "Pag-IBIG",
+          "Tax",
+          "Other deductions",
+          "Loans",
+          "Total deductions",
+          "Reimbursements",
+          "Adjustments",
+          "NET PAY",
+          "Signature"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          "DEMO POST MAKATI",
+          695,
+          9035,
+          0,
+          1016.44,
+          5646.88,
+          0,
+          250,
+          15948.32,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          400,
+          1227.63,
+          0,
+          0,
+          14720.69,
+          ""
+        ],
+        [
+          2,
+          "DEMO-002",
+          "REYES, MARIA",
+          "DEMO POST MAKATI",
+          695,
+          9035,
+          0,
+          0,
+          0,
+          0,
+          250,
+          9285,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          500,
+          1327.63,
+          0,
+          0,
+          7957.37,
+          ""
+        ],
+        [
+          3,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          "DEMO POST MAKATI",
+          695,
+          9035,
+          0,
+          0,
+          5646.88,
+          0,
+          250,
+          14931.88,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          0,
+          827.63,
+          0,
+          0,
+          14104.25,
+          ""
+        ],
+        [
+          4,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          "DEMO POST TAGUIG",
+          695,
+          10425,
+          0,
+          156.38,
+          6515.63,
+          0,
+          250,
+          17347.01,
+          521.25,
+          260.63,
+          100,
+          0,
+          50,
+          0,
+          931.88,
+          0,
+          0,
+          16415.13,
+          ""
+        ],
+        [
+          null,
+          null,
+          "TOTAL",
+          null,
+          null,
+          {
+            "formula": "SUM(F6:F9)"
+          },
+          {
+            "formula": "SUM(G6:G9)"
+          },
+          {
+            "formula": "SUM(H6:H9)"
+          },
+          {
+            "formula": "SUM(I6:I9)"
+          },
+          {
+            "formula": "SUM(J6:J9)"
+          },
+          {
+            "formula": "SUM(K6:K9)"
+          },
+          {
+            "formula": "SUM(L6:L9)"
+          },
+          {
+            "formula": "SUM(M6:M9)"
+          },
+          {
+            "formula": "SUM(N6:N9)"
+          },
+          {
+            "formula": "SUM(O6:O9)"
+          },
+          {
+            "formula": "SUM(P6:P9)"
+          },
+          {
+            "formula": "SUM(Q6:Q9)"
+          },
+          {
+            "formula": "SUM(R6:R9)"
+          },
+          {
+            "formula": "SUM(S6:S9)"
+          },
+          {
+            "formula": "SUM(T6:T9)"
+          },
+          {
+            "formula": "SUM(U6:U9)"
+          },
+          {
+            "formula": "SUM(V6:V9)"
+          }
+        ],
+        [
+          null,
+          null,
+          "PREPARED BY",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "CHECKED BY",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "APPROVED BY"
+        ],
+        [
+          null,
+          null,
+          "PAYROLL OFFICER",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "FINANCE MANAGER",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "GENERAL MANAGER"
+        ]
+      ]
+    },
+    {
+      "name": "2026-09-B",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "PAYROLL REGISTER (DRAFT)"
+        ],
+        [
+          "Cut-off 2026-09-16 to 2026-09-30 (2026-09-B) · Pay date 2026-10-10"
+        ],
+        [
+          "No.",
+          "Employee No.",
+          "Name",
+          "Detachment",
+          "Daily rate",
+          "Basic pay",
+          "Leave pay",
+          "Night diff.",
+          "Overtime",
+          "Holiday",
+          "Allowances",
+          "Gross pay",
+          "SSS",
+          "PhilHealth",
+          "Pag-IBIG",
+          "Tax",
+          "Other deductions",
+          "Loans",
+          "Total deductions",
+          "Reimbursements",
+          "Adjustments",
+          "NET PAY",
+          "Signature"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          "DEMO POST MAKATI",
+          695,
+          9035,
+          0,
+          1016.44,
+          5646.88,
+          0,
+          250,
+          15948.32,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          1200,
+          2027.63,
+          0,
+          0,
+          13920.69,
+          ""
+        ],
+        [
+          2,
+          "DEMO-004",
+          "GARCIA, ANA",
+          "DEMO POST MAKATI",
+          695,
+          9035,
+          0,
+          0,
+          5646.88,
+          0,
+          250,
+          14931.88,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          0,
+          827.63,
+          0,
+          0,
+          14104.25,
+          ""
+        ],
+        [
+          3,
+          "DEMO-002",
+          "REYES, MARIA",
+          "DEMO POST MAKATI",
+          695,
+          9035,
+          0,
+          0,
+          0,
+          0,
+          250,
+          9285,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          0,
+          827.63,
+          0,
+          0,
+          8457.37,
+          ""
+        ],
+        [
+          4,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          "DEMO POST MAKATI",
+          695,
+          9035,
+          0,
+          0,
+          5646.88,
+          0,
+          250,
+          14931.88,
+          451.75,
+          225.88,
+          100,
+          0,
+          50,
+          1000,
+          1827.63,
+          0,
+          0,
+          13104.25,
+          ""
+        ],
+        [
+          5,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          "DEMO POST TAGUIG",
+          695,
+          10425,
+          0,
+          156.38,
+          6515.63,
+          0,
+          250,
+          17347.01,
+          521.25,
+          260.63,
+          100,
+          0,
+          50,
+          800,
+          1731.88,
+          0,
+          0,
+          15615.13,
+          ""
+        ],
+        [
+          null,
+          null,
+          "TOTAL",
+          null,
+          null,
+          {
+            "formula": "SUM(F6:F10)"
+          },
+          {
+            "formula": "SUM(G6:G10)"
+          },
+          {
+            "formula": "SUM(H6:H10)"
+          },
+          {
+            "formula": "SUM(I6:I10)"
+          },
+          {
+            "formula": "SUM(J6:J10)"
+          },
+          {
+            "formula": "SUM(K6:K10)"
+          },
+          {
+            "formula": "SUM(L6:L10)"
+          },
+          {
+            "formula": "SUM(M6:M10)"
+          },
+          {
+            "formula": "SUM(N6:N10)"
+          },
+          {
+            "formula": "SUM(O6:O10)"
+          },
+          {
+            "formula": "SUM(P6:P10)"
+          },
+          {
+            "formula": "SUM(Q6:Q10)"
+          },
+          {
+            "formula": "SUM(R6:R10)"
+          },
+          {
+            "formula": "SUM(S6:S10)"
+          },
+          {
+            "formula": "SUM(T6:T10)"
+          },
+          {
+            "formula": "SUM(U6:U10)"
+          },
+          {
+            "formula": "SUM(V6:V10)"
+          }
+        ],
+        [
+          null,
+          null,
+          "PREPARED BY",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "CHECKED BY",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "APPROVED BY"
+        ],
+        [
+          null,
+          null,
+          "PAYROLL OFFICER",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "FINANCE MANAGER",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "GENERAL MANAGER"
+        ]
+      ]
+    },
+    {
+      "name": "Labor cost",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "LABOR COST PER DETACHMENT (DRAFT)"
+        ],
+        [
+          "Cut-off 2026-09-01 to 2026-09-30 (2026-09-A to 2026-09-B)"
+        ],
+        [
+          "Client",
+          "Detachment",
+          "Employees",
+          "Gross pay",
+          "Employer shares",
+          "Labor cost"
+        ],
+        [
+          "DEMO",
+          "DEMO POST MAKATI",
+          4,
+          95262.28,
+          8640.66,
+          103902.93999999999
+        ],
+        [
+          "DEMO",
+          "DEMO POST TAGUIG",
+          1,
+          34694.02,
+          2816.26,
+          37510.28
+        ],
+        [
+          "TOTAL",
+          null,
+          {
+            "formula": "SUM(C6:C7)"
+          },
+          {
+            "formula": "SUM(D6:D7)"
+          },
+          {
+            "formula": "SUM(E6:E7)"
+          },
+          {
+            "formula": "SUM(F6:F7)"
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"Reports overview 2026-09-A to 2026-09-B.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "Overview",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "REPORTS OVERVIEW — 2026-09-A to 2026-09-B"
+        ],
+        [
+          "All clients · All detachments · 2 of 2 cut-offs computed"
+        ],
+        [
+          "Payroll"
+        ],
+        [
+          "Employees paid",
+          5
+        ],
+        [
+          "Gross pay",
+          129956.3
+        ],
+        [
+          "Deductions",
+          11557.17
+        ],
+        [
+          "Net pay",
+          118399.13
+        ],
+        [
+          "Employer shares (SSS with EC, PhilHealth, Pag-IBIG)",
+          11456.92
+        ],
+        [
+          "Labor cost",
+          141413.22
+        ],
+        [
+          ""
+        ],
+        [
+          "Billing"
+        ],
+        [
+          "Statements",
+          4
+        ],
+        [
+          "Wages billed",
+          127710.04
+        ],
+        [
+          "Agency fee",
+          12773.92
+        ],
+        [
+          "VAT",
+          1532.88
+        ],
+        [
+          "Total billed",
+          142016.84
+        ],
+        [
+          "Billed less labor cost",
+          603.62
+        ],
+        [
+          ""
+        ],
+        [
+          "Receivables as of 2026-12-01"
+        ],
+        [
+          "Unpaid statements",
+          4
+        ],
+        [
+          "Outstanding",
+          142016.84
+        ],
+        [
+          "Overdue",
+          142016.84
+        ]
+      ]
+    },
+    {
+      "name": "Per cut-off",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "BILLED VS LABOR COST PER CUT-OFF — 2026-09-A to 2026-09-B"
+        ],
+        [
+          "All clients · All detachments · 2 of 2 cut-offs computed"
+        ],
+        [
+          "Cut-off",
+          "Payroll",
+          "Employees",
+          "Gross pay",
+          "Net pay",
+          "Employer shares",
+          "Labor cost",
+          "Billed",
+          "Billed less labor cost"
+        ],
+        [
+          "2026-09-A",
+          "Draft",
+          4,
+          57512.21,
+          53197.44,
+          5111.27,
+          62623.48,
+          62844.97,
+          221.49
+        ],
+        [
+          "2026-09-B",
+          "Draft",
+          5,
+          72444.09,
+          65201.69,
+          6345.65,
+          78789.74,
+          79171.87,
+          382.13
+        ],
+        [
+          "TOTAL",
+          "",
+          "",
+          {
+            "formula": "SUM(D6:D7)"
+          },
+          {
+            "formula": "SUM(E6:E7)"
+          },
+          {
+            "formula": "SUM(F6:F7)"
+          },
+          {
+            "formula": "SUM(G6:G7)"
+          },
+          {
+            "formula": "SUM(H6:H7)"
+          },
+          {
+            "formula": "SUM(I6:I7)"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Receivables aging",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "RECEIVABLES AGING — as of 2026-12-01"
+        ],
+        [
+          "All clients · All detachments"
+        ],
+        [
+          "Aging",
+          "Balance"
+        ],
+        [
+          "Current",
+          0
+        ],
+        [
+          "1–30 days",
+          0
+        ],
+        [
+          "31–60 days",
+          142016.84
+        ],
+        [
+          "61–90 days",
+          0
+        ],
+        [
+          "Over 90 days",
+          0
+        ],
+        [
+          "TOTAL",
+          142016.84
+        ]
+      ]
+    }
+  ]
+}

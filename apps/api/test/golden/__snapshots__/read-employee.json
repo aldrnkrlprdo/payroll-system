@@ -1,0 +1,57 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 1,
+    "employeeNo": "DEMO-001",
+    "lastName": "SANTOS",
+    "firstName": "JUAN",
+    "middleName": null,
+    "suffix": null,
+    "fullName": "SANTOS, JUAN",
+    "taxStatus": null,
+    "maritalStatus": null,
+    "dateOfBirth": null,
+    "bankAccount": null,
+    "tin": "999000001",
+    "sssNo": "9900000001",
+    "philhealthNo": "990000000001",
+    "pagibigNo": "990000000001",
+    "sensitiveMasked": false,
+    "licenseNo": null,
+    "licenseExpiry": null,
+    "dateHired": "2025-03-01",
+    "position": {
+      "id": 2,
+      "code": "SECURITY_GUARD",
+      "name": "Security Guard"
+    },
+    "status": "ACTIVE",
+    "statusEffectiveDate": null,
+    "payFrequency": "SEMI_MONTHLY",
+    "group": "GUARD",
+    "vlCredits": null,
+    "slCredits": null,
+    "contractualDeductions": [],
+    "detachment": {
+      "id": 1,
+      "name": "DEMO POST MAKATI",
+      "buCode": "D001",
+      "client": {
+        "id": 1,
+        "code": "DEMO",
+        "name": "Demo Client (test data)"
+      },
+      "since": "2025-03-01"
+    },
+    "rate": {
+      "rateType": "AREA_MINIMUM",
+      "dailyRate": null,
+      "monthlyRate": null,
+      "since": "2025-03-01"
+    },
+    "updatedAt": "<datetime>"
+  }
+}

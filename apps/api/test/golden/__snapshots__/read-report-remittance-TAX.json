@@ -1,0 +1,110 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"TAX 2026-09.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "TAX",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "WITHHOLDING TAX ON COMPENSATION — 2026-09 (includes draft payroll)"
+        ],
+        [
+          "Cut-offs: 2026-09-A, 2026-09-B"
+        ],
+        [
+          "No.",
+          "Employee No.",
+          "Name",
+          "TIN",
+          "Basic pay (month)",
+          "Gross compensation",
+          "Non-taxable (minimum wage, de minimis)",
+          "Taxable compensation",
+          "Tax withheld"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          "999000003",
+          18070,
+          31896.64,
+          31896.64,
+          0,
+          0
+        ],
+        [
+          2,
+          "DEMO-004",
+          "GARCIA, ANA",
+          "999000004",
+          9035,
+          14931.88,
+          14931.88,
+          0,
+          0
+        ],
+        [
+          3,
+          "DEMO-002",
+          "REYES, MARIA",
+          "999000002",
+          18070,
+          18570,
+          18570,
+          0,
+          0
+        ],
+        [
+          4,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          "999000001",
+          18070,
+          29863.76,
+          29863.76,
+          0,
+          0
+        ],
+        [
+          5,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          "999000005",
+          20850,
+          34694.02,
+          34694.02,
+          0,
+          0
+        ],
+        [
+          "",
+          "",
+          "TOTAL",
+          "",
+          {
+            "formula": "SUM(E6:E10)"
+          },
+          {
+            "formula": "SUM(F6:F10)"
+          },
+          {
+            "formula": "SUM(G6:G10)"
+          },
+          {
+            "formula": "SUM(H6:H10)"
+          },
+          {
+            "formula": "SUM(I6:I10)"
+          }
+        ]
+      ]
+    }
+  ]
+}

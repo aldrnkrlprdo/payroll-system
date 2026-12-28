@@ -1,0 +1,101 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"PAGIBIG 2026-09.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "PAGIBIG",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "PAG-IBIG CONTRIBUTIONS — 2026-09 (includes draft payroll)"
+        ],
+        [
+          "Cut-offs: 2026-09-A, 2026-09-B"
+        ],
+        [
+          "No.",
+          "Employee No.",
+          "Name",
+          "Pag-IBIG MID No.",
+          "Basic pay (month)",
+          "Employee share",
+          "Employer share",
+          "Total"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          "990000000003",
+          18070,
+          200,
+          200,
+          400
+        ],
+        [
+          2,
+          "DEMO-004",
+          "GARCIA, ANA",
+          "990000000004",
+          9035,
+          100,
+          100,
+          200
+        ],
+        [
+          3,
+          "DEMO-002",
+          "REYES, MARIA",
+          "990000000002",
+          18070,
+          200,
+          200,
+          400
+        ],
+        [
+          4,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          "990000000001",
+          18070,
+          200,
+          200,
+          400
+        ],
+        [
+          5,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          "990000000005",
+          20850,
+          200,
+          200,
+          400
+        ],
+        [
+          "",
+          "",
+          "TOTAL",
+          "",
+          {
+            "formula": "SUM(E6:E10)"
+          },
+          {
+            "formula": "SUM(F6:F10)"
+          },
+          {
+            "formula": "SUM(G6:G10)"
+          },
+          {
+            "formula": "SUM(H6:H10)"
+          }
+        ]
+      ]
+    }
+  ]
+}

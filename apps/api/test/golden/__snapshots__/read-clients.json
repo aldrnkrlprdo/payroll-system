@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 1,
+      "code": "DEMO",
+      "name": "Demo Client (test data)",
+      "address": null,
+      "tin": null,
+      "vatRegistered": true,
+      "paymentTermsDays": 30,
+      "isActive": true,
+      "createdAt": "<datetime>",
+      "updatedAt": "<datetime>",
+      "activeDetachments": 3
+    }
+  ]
+}

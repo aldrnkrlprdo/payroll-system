@@ -1,0 +1,44 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 3,
+      "code": "2026-10-A",
+      "half": "FIRST",
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-15",
+      "payDate": "2026-10-25",
+      "status": "OPEN",
+      "lockedAt": null,
+      "finalizedAt": null,
+      "committedImports": 0
+    },
+    {
+      "id": 2,
+      "code": "2026-09-B",
+      "half": "SECOND",
+      "startDate": "2026-09-16",
+      "endDate": "2026-09-30",
+      "payDate": "2026-10-10",
+      "status": "LOCKED",
+      "lockedAt": "<datetime>",
+      "finalizedAt": null,
+      "committedImports": 0
+    },
+    {
+      "id": 1,
+      "code": "2026-09-A",
+      "half": "FIRST",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-15",
+      "payDate": "2026-09-25",
+      "status": "LOCKED",
+      "lockedAt": "<datetime>",
+      "finalizedAt": null,
+      "committedImports": 0
+    }
+  ]
+}

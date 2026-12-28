@@ -1,0 +1,101 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"Client upload template.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "Clients",
+      "rows": [
+        [
+          "Record No.",
+          "Code",
+          "Name",
+          "Address",
+          "TIN",
+          "VAT registered",
+          "Payment terms (days)",
+          "Active"
+        ]
+      ]
+    },
+    {
+      "name": "Detachments",
+      "rows": [
+        [
+          "Record No.",
+          "Client code",
+          "Name",
+          "BU code",
+          "Shift code",
+          "Zen Hours DTR",
+          "Active",
+          "Primary approver",
+          "Secondary approver 1",
+          "Secondary approver 2",
+          "Secondary approver 3"
+        ]
+      ]
+    },
+    {
+      "name": "Lists",
+      "rows": [
+        [
+          "VAT registered",
+          "Active",
+          "Zen Hours DTR",
+          "Shift code",
+          "Approver"
+        ],
+        [
+          "Yes",
+          "Yes",
+          "Yes",
+          null,
+          "System Administrator"
+        ],
+        [
+          "No",
+          "No",
+          "No"
+        ]
+      ]
+    },
+    {
+      "name": "Instructions",
+      "rows": [
+        [
+          "CLIENT AND DETACHMENT BULK UPLOAD"
+        ],
+        [
+          ""
+        ],
+        [
+          "Clients sheet: one row per client. Detachments sheet: one row per detachment, under its client by Client code. Upload it on Clients > Bulk upload: the file is checked first, and nothing is saved until you confirm."
+        ],
+        [
+          "New record: leave Record No. blank. A new client needs Code and Name; VAT registered and Active default to Yes, Payment terms to 30 days."
+        ],
+        [
+          "A new detachment needs Client code, Name and Primary approver; its client can be on file or new on the Clients sheet. Shift code defaults to the first shift in Settings."
+        ],
+        [
+          "Update a record: keep its Record No. (or, without it, the client Code, or the detachment Client code and Name). Only the cells you fill in are changed: a blank cell keeps what is on file."
+        ],
+        [
+          "Shift code: pick a shift from Settings, or type its code or start time. A DTR's Night shift starts 12 hours after it."
+        ],
+        [
+          "Approvers: a user who can approve DTR, picked from the list or typed by full name or username. Secondary approver 1 to 3 hold one each; for more, list them in Secondary approver 3 separated by commas."
+        ],
+        [
+          "Secondary approvers filled in replace those on file; all three blank keeps them; \"None\" in Secondary approver 1 removes them all."
+        ],
+        [
+          "A detachment cannot move to another client here."
+        ]
+      ]
+    }
+  ]
+}

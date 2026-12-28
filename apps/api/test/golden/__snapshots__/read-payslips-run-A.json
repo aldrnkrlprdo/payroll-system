@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "inline; filename=\"Payslips 2026-09-A.pdf\"",
+    "content-type": "application/pdf"
+  },
+  "body": {
+    "pdf": true
+  }
+}

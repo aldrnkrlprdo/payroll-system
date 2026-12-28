@@ -1,0 +1,110 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"SSS 2026-09.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "SSS",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "SSS CONTRIBUTIONS — 2026-09 (includes draft payroll)"
+        ],
+        [
+          "Cut-offs: 2026-09-A, 2026-09-B"
+        ],
+        [
+          "No.",
+          "Employee No.",
+          "Name",
+          "SSS No.",
+          "Basic pay (month)",
+          "Employee share",
+          "Employer share",
+          "EC",
+          "Total"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          "9900000003",
+          18070,
+          903.5,
+          1807,
+          10,
+          2720.5
+        ],
+        [
+          2,
+          "DEMO-004",
+          "GARCIA, ANA",
+          "9900000004",
+          9035,
+          451.75,
+          903.5,
+          5,
+          1360.25
+        ],
+        [
+          3,
+          "DEMO-002",
+          "REYES, MARIA",
+          "9900000002",
+          18070,
+          903.5,
+          1807,
+          10,
+          2720.5
+        ],
+        [
+          4,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          "9900000001",
+          18070,
+          903.5,
+          1807,
+          10,
+          2720.5
+        ],
+        [
+          5,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          "9900000005",
+          20850,
+          1042.5,
+          2085,
+          10,
+          3137.5
+        ],
+        [
+          "",
+          "",
+          "TOTAL",
+          "",
+          {
+            "formula": "SUM(E6:E10)"
+          },
+          {
+            "formula": "SUM(F6:F10)"
+          },
+          {
+            "formula": "SUM(G6:G10)"
+          },
+          {
+            "formula": "SUM(H6:H10)"
+          },
+          {
+            "formula": "SUM(I6:I10)"
+          }
+        ]
+      ]
+    }
+  ]
+}

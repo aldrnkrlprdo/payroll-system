@@ -1,0 +1,285 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"Employee upload template.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "Employees",
+      "rows": [
+        [
+          "Record No.",
+          "Employee ID",
+          "Last name",
+          "First name",
+          "Middle name",
+          "Suffix",
+          "Position",
+          "Detachment",
+          "Status",
+          "Status effective date",
+          "Date hired",
+          "Rate type",
+          "Daily rate",
+          "Monthly salary",
+          "Pay frequency",
+          "Marital status",
+          "Tax status",
+          "Date of birth",
+          "Bank account",
+          "TIN",
+          "SSS No.",
+          "PhilHealth No.",
+          "Pag-IBIG No.",
+          "License No.",
+          "License expiry"
+        ]
+      ]
+    },
+    {
+      "name": "Lists",
+      "rows": [
+        [
+          "Position",
+          "Detachment",
+          "Status",
+          "Rate type",
+          "Pay frequency",
+          "Marital status",
+          "Tax status"
+        ],
+        [
+          "Admin Manager",
+          "DEMO POST MAKATI (DEMO)",
+          "Active",
+          "Detachment minimum wage",
+          "Semi-monthly",
+          "Single",
+          "Z"
+        ],
+        [
+          "Body Guard",
+          "DEMO POST PASIG (DEMO)",
+          "Newly hired",
+          "Above minimum / fixed daily rate",
+          "Weekly",
+          "Married",
+          "S"
+        ],
+        [
+          "CCTV Operator",
+          "DEMO POST TAGUIG (DEMO)",
+          "Floating",
+          "Monthly salary (÷ days a month)",
+          "Monthly",
+          "Widowed",
+          "S1"
+        ],
+        [
+          "COO",
+          null,
+          "Re-shuffled",
+          null,
+          null,
+          "Separated",
+          "S2"
+        ],
+        [
+          "Compensation & Benefits Associate",
+          null,
+          "On leave",
+          null,
+          null,
+          "Single parent",
+          "S3"
+        ],
+        [
+          "Consultant, Accounting",
+          null,
+          "AWOL",
+          null,
+          null,
+          null,
+          "S4"
+        ],
+        [
+          "Consultant, Human Resources",
+          null,
+          "Resigned",
+          null,
+          null,
+          null,
+          "S5"
+        ],
+        [
+          "Consultant, Legal",
+          null,
+          "Retired",
+          null,
+          null,
+          null,
+          "H"
+        ],
+        [
+          "Contractual",
+          null,
+          "Terminated",
+          null,
+          null,
+          null,
+          "H1"
+        ],
+        [
+          "Deputy PSS/Trainer",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "H2"
+        ],
+        [
+          "Finance Consultant",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "H3"
+        ],
+        [
+          "HR & Admin Senior Associate",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "H4"
+        ],
+        [
+          "Lady Guard",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "H5"
+        ],
+        [
+          "Liaison",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "M"
+        ],
+        [
+          "Officer-in-Charge",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "M1"
+        ],
+        [
+          "Operations Head",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "M2"
+        ],
+        [
+          "Operations Manager",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "M3"
+        ],
+        [
+          "Payroll Master & Finance Officer",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "M4"
+        ],
+        [
+          "Payroll/Billing & Collection Associate",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "M5"
+        ],
+        [
+          "Provincial Security Supervisor",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "M6"
+        ],
+        [
+          "Security Guard",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "W"
+        ],
+        [
+          "Shift-in-Charge"
+        ],
+        [
+          "Timekeeping/Admin Associate"
+        ],
+        [
+          "VP, Accounting & Finance"
+        ]
+      ]
+    },
+    {
+      "name": "Instructions",
+      "rows": [
+        [
+          "EMPLOYEE BULK UPLOAD"
+        ],
+        [
+          ""
+        ],
+        [
+          "One row per employee on the Employees sheet. Upload it on Employees > Bulk upload: the file is checked first, and nothing is saved until you confirm."
+        ],
+        [
+          "New employee: leave Record No. blank. Last name, First name and Position are required; Status defaults to Active, Rate type to Detachment minimum wage, Pay frequency to Semi-monthly."
+        ],
+        [
+          "Update an employee: keep their Record No. (or, without it, their Employee ID). Only the cells you fill in are changed: a blank cell keeps what is on file."
+        ],
+        [
+          "Pick Position, Detachment, Status, Rate type, Pay frequency, Marital status and Tax status from the dropdowns (the Lists sheet)."
+        ],
+        [
+          "Dates as YYYY-MM-DD or as Excel dates. A daily rate is required for \"Above minimum / fixed daily rate\"."
+        ],
+        [
+          "A new rate or detachment on an update starts today, keeping the history, as on the employee form."
+        ],
+        [
+          "ID numbers (bank account, TIN, SSS, PhilHealth, Pag-IBIG): type them as text so Excel keeps leading zeros."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "total": 5,
+    "page": 1,
+    "pageSize": 50,
+    "rows": [
+      {
+        "id": 1,
+        "employeeNo": "DEMO-001",
+        "fullName": "SANTOS, JUAN",
+        "position": "Security Guard",
+        "status": "ACTIVE",
+        "detachment": "DEMO POST MAKATI",
+        "client": "DEMO",
+        "dateHired": "2025-03-01",
+        "licenseExpiry": null
+      },
+      {
+        "id": 2,
+        "employeeNo": "DEMO-002",
+        "fullName": "REYES, MARIA",
+        "position": "Lady Guard",
+        "status": "ACTIVE",
+        "detachment": "DEMO POST MAKATI",
+        "client": "DEMO",
+        "dateHired": "2025-06-16",
+        "licenseExpiry": null
+      },
+      {
+        "id": 3,
+        "employeeNo": "DEMO-003",
+        "fullName": "CRUZ, PEDRO",
+        "position": "Security Guard",
+        "status": "ACTIVE",
+        "detachment": "DEMO POST MAKATI",
+        "client": "DEMO",
+        "dateHired": "2024-11-01",
+        "licenseExpiry": null
+      },
+      {
+        "id": 4,
+        "employeeNo": "DEMO-004",
+        "fullName": "GARCIA, ANA",
+        "position": "Lady Guard",
+        "status": "ACTIVE",
+        "detachment": "DEMO POST MAKATI",
+        "client": "DEMO",
+        "dateHired": "2026-09-16",
+        "licenseExpiry": null
+      },
+      {
+        "id": 5,
+        "employeeNo": "DEMO-005",
+        "fullName": "VILLANUEVA, RAMON",
+        "position": "Officer-in-Charge",
+        "status": "ACTIVE",
+        "detachment": "DEMO POST MAKATI",
+        "client": "DEMO",
+        "dateHired": "2023-08-01",
+        "licenseExpiry": null
+      }
+    ]
+  }
+}

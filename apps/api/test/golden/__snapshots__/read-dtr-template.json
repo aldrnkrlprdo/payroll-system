@@ -1,0 +1,1669 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"DTR DEMO POST MAKATI 2026-10-A.xlsx\"; filename*=UTF-8''DTR%20DEMO%20POST%20MAKATI%202026-10-A.xlsx",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "DTR",
+      "rows": [
+        [
+          "DTR SUMMARY — DEMO POST MAKATI — 2026-10-A (2026-10-01 to 2026-10-15)"
+        ],
+        [
+          "No.",
+          "Employee ID",
+          "Name",
+          "Shift Schedule",
+          "Position",
+          "THU",
+          "THU",
+          "FRI",
+          "FRI",
+          "SAT",
+          "SAT",
+          "SUN",
+          "SUN",
+          "MON",
+          "MON",
+          "TUE",
+          "TUE",
+          "WED",
+          "WED",
+          "THU",
+          "THU",
+          "FRI",
+          "FRI",
+          "SAT",
+          "SAT",
+          "SUN",
+          "SUN",
+          "MON",
+          "MON",
+          "TUE",
+          "TUE",
+          "WED",
+          "WED",
+          "THU",
+          "THU",
+          "RG HRS",
+          "OT HRS",
+          "TO HRS",
+          "DAYS",
+          "SIGNATURE"
+        ],
+        [
+          "No.",
+          "Employee ID",
+          "Name",
+          "Shift Schedule",
+          "Position",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "RG HRS",
+          "OT HRS",
+          "TO HRS",
+          "DAYS",
+          "SIGNATURE"
+        ],
+        [
+          "No.",
+          "Employee ID",
+          "Name",
+          "Shift Schedule",
+          "Position",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG HRS",
+          "OT HRS",
+          "TO HRS",
+          "DAYS",
+          "SIGNATURE"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          null,
+          "Security Guard",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F5:AI5)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F5:AI5)"
+          },
+          {
+            "formula": "AJ5+AK5"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F5:AI5,\">0\")"
+          }
+        ],
+        [
+          2,
+          "DEMO-004",
+          "GARCIA, ANA",
+          null,
+          "Lady Guard",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F6:AI6)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F6:AI6)"
+          },
+          {
+            "formula": "AJ6+AK6"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F6:AI6,\">0\")"
+          }
+        ],
+        [
+          3,
+          "DEMO-002",
+          "REYES, MARIA",
+          null,
+          "Lady Guard",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F7:AI7)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F7:AI7)"
+          },
+          {
+            "formula": "AJ7+AK7"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F7:AI7,\">0\")"
+          }
+        ],
+        [
+          4,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          null,
+          "Security Guard",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F8:AI8)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F8:AI8)"
+          },
+          {
+            "formula": "AJ8+AK8"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F8:AI8,\">0\")"
+          }
+        ],
+        [
+          5,
+          "DEMO-005",
+          "VILLANUEVA, RAMON",
+          null,
+          "Officer-in-Charge",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F9:AI9)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F9:AI9)"
+          },
+          {
+            "formula": "AJ9+AK9"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F9:AI9,\">0\")"
+          }
+        ],
+        [
+          6,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F10:AI10)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F10:AI10)"
+          },
+          {
+            "formula": "AJ10+AK10"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F10:AI10,\">0\")"
+          }
+        ],
+        [
+          7,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F11:AI11)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F11:AI11)"
+          },
+          {
+            "formula": "AJ11+AK11"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F11:AI11,\">0\")"
+          }
+        ],
+        [
+          8,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F12:AI12)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F12:AI12)"
+          },
+          {
+            "formula": "AJ12+AK12"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F12:AI12,\">0\")"
+          }
+        ],
+        [
+          9,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F13:AI13)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F13:AI13)"
+          },
+          {
+            "formula": "AJ13+AK13"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F13:AI13,\">0\")"
+          }
+        ],
+        [
+          10,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F14:AI14)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F14:AI14)"
+          },
+          {
+            "formula": "AJ14+AK14"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F14:AI14,\">0\")"
+          }
+        ],
+        [
+          11,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F15:AI15)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F15:AI15)"
+          },
+          {
+            "formula": "AJ15+AK15"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F15:AI15,\">0\")"
+          }
+        ],
+        [
+          12,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F16:AI16)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F16:AI16)"
+          },
+          {
+            "formula": "AJ16+AK16"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F16:AI16,\">0\")"
+          }
+        ],
+        [
+          13,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F17:AI17)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F17:AI17)"
+          },
+          {
+            "formula": "AJ17+AK17"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F17:AI17,\">0\")"
+          }
+        ],
+        [
+          14,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F18:AI18)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F18:AI18)"
+          },
+          {
+            "formula": "AJ18+AK18"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F18:AI18,\">0\")"
+          }
+        ],
+        [
+          15,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F19:AI19)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F19:AI19)"
+          },
+          {
+            "formula": "AJ19+AK19"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F19:AI19,\">0\")"
+          }
+        ],
+        [
+          16,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F20:AI20)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F20:AI20)"
+          },
+          {
+            "formula": "AJ20+AK20"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F20:AI20,\">0\")"
+          }
+        ],
+        [
+          17,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F21:AI21)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F21:AI21)"
+          },
+          {
+            "formula": "AJ21+AK21"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F21:AI21,\">0\")"
+          }
+        ],
+        [
+          18,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F22:AI22)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F22:AI22)"
+          },
+          {
+            "formula": "AJ22+AK22"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F22:AI22,\">0\")"
+          }
+        ],
+        [
+          19,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F23:AI23)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F23:AI23)"
+          },
+          {
+            "formula": "AJ23+AK23"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F23:AI23,\">0\")"
+          }
+        ],
+        [
+          20,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F24:AI24)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F24:AI24)"
+          },
+          {
+            "formula": "AJ24+AK24"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F24:AI24,\">0\")"
+          }
+        ],
+        [
+          21,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F25:AI25)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F25:AI25)"
+          },
+          {
+            "formula": "AJ25+AK25"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F25:AI25,\">0\")"
+          }
+        ],
+        [
+          22,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F26:AI26)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F26:AI26)"
+          },
+          {
+            "formula": "AJ26+AK26"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F26:AI26,\">0\")"
+          }
+        ],
+        [
+          23,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F27:AI27)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F27:AI27)"
+          },
+          {
+            "formula": "AJ27+AK27"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F27:AI27,\">0\")"
+          }
+        ],
+        [
+          24,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F28:AI28)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F28:AI28)"
+          },
+          {
+            "formula": "AJ28+AK28"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F28:AI28,\">0\")"
+          }
+        ],
+        [
+          25,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F29:AI29)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F29:AI29)"
+          },
+          {
+            "formula": "AJ29+AK29"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F29:AI29,\">0\")"
+          }
+        ],
+        [
+          null,
+          null,
+          "Total # of Hours",
+          null,
+          null,
+          {
+            "formula": "SUM(F5:F29)"
+          },
+          {
+            "formula": "SUM(G5:G29)"
+          },
+          {
+            "formula": "SUM(H5:H29)"
+          },
+          {
+            "formula": "SUM(I5:I29)"
+          },
+          {
+            "formula": "SUM(J5:J29)"
+          },
+          {
+            "formula": "SUM(K5:K29)"
+          },
+          {
+            "formula": "SUM(L5:L29)"
+          },
+          {
+            "formula": "SUM(M5:M29)"
+          },
+          {
+            "formula": "SUM(N5:N29)"
+          },
+          {
+            "formula": "SUM(O5:O29)"
+          },
+          {
+            "formula": "SUM(P5:P29)"
+          },
+          {
+            "formula": "SUM(Q5:Q29)"
+          },
+          {
+            "formula": "SUM(R5:R29)"
+          },
+          {
+            "formula": "SUM(S5:S29)"
+          },
+          {
+            "formula": "SUM(T5:T29)"
+          },
+          {
+            "formula": "SUM(U5:U29)"
+          },
+          {
+            "formula": "SUM(V5:V29)"
+          },
+          {
+            "formula": "SUM(W5:W29)"
+          },
+          {
+            "formula": "SUM(X5:X29)"
+          },
+          {
+            "formula": "SUM(Y5:Y29)"
+          },
+          {
+            "formula": "SUM(Z5:Z29)"
+          },
+          {
+            "formula": "SUM(AA5:AA29)"
+          },
+          {
+            "formula": "SUM(AB5:AB29)"
+          },
+          {
+            "formula": "SUM(AC5:AC29)"
+          },
+          {
+            "formula": "SUM(AD5:AD29)"
+          },
+          {
+            "formula": "SUM(AE5:AE29)"
+          },
+          {
+            "formula": "SUM(AF5:AF29)"
+          },
+          {
+            "formula": "SUM(AG5:AG29)"
+          },
+          {
+            "formula": "SUM(AH5:AH29)"
+          },
+          {
+            "formula": "SUM(AI5:AI29)"
+          },
+          {
+            "formula": "SUM(AJ5:AJ29)"
+          },
+          {
+            "formula": "SUM(AK5:AK29)"
+          },
+          {
+            "formula": "SUM(AL5:AL29)"
+          },
+          {
+            "formula": "SUM(AM5:AM29)"
+          }
+        ],
+        [
+          null,
+          null,
+          "Total # of Days",
+          null,
+          null,
+          {
+            "formula": "COUNTIF(F5:F29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(H5:H29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(J5:J29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(L5:L29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(N5:N29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(P5:P29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(R5:R29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(T5:T29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(V5:V29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(X5:X29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(Z5:Z29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AB5:AB29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AD5:AD29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AF5:AF29,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AH5:AH29,\">0\")"
+          }
+        ],
+        [
+          null,
+          "Prepared By:",
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Noted By:",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Total Guards:",
+          {
+            "formula": "COUNTA(B5:B29)"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Instructions",
+      "rows": [
+        [
+          "DTR SUMMARY — DEMO POST MAKATI — 2026-10-A (2026-10-01 to 2026-10-15)"
+        ],
+        [
+          "How to fill in the DTR Summary"
+        ],
+        [
+          ""
+        ],
+        [
+          "One row per guard. The guards assigned to the detachment are already listed; add a guard covering this post in an empty row with their Employee ID."
+        ],
+        [
+          "Shift Schedule: Day or Night. At this detachment the Day shift starts at 06:00 and the Night shift at 18:00. Each day's hours are counted from the start of the shift, so night hours (10PM to 6AM) get the night differential."
+        ],
+        [
+          "RG: regular hours worked that day (normally 8). OT: overtime hours. A night shift's hours go under the date the shift started."
+        ],
+        [
+          "Leave RG and OT blank for days not worked. RD, OFF, A, AWOL and L are also read as not worked. For leave, see Leave below."
+        ],
+        [
+          "Gray cells are dates the guard is not assigned to the detachment. Hours there are accepted but flagged for review."
+        ],
+        [
+          "Holidays come from the holiday calendar; they don't need to be marked."
+        ],
+        [
+          "Keep the dates and the RG/OT headings as they are. Rows below \"Total # of Hours\" are not read."
+        ],
+        [
+          ""
+        ],
+        [
+          "Leave"
+        ],
+        [
+          "Type the leave code in the RG cell of the leave day and leave its OT cell blank. A code alone is a whole day; a code with a number is that many hours of leave."
+        ],
+        [
+          "  VL  →  Vacation leave, a whole day (8 hours)"
+        ],
+        [
+          "  VL 4  (or VL4)  →  4 hours of vacation leave"
+        ],
+        [
+          "  SL  →  Sick leave, a whole day;  SL 4  →  4 hours"
+        ],
+        [
+          "Leave codes (Settings → Leave codes): VL = Vacation leave, SL = Sick leave, EL = Emergency leave, SIL = Service incentive leave, ML = Maternity leave, PL = Paternity leave, SPL = Solo parent leave. Capital or small letters both work."
+        ],
+        [
+          "Up to 8 hours of leave a day; more is an error, and the file can't be committed until it is corrected."
+        ],
+        [
+          "Example: RG 8 and OT 4 on Nov 3, VL on Nov 4 and SL 4 on Nov 5 are a 12-hour shift, a whole day of vacation leave and 4 hours of sick leave."
+        ],
+        [
+          "A day holds either hours worked or leave. For a half day worked and a half day of leave, enter the hours worked here and file the leave half on DTR Entry."
+        ],
+        [
+          "L and LEAVE are not leave codes: like RD, OFF, A and AWOL they are read as a day not worked and skipped."
+        ],
+        [
+          "After the upload, the import page lists the leave. Committing files it for approval in DTR Review; once approved, it is in the Leave Summary and payroll."
+        ]
+      ]
+    },
+    {
+      "name": "Lists",
+      "rows": [
+        [
+          "Day"
+        ],
+        [
+          "Night"
+        ]
+      ]
+    }
+  ]
+}

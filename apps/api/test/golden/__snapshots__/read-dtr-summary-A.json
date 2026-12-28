@@ -1,0 +1,26 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "detachmentId": 1,
+      "name": "DEMO POST MAKATI",
+      "client": "DEMO",
+      "pending": 0,
+      "approved": 48,
+      "rejected": 0,
+      "approver": null
+    },
+    {
+      "detachmentId": 2,
+      "name": "DEMO POST TAGUIG",
+      "client": "DEMO",
+      "pending": 0,
+      "approved": 11,
+      "rejected": 0,
+      "approver": null
+    }
+  ]
+}

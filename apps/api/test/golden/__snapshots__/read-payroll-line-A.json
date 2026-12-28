@@ -1,0 +1,140 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 1,
+    "employeeId": 3,
+    "employeeNo": "DEMO-003",
+    "employeeName": "CRUZ, PEDRO",
+    "position": "Security Guard",
+    "detachment": "DEMO POST MAKATI",
+    "client": "DEMO",
+    "dailyRate": "695.00",
+    "minimumWageEarner": true,
+    "daysPerMonth": null,
+    "officer": false,
+    "fixedPayDays": null,
+    "leavePay": "0.00",
+    "basicPay": "9035.00",
+    "silIncentive": "0.00",
+    "nightDiffPay": "1016.44",
+    "overtimePay": "5646.88",
+    "restDayPay": "0.00",
+    "holidayPay": "0.00",
+    "allowance": "250.00",
+    "grossPay": "15948.32",
+    "sssEe": "451.75",
+    "sssEr": "903.50",
+    "sssEc": "5.00",
+    "philhealthEe": "225.88",
+    "philhealthEr": "225.88",
+    "pagibigEe": "100.00",
+    "pagibigEr": "100.00",
+    "withholdingTax": "0.00",
+    "otherDeductions": "50.00",
+    "loanTotal": "400.00",
+    "totalDeductions": "1227.63",
+    "reimbursements": "0.00",
+    "adjustments": "0.00",
+    "netPay": "14720.69",
+    "runId": 1,
+    "runStatus": "DRAFT",
+    "period": {
+      "id": 1,
+      "code": "2026-09-A",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-15",
+      "payDate": "2026-09-25"
+    },
+    "hourlyRate": "86.8750",
+    "taxStatus": null,
+    "sssMsc": null,
+    "details": {
+      "sss": null,
+      "leavePay": "0.00",
+      "rateType": "AREA_MINIMUM",
+      "firstHalf": null,
+      "leaveDays": "0.00",
+      "allowances": [
+        {
+          "days": null,
+          "kind": "EARNING",
+          "name": "Service incentive leave",
+          "rate": "250.00",
+          "basis": "PER_CUTOFF_LESS_ABSENCES",
+          "amount": "250.00",
+          "taxable": true
+        },
+        {
+          "days": null,
+          "kind": "DEDUCTION",
+          "name": "Cash bond",
+          "rate": "50.00",
+          "basis": "PER_CUTOFF",
+          "amount": "50.00",
+          "taxable": false
+        }
+      ],
+      "categories": {
+        "RWD": {
+          "hours": "52.00",
+          "amount": "4517.50",
+          "nightDiff": "0.00"
+        },
+        "RWN": {
+          "hours": "52.00",
+          "amount": "4517.50",
+          "nightDiff": "451.75"
+        },
+        "RWN_OT": {
+          "hours": "52.00",
+          "amount": "5646.88",
+          "nightDiff": "564.69"
+        }
+      },
+      "detachments": [
+        {
+          "id": 1,
+          "name": "DEMO POST MAKATI",
+          "hours": "156.00"
+        }
+      ],
+      "taxableIncome": "15170.69",
+      "wageDetachment": "DEMO POST MAKATI",
+      "contributionBase": "9035.00"
+    },
+    "loans": [
+      {
+        "agency": "PAGIBIG",
+        "type": "Calamity loan",
+        "amount": "400.00",
+        "balance": null
+      }
+    ],
+    "sss": null,
+    "ytd": {
+      "year": "2026",
+      "employee": {
+        "grossPay": "15948.32",
+        "sss": "451.75",
+        "philhealth": "225.88",
+        "pagibig": "100.00",
+        "withholdingTax": "0.00"
+      },
+      "employer": {
+        "sss": "908.50",
+        "philhealth": "225.88",
+        "pagibig": "100.00"
+      }
+    },
+    "billingRates": {
+      "RWD": "95.57",
+      "RWN": "105.13",
+      "RWN_OT": "131.40"
+    },
+    "expenses": [],
+    "adjustmentItems": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 1,
+      "employeeId": 1,
+      "agency": "SSS",
+      "type": "Salary loan",
+      "status": "ACTIVE",
+      "grantedDate": "2026-07-20",
+      "amortization": "1000.00",
+      "deductOn": "SECOND",
+      "principal": null,
+      "startDate": "2026-08-16",
+      "endDate": "2028-08-15",
+      "notes": null
+    }
+  ]
+}

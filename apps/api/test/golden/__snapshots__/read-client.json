@@ -1,0 +1,74 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 1,
+    "code": "DEMO",
+    "name": "Demo Client (test data)",
+    "address": null,
+    "tin": null,
+    "vatRegistered": true,
+    "paymentTermsDays": 30,
+    "isActive": true,
+    "createdAt": "<datetime>",
+    "updatedAt": "<datetime>",
+    "detachments": [
+      {
+        "id": 1,
+        "clientId": 1,
+        "name": "DEMO POST MAKATI",
+        "buCode": "D001",
+        "dayShiftStart": "06:00",
+        "nightShiftStart": "18:00",
+        "zenHours": false,
+        "isActive": true,
+        "primaryApproverId": null,
+        "primaryApprover": null,
+        "secondaryApprovers": [],
+        "secondaryApproverIds": [],
+        "dtrUploaders": [],
+        "dtrUploaderIds": [],
+        "minimumWage": "695.00",
+        "deployedGuards": 5
+      },
+      {
+        "id": 3,
+        "clientId": 1,
+        "name": "DEMO POST PASIG",
+        "buCode": "D003",
+        "dayShiftStart": "06:00",
+        "nightShiftStart": "18:00",
+        "zenHours": true,
+        "isActive": true,
+        "primaryApproverId": null,
+        "primaryApprover": null,
+        "secondaryApprovers": [],
+        "secondaryApproverIds": [],
+        "dtrUploaders": [],
+        "dtrUploaderIds": [],
+        "minimumWage": "695.00",
+        "deployedGuards": 3
+      },
+      {
+        "id": 2,
+        "clientId": 1,
+        "name": "DEMO POST TAGUIG",
+        "buCode": "D002",
+        "dayShiftStart": "06:00",
+        "nightShiftStart": "18:00",
+        "zenHours": false,
+        "isActive": true,
+        "primaryApproverId": null,
+        "primaryApprover": null,
+        "secondaryApprovers": [],
+        "secondaryApproverIds": [],
+        "dtrUploaders": [],
+        "dtrUploaderIds": [],
+        "minimumWage": "695.00",
+        "deployedGuards": 0
+      }
+    ]
+  }
+}

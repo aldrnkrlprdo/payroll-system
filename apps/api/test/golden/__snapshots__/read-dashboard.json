@@ -1,0 +1,137 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "range": "2026-09-A to 2026-09-B",
+    "periods": [
+      {
+        "id": 1,
+        "code": "2026-09-A",
+        "month": "2026-09",
+        "endDate": "2026-09-15",
+        "runStatus": "DRAFT"
+      },
+      {
+        "id": 2,
+        "code": "2026-09-B",
+        "month": "2026-09",
+        "endDate": "2026-09-30",
+        "runStatus": "DRAFT"
+      }
+    ],
+    "payroll": {
+      "employees": 5,
+      "grossPay": 129956.3,
+      "deductions": 11557.17,
+      "netPay": 118399.13,
+      "employerShares": 11456.92,
+      "laborCost": 141413.22,
+      "government": {
+        "sss": {
+          "employee": 4204.75,
+          "employer": 8454.5
+        },
+        "philhealth": {
+          "employee": 2102.42,
+          "employer": 2102.42
+        },
+        "pagibig": {
+          "employee": 900,
+          "employer": 900
+        },
+        "tax": 0
+      },
+      "perPeriod": [
+        {
+          "code": "2026-09-A",
+          "computed": true,
+          "employees": 4,
+          "grossPay": 57512.21,
+          "netPay": 53197.44,
+          "employerShares": 5111.27
+        },
+        {
+          "code": "2026-09-B",
+          "computed": true,
+          "employees": 5,
+          "grossPay": 72444.09,
+          "netPay": 65201.69,
+          "employerShares": 6345.65
+        }
+      ],
+      "byDetachment": [
+        {
+          "client": "DEMO",
+          "detachment": "DEMO POST MAKATI",
+          "grossPay": 95262.28,
+          "employerShares": 8640.66,
+          "laborCost": 103902.94,
+          "employees": 4
+        },
+        {
+          "client": "DEMO",
+          "detachment": "DEMO POST TAGUIG",
+          "grossPay": 34694.02,
+          "employerShares": 2816.26,
+          "laborCost": 37510.28,
+          "employees": 1
+        }
+      ]
+    },
+    "billing": {
+      "statements": 4,
+      "drafts": 0,
+      "wages": 127710.04,
+      "agencyFee": 12773.92,
+      "vat": 1532.88,
+      "total": 142016.84,
+      "perPeriod": [
+        {
+          "code": "2026-09-A",
+          "total": 62844.97
+        },
+        {
+          "code": "2026-09-B",
+          "total": 79171.87
+        }
+      ],
+      "byClient": [
+        {
+          "code": "DEMO",
+          "name": "Demo Client (test data)",
+          "total": 142016.84
+        }
+      ]
+    },
+    "receivables": {
+      "asOf": "2026-12-01",
+      "statements": 4,
+      "total": 142016.84,
+      "overdue": 142016.84,
+      "buckets": {
+        "CURRENT": 0,
+        "D1_30": 0,
+        "D31_60": 142016.84,
+        "D61_90": 0,
+        "D90_PLUS": 0
+      }
+    },
+    "employees": {
+      "byStatus": {
+        "ACTIVE": 8,
+        "NEWLY_HIRED": 0,
+        "FLOATING": 0,
+        "RESHUFFLED": 0,
+        "ON_LEAVE": 0,
+        "AWOL": 0,
+        "RESIGNED": 0,
+        "RETIRED": 0,
+        "TERMINATED": 0
+      },
+      "licensesExpired": 0,
+      "licensesExpiring": 0
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": 403,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Your account is not linked to an employee. Ask an admin to link it on the Users page."
+  }
+}
