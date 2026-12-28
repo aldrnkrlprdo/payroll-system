@@ -26,6 +26,7 @@ import { createClientsService } from './modules/clients/clients.service.js';
 import { createEmployeeImport } from './modules/employees/employees.import.js';
 import { employeesRepository } from './modules/employees/employees.repository.js';
 import { createEmployeesService } from './modules/employees/employees.service.js';
+import { createDtrEntriesService } from './modules/dtr/dtr.entries.service.js';
 import { createDtrImportsService } from './modules/dtr/dtr.imports.service.js';
 import { historyRepository } from './modules/history/history.repository.js';
 import { createHistoryService } from './modules/history/history.service.js';
@@ -78,6 +79,7 @@ export const container = {
     recalculateEntries,
     settings: { get: getSettings, save: saveSettings },
   }),
+  dtrEntries: createDtrEntriesService({ db: prisma, transaction: inTransaction, getSettings, recalculateEntries }),
   dtrImports: createDtrImportsService({ db: prisma, transaction: inTransaction, storage: fileStorage, getSettings }),
   employees: createEmployeesService({ db: prisma, repo: employeesRepository, transaction: inTransaction, getSettings }),
   employeeImport: createEmployeeImport({ db: prisma, transaction: inTransaction }),
