@@ -6,6 +6,8 @@ These tests call the real API against the sample data and compare every response
 
 Start with a **fresh, throwaway** database that has the migrations, seed and sample data applied. The write scenarios change it, so use a new one for every run.
 
+Create it with the `C` collation, as CI does. The snapshots list rows in name order, and other locales (such as `en_US.utf8`) sort names differently. For example: `CREATE DATABASE golden TEMPLATE template0 LOCALE 'C' ENCODING 'UTF8';`.
+
 ```sh
 export DATABASE_URL=postgresql://payroll:payroll@localhost:5433/golden?schema=public
 export FIELD_ENCRYPTION_KEY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=

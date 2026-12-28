@@ -66,6 +66,8 @@ jobs:
           POSTGRES_USER: payroll
           POSTGRES_PASSWORD: payroll
           POSTGRES_DB: payroll
+          # The snapshots are recorded with the C collation; sorting by name must not depend on the host locale.
+          POSTGRES_INITDB_ARGS: --locale=C --encoding=UTF8
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U payroll" --health-interval 5s --health-timeout 3s --health-retries 10
