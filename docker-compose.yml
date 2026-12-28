@@ -1,0 +1,77 @@
+# Local development: only the database.
+#   docker compose up -d db
+# Whole stack (database, migrations, API, worker, web on http://localhost:8080):
+#   docker compose --profile app up -d --build
+# The app services read secrets from .env (copy .env.example). In production, change
+# POSTGRES_PASSWORD and put TLS in front of the web service.
+
+x-app-env: &app-env
+  env_file: .env
+  environment:
+    NODE_ENV: production
+    # These override .env, which is written for running outside Docker.
+    API_HOST: 0.0.0.0
+    API_PORT: 3100
+    LOCAL_STORAGE_DIR: /app/storage
+    DATABASE_URL: postgresql://payroll:${POSTGRES_PASSWORD:-payroll}@db:5432/payroll?schema=public
+    APP_URL: ${APP_URL:-http://localhost:8080}
+    TRUST_PROXY: ${TRUST_PROXY:-1}
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: payroll
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-payroll}
+      POSTGRES_DB: payroll
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - payroll-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U payroll -d payroll']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    profiles: [app]
+    build: { context: ., target: migrate }
+    <<: *app-env
+    depends_on:
+      db: { condition: service_healthy }
+    restart: 'no'
+
+  api:
+    profiles: [app]
+    build: { context: ., target: api }
+    <<: *app-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    volumes:
+      - payroll-storage:/app/storage
+    restart: unless-stopped
+
+  worker:
+    profiles: [app]
+    build: { context: ., target: api }
+    command: ['node', 'dist/worker.js']
+    <<: *app-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    volumes:
+      - payroll-storage:/app/storage
+    restart: unless-stopped
+
+  web:
+    profiles: [app]
+    build: { context: ., target: web }
+    depends_on: [api]
+    ports:
+      - '127.0.0.1:8080:8080'
+    restart: unless-stopped
+
+volumes:
+  payroll-db-data:
+  payroll-storage:

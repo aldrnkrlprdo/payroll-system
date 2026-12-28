@@ -1,0 +1,40 @@
+{
+  "name": "payroll-system",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @payroll/api",
+    "dev:worker": "npm run dev:worker -w @payroll/api",
+    "dev:web": "npm run dev -w @payroll/web",
+    "build": "npm run build -w @payroll/api && npm run build -w @payroll/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:migrate": "npm run db:migrate -w @payroll/api",
+    "db:deploy": "npm run db:deploy -w @payroll/api",
+    "db:seed": "npm run db:seed -w @payroll/api",
+    "db:test-data": "npm run db:test-data -w @payroll/api --"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.2.5",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "prisma@6.19.3": true,
+    "argon2@0.44.0": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.27.2": true
+  }
+}

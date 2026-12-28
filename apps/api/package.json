@@ -1,0 +1,50 @@
+{
+  "name": "@payroll/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts",
+    "dev:worker": "tsx watch --env-file-if-exists=../../.env src/worker.ts",
+    "build": "prisma generate && tsup",
+    "start": "node dist/server.js",
+    "start:worker": "node dist/worker.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "prisma": "dotenv -e ../../.env -- prisma",
+    "db:generate": "prisma generate",
+    "db:migrate": "dotenv -e ../../.env -- prisma migrate dev",
+    "db:deploy": "dotenv -e ../../.env -- prisma migrate deploy",
+    "db:seed": "dotenv -e ../../.env -- prisma db seed",
+    "db:test-data": "dotenv -e ../../.env -- tsx prisma/test-data.ts",
+    "db:test-data:multi-bu": "dotenv -e ../../.env -- tsx prisma/multi-bu-data.ts",
+    "db:studio": "dotenv -e ../../.env -- prisma studio",
+    "postinstall": "prisma generate"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.0",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/multipart": "^9.4.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@payroll/payroll-engine": "*",
+    "@payroll/shared": "*",
+    "@prisma/client": "^6.16.0",
+    "argon2": "^0.44.0",
+    "decimal.js": "^10.6.0",
+    "exceljs": "^4.4.0",
+    "fastify": "^5.6.0",
+    "pdfmake": "^0.2.20",
+    "pg-boss": "^10.3.0",
+    "pino": "^10.4.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/pdfmake": "^0.2.13",
+    "dotenv-cli": "^11.0.0",
+    "prisma": "^6.16.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.0"
+  }
+}

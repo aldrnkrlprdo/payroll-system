@@ -1,0 +1,1135 @@
+// Payroll system database schema.
+// Conventions (see architecture doc §4):
+//   - Money:  @db.Decimal(12, 2)   Hours: @db.Decimal(6, 2)   Never Float.
+//   - Government tables and rates are effective-dated (effective_from / effective_to).
+//   - Payroll and billing lines snapshot the rates they were computed with.
+//   - Government IDs and bank accounts are encrypted at the application level (*_enc columns).
+//   - Table and column names are snake_case.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  PAYROLL_OFFICER
+  APPROVER
+  BILLING
+  VIEWER
+}
+
+enum EmploymentStatus {
+  ACTIVE
+  NEWLY_HIRED
+  FLOATING
+  RESHUFFLED
+  ON_LEAVE
+  AWOL
+  RESIGNED
+  RETIRED
+  TERMINATED
+}
+
+enum PayFrequency {
+  SEMI_MONTHLY
+  WEEKLY
+  MONTHLY
+}
+
+enum RateType {
+  AREA_MINIMUM
+  FIXED_DAILY
+  /// A monthly salary: the daily rate is it over the days a month in Settings (e.g. 26).
+  MONTHLY
+}
+
+enum GovAgency {
+  SSS
+  PAGIBIG
+}
+
+enum LoanStatus {
+  ACTIVE
+  ON_HOLD
+  PAID
+  INACTIVE
+}
+
+enum CutoffHalf {
+  FIRST
+  SECOND
+  BOTH
+}
+
+enum DayType {
+  REGULAR
+  REGULAR_HOLIDAY
+  REST_DAY_REGULAR_HOLIDAY
+  SPECIAL_HOLIDAY
+  SPECIAL_HOLIDAY_REST_DAY
+  REST_DAY
+}
+
+enum HolidayType {
+  REGULAR
+  SPECIAL
+}
+
+enum HourCategory {
+  RWD
+  RWD_OT
+  RWN
+  RWN_OT
+  RHD
+  RHD_OT
+  RHN
+  RHN_OT
+  RDRH
+  RDRH_OT
+  RDRHN
+  RDRHN_OT
+  SHD
+  SHD_OT
+  SHN
+  SHN_OT
+  SHRD
+  SHRD_OT
+  SHRDN
+  SHRDN_OT
+  RD
+  RD_OT
+  RDN
+  RDN_OT
+}
+
+enum MaritalStatus {
+  SINGLE
+  MARRIED
+  WIDOWED
+  SEPARATED
+  SINGLE_PARENT
+}
+
+enum PeriodStatus {
+  OPEN
+  LOCKED
+  FINALIZED
+}
+
+enum ImportStatus {
+  STAGED
+  VALIDATED
+  COMMITTED
+  DISCARDED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum LeaveType {
+  VACATION
+  SICK
+  EMERGENCY
+  SERVICE_INCENTIVE
+  MATERNITY
+  PATERNITY
+  SOLO_PARENT
+  OTHER
+}
+
+/// Guards: sick and vacation leave is no work, no pay. Head office: paid from yearly VL and SL
+/// credits, and no SIL.
+enum EmployeeGroup {
+  GUARD
+  HEAD_OFFICE
+}
+
+enum AttendanceFlagType {
+  AWOL
+  ABSENT
+  LATE
+  UNDERTIME
+}
+
+enum ExpenseStatus {
+  FILED
+  APPROVED
+  REJECTED
+  PAID
+}
+
+enum PayrollRunStatus {
+  DRAFT
+  FINAL
+}
+
+enum StatementStatus {
+  DRAFT
+  ISSUED
+  VOID
+}
+
+// ─── Users, sessions, audit ─────────────────────────────────────────────────
+
+model User {
+  id           Int       @id @default(autoincrement())
+  username     String    @unique
+  fullName     String    @map("full_name")
+  passwordHash String    @map("password_hash")
+  role         Role
+  isActive     Boolean   @default(true) @map("is_active")
+  lastLoginAt  DateTime? @map("last_login_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  /// The employee this account belongs to: they enter their own DTR on DTR Entry.
+  employeeId   Int?      @unique @map("employee_id")
+
+  employee Employee?  @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  sessions Session[]
+  auditLog AuditLog[]
+
+  primaryApproverOf   Detachment[]         @relation("PrimaryApprover")
+  secondaryApproverOf DetachmentApprover[]
+  dtrUploaderOf       DetachmentUploader[]
+
+  @@map("users")
+}
+
+model Session {
+  /// SHA-256 of the session token. The raw token only exists in the cookie.
+  id         String   @id
+  userId     Int      @map("user_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+  lastSeenAt DateTime @default(now()) @map("last_seen_at")
+  expiresAt  DateTime @map("expires_at")
+  ip         String?
+  userAgent  String?  @map("user_agent")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  action    String
+  entity    String
+  entityId  String?  @map("entity_id")
+  before    Json?
+  after     Json?
+  ip        String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@index([userId])
+  @@map("audit_log")
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("system_settings")
+}
+
+// ─── Reference data ─────────────────────────────────────────────────────────
+
+/// Daily minimum wage per detachment (wage orders), effective-dated.
+model MinimumWage {
+  id            Int       @id @default(autoincrement())
+  detachmentId  Int       @map("detachment_id")
+  dailyRate     Decimal   @map("daily_rate") @db.Decimal(12, 2)
+  wageOrder     String?   @map("wage_order")
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+
+  detachment Detachment @relation(fields: [detachmentId], references: [id], onDelete: Cascade)
+
+  @@index([detachmentId, effectiveFrom])
+  @@map("minimum_wages")
+}
+
+model Position {
+  id       Int     @id @default(autoincrement())
+  code     String  @unique
+  name     String
+  isActive Boolean @default(true) @map("is_active")
+
+  employees    Employee[]
+  billingRates ClientBillingRate[]
+
+  @@map("positions")
+}
+
+model Holiday {
+  id   Int         @id @default(autoincrement())
+  date DateTime    @db.Date
+  name String
+  type HolidayType
+
+  /// None for a national holiday; the detachments that observe a local (provincial/city) one.
+  detachments HolidayDetachment[]
+
+  @@index([date])
+  @@map("holidays")
+}
+
+/// A detachment that observes a local holiday.
+model HolidayDetachment {
+  holidayId    Int @map("holiday_id")
+  detachmentId Int @map("detachment_id")
+
+  holiday    Holiday    @relation(fields: [holidayId], references: [id], onDelete: Cascade)
+  detachment Detachment @relation(fields: [detachmentId], references: [id], onDelete: Cascade)
+
+  @@id([holidayId, detachmentId])
+  @@index([detachmentId])
+  @@map("holiday_detachments")
+}
+
+// ─── Government tables (effective-dated) ────────────────────────────────────
+
+model SssBracket {
+  id            Int       @id @default(autoincrement())
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+  rangeFrom     Decimal   @map("range_from") @db.Decimal(12, 2)
+  /// Inclusive; null for the top bracket.
+  rangeTo       Decimal?  @map("range_to") @db.Decimal(12, 2)
+  msc           Decimal   @db.Decimal(12, 2)
+  eeRegular     Decimal   @map("ee_regular") @db.Decimal(12, 2)
+  erRegular     Decimal   @map("er_regular") @db.Decimal(12, 2)
+  ec            Decimal   @db.Decimal(12, 2)
+  eeMpf         Decimal   @map("ee_mpf") @db.Decimal(12, 2)
+  erMpf         Decimal   @map("er_mpf") @db.Decimal(12, 2)
+
+  @@index([effectiveFrom])
+  @@map("sss_table")
+}
+
+model PhilhealthRate {
+  id            Int       @id @default(autoincrement())
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+  premiumRate   Decimal   @map("premium_rate") @db.Decimal(6, 4)
+  eeShare       Decimal   @map("ee_share") @db.Decimal(6, 4)
+  floor         Decimal   @db.Decimal(12, 2)
+  ceiling       Decimal   @db.Decimal(12, 2)
+
+  @@map("philhealth_rates")
+}
+
+model PagibigRate {
+  id            Int       @id @default(autoincrement())
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+  lowThreshold  Decimal   @map("low_threshold") @db.Decimal(12, 2)
+  eeRateLow     Decimal   @map("ee_rate_low") @db.Decimal(6, 4)
+  eeRateHigh    Decimal   @map("ee_rate_high") @db.Decimal(6, 4)
+  erRate        Decimal   @map("er_rate") @db.Decimal(6, 4)
+  maxFundSalary Decimal   @map("max_fund_salary") @db.Decimal(12, 2)
+
+  @@map("pagibig_rates")
+}
+
+model TaxBracket {
+  id            Int          @id @default(autoincrement())
+  effectiveFrom DateTime     @map("effective_from") @db.Date
+  effectiveTo   DateTime?    @map("effective_to") @db.Date
+  frequency     PayFrequency
+  rangeFrom     Decimal      @map("range_from") @db.Decimal(12, 2)
+  baseTax       Decimal      @map("base_tax") @db.Decimal(12, 2)
+  rate          Decimal      @db.Decimal(6, 4)
+
+  @@index([frequency, effectiveFrom])
+  @@map("tax_tables")
+}
+
+/// Premium pay multipliers per day type (DOLE), effective-dated.
+model PayRule {
+  id            Int       @id @default(autoincrement())
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+  dayType       DayType   @map("day_type")
+  dayMultiplier Decimal   @map("day_multiplier") @db.Decimal(6, 4)
+  otMultiplier  Decimal   @map("ot_multiplier") @db.Decimal(6, 4)
+  ndRate        Decimal   @map("nd_rate") @db.Decimal(6, 4)
+
+  @@index([effectiveFrom])
+  @@map("pay_rules")
+}
+
+// ─── Clients ────────────────────────────────────────────────────────────────
+
+model Client {
+  id               Int      @id @default(autoincrement())
+  code             String   @unique
+  name             String
+  address          String?
+  tin              String?
+  vatRegistered    Boolean  @default(true) @map("vat_registered")
+  paymentTermsDays Int      @default(30) @map("payment_terms_days")
+  isActive         Boolean  @default(true) @map("is_active")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  detachments     Detachment[]
+  billingRates    ClientBillingRate[]
+  addOnRates      ClientAddOnRate[]
+  statements      BillingStatement[]
+  payments        Payment[]
+  employeeAliases EmployeeAlias[]
+
+  @@map("clients")
+}
+
+/// A client's post or branch where guards are deployed, e.g. "RSC IMUS" (BU A201).
+model Detachment {
+  id                Int     @id @default(autoincrement())
+  clientId          Int     @map("client_id")
+  name              String
+  buCode            String? @map("bu_code")
+  /// "HH:mm": when the DTR's Day and Night shifts start here. A day's RG and OT hours are counted from there.
+  dayShiftStart     String  @default("06:00") @map("day_shift_start")
+  nightShiftStart   String  @default("18:00") @map("night_shift_start")
+  /// The DTR comes as Zen Hours (each guard's hours per category for the cut-off, as on the client's
+  /// billing summary) rather than the OIC/SIC DTR Summary: picks the template and the review view.
+  zenHours          Boolean @default(false) @map("zen_hours")
+  isActive          Boolean @default(true) @map("is_active")
+  /// The user who approves the detachment's DTR; required when a detachment is saved, null only for
+  /// detachments not edited since. Secondary approvers stand in when the primary is away.
+  primaryApproverId Int?    @map("primary_approver_id")
+
+  client             Client               @relation(fields: [clientId], references: [id])
+  primaryApprover    User?                @relation("PrimaryApprover", fields: [primaryApproverId], references: [id], onDelete: SetNull)
+  secondaryApprovers DetachmentApprover[]
+  /// Approver and Billing users who upload this detachment's DTR (Time & Expense uploads every detachment's).
+  dtrUploaders       DetachmentUploader[]
+  minimumWages       MinimumWage[]
+  holidays           HolidayDetachment[]
+  assignments        EmployeeAssignment[]
+  billingRates       ClientBillingRate[]
+  addOnRates         ClientAddOnRate[]
+  dtrEntries         DtrEntry[]
+  dtrImports         DtrImport[]
+  statements         BillingStatement[]
+  payments           Payment[]
+  payrollLines       PayrollLine[]
+
+  @@unique([clientId, name])
+  @@map("detachments")
+}
+
+/// A secondary approver of a detachment's DTR, standing in for the primary approver.
+model DetachmentApprover {
+  detachmentId Int @map("detachment_id")
+  userId       Int @map("user_id")
+
+  detachment Detachment @relation(fields: [detachmentId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([detachmentId, userId])
+  @@index([userId])
+  @@map("detachment_approvers")
+}
+
+/// An Approver or Billing user who uploads a detachment's DTR: they see and upload only the
+/// detachments they are listed on.
+model DetachmentUploader {
+  detachmentId Int @map("detachment_id")
+  userId       Int @map("user_id")
+
+  detachment Detachment @relation(fields: [detachmentId], references: [id], onDelete: Cascade)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([detachmentId, userId])
+  @@index([userId])
+  @@map("detachment_uploaders")
+}
+
+/// Hourly billing rate per hour category: wage portion plus agency fee. Effective-dated.
+/// Most specific match wins: detachment + position, then detachment, then position, then client-wide.
+model ClientBillingRate {
+  id            Int          @id @default(autoincrement())
+  clientId      Int          @map("client_id")
+  detachmentId  Int?         @map("detachment_id")
+  positionId    Int?         @map("position_id")
+  category      HourCategory
+  wageRate      Decimal      @map("wage_rate") @db.Decimal(12, 2)
+  agencyFeeRate Decimal      @map("agency_fee_rate") @db.Decimal(12, 2)
+  effectiveFrom DateTime     @map("effective_from") @db.Date
+  effectiveTo   DateTime?    @map("effective_to") @db.Date
+
+  client     Client      @relation(fields: [clientId], references: [id])
+  detachment Detachment? @relation(fields: [detachmentId], references: [id])
+  position   Position?   @relation(fields: [positionId], references: [id])
+
+  @@index([clientId, effectiveFrom])
+  @@map("client_billing_rates")
+}
+
+/// What an add-on rate changes on a billing statement: a column group of the client's billing template.
+enum AddOnAppliesTo {
+  RENDERED_HOURS
+  CONFIRMED_HOURS
+  HOURLY_RATE
+  AMOUNT
+}
+
+enum AddOnType {
+  DEDUCTION
+  ADD
+}
+
+/// A client's dated contract term that changes its bill, e.g. a 7% discount on total confirmed hours.
+/// Rows of the same client, detachment and appliesTo follow one another, like billing rates.
+model ClientAddOnRate {
+  id            Int            @id @default(autoincrement())
+  clientId      Int            @map("client_id")
+  /// Null: all of the client's detachments.
+  detachmentId  Int?           @map("detachment_id")
+  name          String
+  appliesTo     AddOnAppliesTo @map("applies_to")
+  type          AddOnType
+  /// e.g. 7.00 for 7%.
+  percent       Decimal        @db.Decimal(5, 2)
+  effectiveFrom DateTime       @map("effective_from") @db.Date
+  effectiveTo   DateTime?      @map("effective_to") @db.Date
+  isActive      Boolean        @default(true) @map("is_active")
+  createdAt     DateTime       @default(now()) @map("created_at")
+
+  client     Client      @relation(fields: [clientId], references: [id])
+  detachment Detachment? @relation(fields: [detachmentId], references: [id])
+
+  @@index([clientId, effectiveFrom])
+  @@map("client_add_on_rates")
+}
+
+// ─── Employees ──────────────────────────────────────────────────────────────
+
+model Employee {
+  id                  Int              @id @default(autoincrement())
+  employeeNo          String?          @unique @map("employee_no")
+  lastName            String           @map("last_name")
+  firstName           String           @map("first_name")
+  middleName          String?          @map("middle_name")
+  suffix              String?
+  /// Legacy BIR exemption code from the masterfile (H, M2, ...). Kept on record only.
+  taxStatus           String?          @map("tax_status")
+  /// A single parent has no PhilHealth employee share and no withholding tax deducted.
+  maritalStatus       MaritalStatus?   @map("marital_status")
+  dateOfBirth         DateTime?        @map("date_of_birth") @db.Date
+  bankAccountEnc      String?          @map("bank_account_enc")
+  tinEnc              String?          @map("tin_enc")
+  sssNoEnc            String?          @map("sss_no_enc")
+  philhealthNoEnc     String?          @map("philhealth_no_enc")
+  pagibigNoEnc        String?          @map("pagibig_no_enc")
+  licenseNo           String?          @map("license_no")
+  licenseExpiry       DateTime?        @map("license_expiry") @db.Date
+  dateHired           DateTime?        @map("date_hired") @db.Date
+  positionId          Int              @map("position_id")
+  status              EmploymentStatus @default(ACTIVE)
+  statusEffectiveDate DateTime?        @map("status_effective_date") @db.Date
+  payFrequency        PayFrequency     @default(SEMI_MONTHLY) @map("pay_frequency")
+  group               EmployeeGroup    @default(GUARD) @map("employee_group")
+  /// Head office staff's own VL and SL credits a year; null takes the number in Settings.
+  vlCredits           Decimal?         @map("vl_credits") @db.Decimal(5, 2)
+  slCredits           Decimal?         @map("sl_credits") @db.Decimal(5, 2)
+  /// In a contractual position (Settings → Payroll), the government deductions taken (SSS, PHILHEALTH,
+  /// PAGIBIG, TAX); none else is. Settings deductions, loans and their own deductions go as for anyone.
+  contractualDeductions String[]       @default([]) @map("contractual_deductions")
+  createdAt           DateTime         @default(now()) @map("created_at")
+  updatedAt           DateTime         @updatedAt @map("updated_at")
+
+  position     Position             @relation(fields: [positionId], references: [id])
+  rates        EmployeeRate[]
+  assignments  EmployeeAssignment[]
+  loans        EmployeeLoan[]
+  allowances   EmployeeAllowance[]
+  user         User?
+  dtrEntries   DtrEntry[]
+  leaveRecords LeaveRecord[]
+  attendance   AttendanceFlag[]
+  expenses     Expense[]
+  payrollLines PayrollLine[]
+  adjustments  PayrollAdjustment[]
+  billingLines BillingLine[]
+  aliases      EmployeeAlias[]
+
+  @@index([lastName, firstName])
+  @@index([status])
+  @@map("employees")
+}
+
+/// Pay rate history. AREA_MINIMUM follows the detachment's minimum wage; FIXED_DAILY pays the
+/// employee's own `dailyRate`, above that minimum or fixed.
+model EmployeeRate {
+  id            Int       @id @default(autoincrement())
+  employeeId    Int       @map("employee_id")
+  rateType      RateType  @map("rate_type")
+  dailyRate     Decimal?  @map("daily_rate") @db.Decimal(12, 2)
+  /// A MONTHLY rate's salary a month.
+  monthlyRate   Decimal?  @map("monthly_rate") @db.Decimal(12, 2)
+  effectiveFrom DateTime  @map("effective_from") @db.Date
+  effectiveTo   DateTime? @map("effective_to") @db.Date
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId, effectiveFrom])
+  @@map("employee_rates")
+}
+
+/// Deployment history: which detachment (and so client) an employee is assigned to.
+model EmployeeAssignment {
+  id           Int       @id @default(autoincrement())
+  employeeId   Int       @map("employee_id")
+  detachmentId Int       @map("detachment_id")
+  startDate    DateTime  @map("start_date") @db.Date
+  endDate      DateTime? @map("end_date") @db.Date
+
+  employee   Employee   @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  detachment Detachment @relation(fields: [detachmentId], references: [id])
+
+  @@index([employeeId, startDate])
+  @@index([detachmentId])
+  @@map("client_assignments")
+}
+
+/// Recurring loan amortization deducted from payroll. Only Active loans are deducted, between
+/// start_date and end_date; On hold, Paid and Inactive loans are not.
+model EmployeeLoan {
+  id           Int        @id @default(autoincrement())
+  employeeId   Int        @map("employee_id")
+  agency       GovAgency
+  /// A loan type name from Settings, e.g. "Salary loan".
+  type         String
+  status       LoanStatus @default(ACTIVE)
+  /// When the agency granted the loan.
+  grantedDate  DateTime?  @map("granted_date") @db.Date
+  amortization Decimal    @db.Decimal(12, 2)
+  deductOn     CutoffHalf @map("deduct_on")
+  principal    Decimal?   @db.Decimal(12, 2)
+  startDate    DateTime   @map("start_date") @db.Date
+  endDate      DateTime?  @map("end_date") @db.Date
+  notes        String?
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  employee   Employee               @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  deductions PayrollLineDeduction[]
+
+  @@index([employeeId])
+  @@map("employee_loans")
+}
+
+/// An allowance or deduction of one employee's own, or how a Settings allowance is paid to them.
+model EmployeeAllowance {
+  id         Int       @id @default(autoincrement())
+  employeeId Int       @map("employee_id")
+  /// ADD: the employee's own. OVERRIDE: paid in place of the Settings allowance of the same name. EXCLUDE: that Settings allowance is not paid.
+  mode       String
+  name       String
+  /// EARNING or DEDUCTION, as in Settings.
+  kind       String
+  /// Null for EXCLUDE.
+  amount     Decimal?  @db.Decimal(12, 2)
+  /// PER_CUTOFF, PER_DAY, DAYS_PER_YEAR or PER_CUTOFF_LESS_ABSENCES, as in Settings; null for EXCLUDE.
+  basis      String?
+  taxable    Boolean   @default(false)
+  startDate  DateTime  @map("start_date") @db.Date
+  endDate    DateTime? @map("end_date") @db.Date
+  notes      String?
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+
+  @@index([employeeId])
+  @@map("employee_allowances")
+}
+
+// ─── Payroll periods ────────────────────────────────────────────────────────
+
+model PayrollPeriod {
+  id          Int          @id @default(autoincrement())
+  /// e.g. "2026-08-A" (1st-15th) or "2026-08-B" (16th-end).
+  code        String       @unique
+  half        CutoffHalf
+  startDate   DateTime     @map("start_date") @db.Date
+  endDate     DateTime     @map("end_date") @db.Date
+  payDate     DateTime     @map("pay_date") @db.Date
+  status      PeriodStatus @default(OPEN)
+  lockedAt    DateTime?    @map("locked_at")
+  lockedBy    Int?         @map("locked_by")
+  finalizedAt DateTime?    @map("finalized_at")
+  finalizedBy Int?         @map("finalized_by")
+  createdAt   DateTime     @default(now()) @map("created_at")
+
+  dtrImports  DtrImport[]
+  dtrEntries  DtrEntry[]
+  attendance  AttendanceFlag[]
+  expenses    Expense[]
+  runs        PayrollRun[]
+  adjustments PayrollAdjustment[] @relation("AdjustmentTarget")
+  sourceOf    PayrollAdjustment[] @relation("AdjustmentSource")
+  statements  BillingStatement[]
+
+  @@map("payroll_periods")
+}
+
+// ─── DTR ────────────────────────────────────────────────────────────────────
+
+model DtrImport {
+  id           Int          @id @default(autoincrement())
+  periodId     Int          @map("period_id")
+  detachmentId Int?         @map("detachment_id")
+  fileKey      String       @map("file_key")
+  originalName String       @map("original_name")
+  status       ImportStatus @default(STAGED)
+  rowCount     Int          @default(0) @map("row_count")
+  errorCount   Int          @default(0) @map("error_count")
+  uploadedBy   Int          @map("uploaded_by")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  committedAt  DateTime?    @map("committed_at")
+  /// Leave marked in a DTR Summary's day cells ("VL", "SL 4"), checked: filed for approval on commit.
+  leaveRows    Json         @default("[]") @map("leave_rows")
+
+  period     PayrollPeriod @relation(fields: [periodId], references: [id])
+  detachment Detachment?   @relation(fields: [detachmentId], references: [id])
+  rows       DtrStaging[]
+  entries    DtrEntry[]
+  leave      LeaveRecord[]
+
+  @@map("dtr_imports")
+}
+
+model DtrStaging {
+  id         Int       @id @default(autoincrement())
+  importId   Int       @map("import_id")
+  rowNumber  Int       @map("row_number")
+  raw        Json
+  employeeNo String?   @map("employee_no")
+  employeeId Int?      @map("employee_id")
+  workDate   DateTime? @map("work_date") @db.Date
+  timeIn     String?   @map("time_in")
+  timeOut    String?   @map("time_out")
+  errors     Json      @default("[]")
+  isValid    Boolean   @default(false) @map("is_valid")
+
+  import DtrImport @relation(fields: [importId], references: [id], onDelete: Cascade)
+
+  @@index([importId])
+  @@map("dtr_staging")
+}
+
+enum EmployeeAliasKind {
+  NAME
+  ID
+}
+
+/// A name or ID as a client's third-party DTR (Zen Hours) writes it, matched to an employee by hand
+/// on an upload, so later uploads for the client find the employee by it.
+model EmployeeAlias {
+  id         Int               @id @default(autoincrement())
+  clientId   Int               @map("client_id")
+  kind       EmployeeAliasKind
+  /// Normalized: a name's words in order ("DELA CRUZ JUAN P"), an ID's letters and digits ("A429001").
+  alias      String
+  employeeId Int               @map("employee_id")
+  matchedBy  Int               @map("matched_by")
+  createdAt  DateTime          @default(now()) @map("created_at")
+  updatedAt  DateTime          @updatedAt @map("updated_at")
+
+  client   Client   @relation(fields: [clientId], references: [id])
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  @@unique([clientId, kind, alias])
+  @@map("employee_aliases")
+}
+
+model DtrEntry {
+  id               Int            @id @default(autoincrement())
+  periodId         Int            @map("period_id")
+  employeeId       Int            @map("employee_id")
+  detachmentId     Int            @map("detachment_id")
+  importId         Int?           @map("import_id")
+  /// The cut-off's first day for cut-off totals.
+  workDate         DateTime       @map("work_date") @db.Date
+  /// "HH:mm"; time_out earlier than time_in means the shift ends the next day. Both are null for
+  /// cut-off totals (a Zen Hours upload): hours entered per category for the whole cut-off, one
+  /// entry per day type, never recomputed from times.
+  timeIn           String?        @map("time_in")
+  timeOut          String?        @map("time_out")
+  scheduledIn      String?        @map("scheduled_in")
+  scheduledOut     String?        @map("scheduled_out")
+  isRestDay        Boolean        @default(false) @map("is_rest_day")
+  /// Minutes paid at the regular rate before overtime, as a DTR Summary's RG records them; null applies the 8-hour rule.
+  regularMinutes   Int?           @map("regular_minutes")
+  /// Unpaid break left out of the hours: the shift's break in Settings when the entry was uploaded.
+  breakMinutes     Int            @default(0) @map("break_minutes")
+  dayType          DayType        @map("day_type")
+  lateMinutes      Int            @default(0) @map("late_minutes")
+  undertimeMinutes Int            @default(0) @map("undertime_minutes")
+  /// Saved on DTR Entry but not submitted for approval yet: only the employee sees it.
+  draft            Boolean        @default(false)
+  status           ApprovalStatus @default(PENDING)
+  approvedBy       Int?           @map("approved_by")
+  approvedAt       DateTime?      @map("approved_at")
+  remarks          String?
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  period     PayrollPeriod   @relation(fields: [periodId], references: [id])
+  employee   Employee        @relation(fields: [employeeId], references: [id])
+  detachment Detachment      @relation(fields: [detachmentId], references: [id])
+  import     DtrImport?      @relation(fields: [importId], references: [id])
+  hours      DtrEntryHours[]
+
+  @@unique([employeeId, workDate, timeIn])
+  @@index([periodId, status])
+  @@map("dtr_entries")
+}
+
+/// Computed hours breakdown per category (payroll-engine breakdownShift).
+model DtrEntryHours {
+  entryId  Int          @map("entry_id")
+  category HourCategory
+  hours    Decimal      @db.Decimal(6, 2)
+
+  entry DtrEntry @relation(fields: [entryId], references: [id], onDelete: Cascade)
+
+  @@id([entryId, category])
+  @@map("dtr_entry_hours")
+}
+
+model LeaveRecord {
+  id         Int            @id @default(autoincrement())
+  employeeId Int            @map("employee_id")
+  type       LeaveType
+  startDate  DateTime       @map("start_date") @db.Date
+  endDate    DateTime       @map("end_date") @db.Date
+  days       Decimal        @db.Decimal(8, 4)
+  /// The hours entered on the Timesheet; days are these over the hours of a day. Null when filed in days.
+  hours      Decimal?       @db.Decimal(5, 2)
+  /// The leave code it was filed under on the OIC Timesheet (Settings → Leave codes); null when filed in Attendance.
+  code       String?
+  /// Filed on DTR Entry but not submitted for approval yet: only the employee sees it.
+  draft      Boolean        @default(false)
+  isPaid     Boolean        @default(false) @map("is_paid")
+  status     ApprovalStatus @default(PENDING)
+  approvedBy Int?           @map("approved_by")
+  remarks    String?
+  createdAt  DateTime       @default(now()) @map("created_at")
+
+  /// The DTR upload it came from; null when filed on DTR Entry.
+  importId   Int?           @map("import_id")
+
+  employee Employee   @relation(fields: [employeeId], references: [id])
+  import   DtrImport? @relation(fields: [importId], references: [id], onDelete: SetNull)
+
+  @@index([employeeId, startDate])
+  @@index([importId])
+  @@map("leave_records")
+}
+
+model AttendanceFlag {
+  id         Int                @id @default(autoincrement())
+  employeeId Int                @map("employee_id")
+  periodId   Int                @map("period_id")
+  date       DateTime           @db.Date
+  type       AttendanceFlagType
+  minutes    Int?
+  remarks    String?
+  resolved   Boolean            @default(false)
+  createdAt  DateTime           @default(now()) @map("created_at")
+
+  employee Employee      @relation(fields: [employeeId], references: [id])
+  period   PayrollPeriod @relation(fields: [periodId], references: [id])
+
+  @@unique([employeeId, date, type])
+  @@index([periodId])
+  @@map("attendance_flags")
+}
+
+// ─── Expenses ───────────────────────────────────────────────────────────────
+
+model Expense {
+  id            Int           @id @default(autoincrement())
+  employeeId    Int           @map("employee_id")
+  periodId      Int           @map("period_id")
+  category      String
+  description   String
+  amount        Decimal       @db.Decimal(12, 2)
+  expenseDate   DateTime      @map("expense_date") @db.Date
+  status        ExpenseStatus @default(FILED)
+  filedBy       Int           @map("filed_by")
+  approvedBy    Int?          @map("approved_by")
+  approvedAt    DateTime?     @map("approved_at")
+  payrollLineId Int?          @map("payroll_line_id")
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  employee    Employee            @relation(fields: [employeeId], references: [id])
+  period      PayrollPeriod       @relation(fields: [periodId], references: [id])
+  payrollLine PayrollLine?        @relation(fields: [payrollLineId], references: [id])
+  attachments ExpenseAttachment[]
+
+  @@index([periodId, status])
+  @@map("expenses")
+}
+
+model ExpenseAttachment {
+  id        Int      @id @default(autoincrement())
+  expenseId Int      @map("expense_id")
+  fileKey   String   @map("file_key")
+  fileName  String   @map("file_name")
+  mimeType  String   @map("mime_type")
+  size      Int
+  createdAt DateTime @default(now()) @map("created_at")
+
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+
+  @@map("expense_attachments")
+}
+
+// ─── Payroll ────────────────────────────────────────────────────────────────
+
+model PayrollRun {
+  id         Int              @id @default(autoincrement())
+  periodId   Int              @map("period_id")
+  status     PayrollRunStatus @default(DRAFT)
+  computedAt DateTime         @default(now()) @map("computed_at")
+  computedBy Int              @map("computed_by")
+  notes      String?
+
+  period PayrollPeriod @relation(fields: [periodId], references: [id])
+  lines  PayrollLine[]
+
+  @@index([periodId])
+  @@map("payroll_runs")
+}
+
+/// One employee's pay for one run. Rates and brackets are snapshotted.
+model PayrollLine {
+  id                Int      @id @default(autoincrement())
+  runId             Int      @map("run_id")
+  employeeId        Int      @map("employee_id")
+  detachmentId      Int?     @map("detachment_id")
+  // Snapshot of inputs
+  dailyRate         Decimal  @map("daily_rate") @db.Decimal(12, 2)
+  hourlyRate        Decimal  @map("hourly_rate") @db.Decimal(12, 4)
+  taxStatus         String?  @map("tax_status")
+  minimumWageEarner Boolean  @map("minimum_wage_earner")
+  sssBracketId      Int?     @map("sss_bracket_id")
+  sssMsc            Decimal? @map("sss_msc") @db.Decimal(12, 2)
+  taxBracketId      Int?     @map("tax_bracket_id")
+  /// Per-category hours, multipliers, and amounts used.
+  details           Json
+  // Earnings
+  basicPay          Decimal  @map("basic_pay") @db.Decimal(12, 2)
+  /// Service incentive leave of payrolls computed before it moved to the allowances; 0 since.
+  silIncentive      Decimal  @map("sil_incentive") @db.Decimal(12, 2)
+  nightDiffPay      Decimal  @map("night_diff_pay") @db.Decimal(12, 2)
+  overtimePay       Decimal  @map("overtime_pay") @db.Decimal(12, 2)
+  restDayPay        Decimal  @map("rest_day_pay") @db.Decimal(12, 2)
+  holidayPay        Decimal  @map("holiday_pay") @db.Decimal(12, 2)
+  /// All allowances from Settings, taxable or not; `details.allowances` has each one.
+  allowance         Decimal  @db.Decimal(12, 2)
+  grossPay          Decimal  @map("gross_pay") @db.Decimal(12, 2)
+  // Deductions
+  sssEe             Decimal  @map("sss_ee") @db.Decimal(12, 2)
+  sssEr             Decimal  @map("sss_er") @db.Decimal(12, 2)
+  sssEc             Decimal  @map("sss_ec") @db.Decimal(12, 2)
+  philhealthEe      Decimal  @map("philhealth_ee") @db.Decimal(12, 2)
+  philhealthEr      Decimal  @map("philhealth_er") @db.Decimal(12, 2)
+  pagibigEe         Decimal  @map("pagibig_ee") @db.Decimal(12, 2)
+  pagibigEr         Decimal  @map("pagibig_er") @db.Decimal(12, 2)
+  withholdingTax    Decimal  @map("withholding_tax") @db.Decimal(12, 2)
+  /// Deductions from Settings, e.g. the cash bond; `details.allowances` has each one.
+  otherDeductions   Decimal  @map("other_deductions") @db.Decimal(12, 2)
+  loanTotal         Decimal  @map("loan_total") @db.Decimal(12, 2)
+  totalDeductions   Decimal  @map("total_deductions") @db.Decimal(12, 2)
+  // Additions outside gross
+  reimbursements    Decimal  @db.Decimal(12, 2)
+  adjustments       Decimal  @db.Decimal(12, 2)
+  netPay            Decimal  @map("net_pay") @db.Decimal(12, 2)
+
+  run        PayrollRun             @relation(fields: [runId], references: [id], onDelete: Cascade)
+  employee   Employee               @relation(fields: [employeeId], references: [id])
+  detachment Detachment?            @relation(fields: [detachmentId], references: [id])
+  deductions PayrollLineDeduction[]
+  expenses   Expense[]
+  payslip    Payslip?
+
+  @@unique([runId, employeeId])
+  @@map("payroll_lines")
+}
+
+model PayrollLineDeduction {
+  id     Int       @id @default(autoincrement())
+  lineId Int       @map("line_id")
+  loanId Int?      @map("loan_id")
+  /// Snapshot of the loan's agency and type when deducted.
+  agency GovAgency
+  type   String
+  amount Decimal   @db.Decimal(12, 2)
+
+  line PayrollLine   @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  loan EmployeeLoan? @relation(fields: [loanId], references: [id])
+
+  @@map("payroll_line_deductions")
+}
+
+/// Corrections to finalized periods, applied in the next open period.
+model PayrollAdjustment {
+  id             Int      @id @default(autoincrement())
+  employeeId     Int      @map("employee_id")
+  periodId       Int      @map("period_id")
+  sourcePeriodId Int?     @map("source_period_id")
+  description    String
+  amount         Decimal  @db.Decimal(12, 2)
+  createdBy      Int      @map("created_by")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  employee     Employee       @relation(fields: [employeeId], references: [id])
+  period       PayrollPeriod  @relation("AdjustmentTarget", fields: [periodId], references: [id])
+  sourcePeriod PayrollPeriod? @relation("AdjustmentSource", fields: [sourcePeriodId], references: [id])
+
+  @@index([periodId])
+  @@map("payroll_adjustments")
+}
+
+model Payslip {
+  id          Int      @id @default(autoincrement())
+  lineId      Int      @unique @map("line_id")
+  fileKey     String   @map("file_key")
+  generatedAt DateTime @default(now()) @map("generated_at")
+
+  line PayrollLine @relation(fields: [lineId], references: [id], onDelete: Cascade)
+
+  @@map("payslips")
+}
+
+// ─── Billing and collections ────────────────────────────────────────────────
+
+model BillingStatement {
+  id              Int             @id @default(autoincrement())
+  statementNo     String?         @unique @map("statement_no")
+  clientId        Int             @map("client_id")
+  detachmentId    Int?            @map("detachment_id")
+  periodId        Int             @map("period_id")
+  statementDate   DateTime        @map("statement_date") @db.Date
+  dueDate         DateTime        @map("due_date") @db.Date
+  wagesTotal      Decimal         @map("wages_total") @db.Decimal(12, 2)
+  agencyFeeTotal  Decimal         @map("agency_fee_total") @db.Decimal(12, 2)
+  vatRate         Decimal         @map("vat_rate") @db.Decimal(6, 4)
+  vatAmount       Decimal         @map("vat_amount") @db.Decimal(12, 2)
+  adjustments     Decimal         @db.Decimal(12, 2)
+  /// The Settings deductions as taken off this statement: [{ name, rate, base, amount }].
+  deductions      Json            @default("[]")
+  deductionsTotal Decimal         @default(0) @map("deductions_total") @db.Decimal(12, 2)
+  /// The add-on rates as applied to this statement: [{ name, appliesTo, type, percent, amount }].
+  addOns          Json            @default("[]") @map("add_ons")
+  totalAmount     Decimal         @map("total_amount") @db.Decimal(12, 2)
+  status          StatementStatus @default(DRAFT)
+  issuedAt        DateTime?       @map("issued_at")
+  fileKey         String?         @map("file_key")
+  createdAt       DateTime        @default(now()) @map("created_at")
+
+  client      Client              @relation(fields: [clientId], references: [id])
+  detachment  Detachment?         @relation(fields: [detachmentId], references: [id])
+  period      PayrollPeriod       @relation(fields: [periodId], references: [id])
+  lines       BillingLine[]
+  allocations PaymentAllocation[]
+
+  @@index([clientId, status])
+  @@map("billing_statements")
+}
+
+/// Hours × client billing rate per employee per category. Rates are snapshotted.
+model BillingLine {
+  id              Int          @id @default(autoincrement())
+  statementId     Int          @map("statement_id")
+  employeeId      Int          @map("employee_id")
+  positionName    String       @map("position_name")
+  category        HourCategory
+  renderedHours   Decimal      @map("rendered_hours") @db.Decimal(6, 2)
+  confirmedHours  Decimal      @map("confirmed_hours") @db.Decimal(6, 2)
+  wageRate        Decimal      @map("wage_rate") @db.Decimal(12, 2)
+  agencyFeeRate   Decimal      @map("agency_fee_rate") @db.Decimal(12, 2)
+  wagesAmount     Decimal      @map("wages_amount") @db.Decimal(12, 2)
+  agencyFeeAmount Decimal      @map("agency_fee_amount") @db.Decimal(12, 2)
+
+  statement BillingStatement @relation(fields: [statementId], references: [id], onDelete: Cascade)
+  employee  Employee         @relation(fields: [employeeId], references: [id])
+
+  @@index([statementId])
+  @@map("billing_lines")
+}
+
+model Payment {
+  id           Int      @id @default(autoincrement())
+  clientId     Int      @map("client_id")
+  /// The detachment (store) that paid; null on older payments that paid statements of several.
+  detachmentId Int?     @map("detachment_id")
+  receivedDate DateTime @map("received_date") @db.Date
+  amount       Decimal  @db.Decimal(12, 2)
+  method       String
+  referenceNo  String?  @map("reference_no")
+  notes        String?
+  recordedBy   Int      @map("recorded_by")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  client      Client              @relation(fields: [clientId], references: [id])
+  detachment  Detachment?         @relation(fields: [detachmentId], references: [id])
+  allocations PaymentAllocation[]
+  attachments PaymentAttachment[]
+
+  @@index([clientId, receivedDate])
+  @@index([detachmentId, receivedDate])
+  @@map("payments")
+}
+
+/// An image of a payment's proof, e.g. a deposit slip or check. The file is in storage under file_key.
+model PaymentAttachment {
+  id        Int      @id @default(autoincrement())
+  paymentId Int      @map("payment_id")
+  fileKey   String   @map("file_key")
+  fileName  String   @map("file_name")
+  mimeType  String   @map("mime_type")
+  size      Int
+  createdAt DateTime @default(now()) @map("created_at")
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId])
+  @@map("payment_attachments")
+}
+
+model PaymentAllocation {
+  id          Int     @id @default(autoincrement())
+  paymentId   Int     @map("payment_id")
+  statementId Int     @map("statement_id")
+  amount      Decimal @db.Decimal(12, 2)
+
+  payment   Payment          @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  statement BillingStatement @relation(fields: [statementId], references: [id])
+
+  @@unique([paymentId, statementId])
+  @@map("payment_allocations")
+}

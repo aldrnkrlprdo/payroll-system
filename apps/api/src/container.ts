@@ -1,0 +1,39 @@
+import { inTransaction, prisma } from './infrastructure/database/prisma.js';
+import { argon2Hasher } from './infrastructure/security/password.js';
+import { fileStorage } from './infrastructure/storage/storage.js';
+import { enqueue, QUEUES } from './infrastructure/queue/jobs.js';
+import { logger } from './infrastructure/logging/logger.js';
+import { createAuthService } from './modules/auth/auth.service.js';
+import { recalculateEntries } from './modules/dtr/dtr.recalculate.js';
+import { periodsRepository } from './modules/periods/periods.repository.js';
+import { createPeriodsService } from './modules/periods/periods.service.js';
+import { lockPeriodRow } from './shared/period-status.js';
+import { usersRepository } from './modules/users/users.repository.js';
+import { createUsersService } from './modules/users/users.service.js';
+import { getSettings } from './shared/settings.js';
+
+// Composition root: the one place that wires concrete infrastructure into services.
+// Routes take services from here; tests build services with fakes instead.
+
+export const container = {
+  storage: fileStorage,
+  users: createUsersService({ db: prisma, repo: usersRepository, hasher: argon2Hasher, transaction: inTransaction }),
+  auth: createAuthService({
+    db: prisma,
+    users: usersRepository,
+    hasher: argon2Hasher,
+    settings: getSettings,
+    dummyHash: argon2Hasher.hash('not-a-real-password'),
+  }),
+  periods: createPeriodsService({
+    db: prisma,
+    repo: periodsRepository,
+    transaction: inTransaction,
+    lockRow: lockPeriodRow,
+    recalculateEntries,
+    queuePayslips: (runId) => enqueue(QUEUES.payslips, { runId }),
+    onQueueError: (err) => logger.error({ err }, 'could not queue payslip generation'),
+  }),
+};
+
+export type Container = typeof container;
