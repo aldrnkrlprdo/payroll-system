@@ -51,9 +51,13 @@ Dependencies point inward: `modules` may use `core`, `infrastructure` and `share
 | `<name>.routes.ts` | HTTP only: guards, parse input with Zod, call the service, set the status code. |
 | `<name>.service.ts` | Business rules, transactions and audit entries. Built by a factory that receives its dependencies. |
 | `<name>.repository.ts` | Prisma queries, and nothing else. Each function takes a `Db` (the client or an open transaction), so the service decides the transaction boundary. |
-| `<name>.lifecycle.ts`, `*.calc.ts` … | Pure rules (state machines, calculations), tested without a database. |
+| `<name>.lifecycle.ts`, `*.calc.ts`, `*.rules.ts` … | Pure rules (state machines, calculations), tested without a database. |
+| `<name>.serialize.ts`, `*.report.ts`, `*.sheets.ts` | Pure shaping: rows to API responses, figures to workbooks. |
+| `<name>.domain.ts`, `*.statements.ts`, `*.validation.ts` … | Domain operations that several services share. They take an open transaction (`tx`) and never start one themselves. |
 
-`users`, `auth` and `periods` follow this structure fully and are the reference modules. Older modules still query Prisma from their route files. Move each one to the same shape when you next change it: create the repository, move the handler bodies into a service, and keep the route file thin. Their pure rules (`billing.calc`, `dtr.sheet`, `payroll.sss` …) are already separate and tested.
+Every module follows this shape. No route file imports Prisma; the only exception is the health check's database ping. `users`, `auth` and `periods` are the smallest examples to read first. Larger modules split their service by use case: `dtr.imports.service.ts` handles uploads and `dtr.entries.service.ts` handles review and the timesheet; `employees.import.ts` and `clients.import.ts` handle the spreadsheet imports.
+
+Services take a signed-in request as their `actor` (`actorOf(req)`) for audit entries and ownership checks. They never read `req` or `reply` beyond that. File downloads come back from the service as `{ filename, data }` or a workbook, and the route sets the headers.
 
 ## Design patterns in use
 
@@ -92,3 +96,4 @@ The API only enqueues jobs. `worker.ts` reads `jobs/index.ts` and, for each hand
 - Services: built with fake repositories, a fake hasher and a pass-through transaction.
 - HTTP: `app.test.ts` builds the real app with no database and checks headers, guards, CSRF and error shapes.
 - Migrations: CI applies every migration to a fresh PostgreSQL and checks that the result matches `schema.prisma`.
+- Golden master: `test/golden/` runs scenarios against the real app and a seeded PostgreSQL, and compares every response with the recorded snapshots (`npm run test:golden`; CI runs it as the `golden` job). These scenarios cover each module's reads, writes, error cases and downloads. A refactor must leave the snapshots unchanged. Record them again (`npm run test:golden -- -u`) only for an intended change in behavior, and review the snapshot diff.
