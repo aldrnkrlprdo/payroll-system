@@ -6,6 +6,8 @@ import { logger } from './infrastructure/logging/logger.js';
 import { createAuthService } from './modules/auth/auth.service.js';
 import { govTablesRepository } from './modules/gov-tables/gov-tables.repository.js';
 import { createGovTablesService } from './modules/gov-tables/gov-tables.service.js';
+import { historyRepository } from './modules/history/history.repository.js';
+import { createHistoryService } from './modules/history/history.service.js';
 import { referenceRepository } from './modules/reference/reference.repository.js';
 import { createReferenceService } from './modules/reference/reference.service.js';
 import { recalculateEntries } from './modules/dtr/dtr.recalculate.js';
@@ -46,6 +48,7 @@ export const container = {
     recalculateEntries,
     settings: { get: getSettings, save: saveSettings },
   }),
+  history: createHistoryService({ db: prisma, repo: historyRepository }),
 };
 
 export type Container = typeof container;
