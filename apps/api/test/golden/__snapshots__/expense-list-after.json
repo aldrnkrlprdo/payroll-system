@@ -1,0 +1,24 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 2,
+      "employeeId": 2,
+      "employeeNo": "DEMO-002",
+      "employeeName": "REYES, MARIA",
+      "periodId": 3,
+      "category": "Meals",
+      "description": "Taxi to client site",
+      "amount": "120.50",
+      "expenseDate": "2026-10-05",
+      "status": "REJECTED",
+      "filedBy": "System Administrator",
+      "decidedBy": "System Administrator",
+      "decidedAt": "<datetime>",
+      "attachments": []
+    }
+  ]
+}

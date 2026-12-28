@@ -85,6 +85,22 @@ export class Client {
     });
   }
 
+  /** Posts one file as multipart/form-data, in the field "file". */
+  upload(url: string, file: { name: string; type: string; data: Buffer }) {
+    const boundary = '----golden-master-boundary';
+    const payload = Buffer.concat([
+      Buffer.from(`--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="${file.name}"\r\nContent-Type: ${file.type}\r\n\r\n`),
+      file.data,
+      Buffer.from(`\r\n--${boundary}--\r\n`),
+    ]);
+    return this.app.inject({
+      method: 'POST',
+      url: `/api${url}`,
+      headers: { cookie: this.cookie, origin: APP_URL, 'content-type': `multipart/form-data; boundary=${boundary}` },
+      payload,
+    });
+  }
+
   async json<T = any>(url: string): Promise<T> {
     const res = await this.request('GET', url);
     if (res.statusCode !== 200) throw new Error(`GET ${url}: ${res.statusCode} ${res.body}`);
@@ -92,10 +108,16 @@ export class Client {
   }
 }
 
-/** Calls the route and compares its response with the snapshot named after it. */
-export async function expectGolden(client: Client, name: string, method: InjectOptions['method'], url: string, payload?: unknown) {
-  const res = await client.request(method, url, payload);
+type Response = Awaited<ReturnType<FastifyInstance['inject']>>;
+
+/** Compares a response with the snapshot of that name. */
+export async function expectRecorded(name: string, res: Response) {
   const recorded = await record(res);
   await expect(JSON.stringify(recorded, null, 2) + '\n').toMatchFileSnapshot(`./__snapshots__/${name}.json`);
   return res;
+}
+
+/** Calls the route and compares its response with the snapshot named after it. */
+export async function expectGolden(client: Client, name: string, method: InjectOptions['method'], url: string, payload?: unknown) {
+  return expectRecorded(name, await client.request(method, url, payload));
 }

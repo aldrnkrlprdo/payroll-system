@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Attach a photo (JPG, PNG, WEBP) or a PDF of the receipt"
+  }
+}

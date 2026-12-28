@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "inline; filename*=UTF-8''receipt.png",
+    "content-type": "image/png"
+  },
+  "body": {
+    "bytes": true
+  }
+}
