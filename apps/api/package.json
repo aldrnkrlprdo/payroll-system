@@ -26,7 +26,7 @@
   "dependencies": {
     "@fastify/cookie": "^11.0.0",
     "@fastify/helmet": "^13.2.1",
-    "@fastify/multipart": "^9.4.0",
+    "@fastify/multipart": "^10.1.10",
     "@fastify/rate-limit": "^10.3.0",
     "@payroll/payroll-engine": "*",
     "@payroll/shared": "*",
