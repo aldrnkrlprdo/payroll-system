@@ -1,6 +1,6 @@
 import { purgeExpiredSessions } from '../core/auth/index.js';
 import { QUEUES } from '../infrastructure/queue/jobs.js';
-import { generateRunPayslips } from '../modules/payslips/payslips.service.js';
+import { container } from '../container.js';
 
 /** A background job: the queue it listens on, an optional cron schedule, and what it does. */
 export interface JobHandler<T = unknown> {
@@ -13,7 +13,7 @@ export interface JobHandler<T = unknown> {
 const payslips: JobHandler<{ runId: number }> = {
   queue: QUEUES.payslips,
   async handle({ runId }) {
-    return { runId, stored: await generateRunPayslips(runId) };
+    return { runId, stored: await container.payslips.generateRun(runId) };
   },
 };
 

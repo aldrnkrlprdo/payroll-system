@@ -3,6 +3,7 @@ import type { Prisma } from '@prisma/client';
 import type { FastifyPluginAsync } from 'fastify';
 import { z } from 'zod';
 import { prisma } from '../../infrastructure/database/prisma.js';
+import { container } from '../../container.js';
 import { audit } from '../../core/audit/audit.js';
 import { requireAnyPermission, requirePermission } from '../../core/auth/index.js';
 import { isoDate, money } from '../../shared/format.js';
@@ -10,7 +11,6 @@ import { badRequest, idParam, notFound } from '../../core/http/index.js';
 import { assertPeriodStatus } from '../../shared/period-status.js';
 import { fullName } from '../employees/employees.service.js';
 import { billingRatesOf } from '../billing/billing.rates.js';
-import { loanDeductionsByLine, yearToDate } from '../payslips/payslips.service.js';
 import { computePayrollRun, type LineDetails } from './payroll.compute.js';
 import { sssPartsOf } from './payroll.sss.js';
 
@@ -142,10 +142,10 @@ export const payrollRoutes: FastifyPluginAsync = async (app) => {
     if (!line) throw notFound('Payroll line');
     const [adjustments, loans, billingRates, sss, ytd] = await Promise.all([
       prisma.payrollAdjustment.findMany({ where: { periodId: line.run.periodId, employeeId: line.employeeId } }),
-      loanDeductionsByLine({ id }),
+      container.payslips.loanDeductionsByLine({ id }),
       billingRatesOf(line.run.periodId, line.employeeId),
       sssPartsOf([line]),
-      yearToDate([line]),
+      container.payslips.yearToDate([line]),
     ]);
     return {
       ...serializeLine(line),

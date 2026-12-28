@@ -10,6 +10,9 @@ import { attendanceRepository } from './modules/attendance/attendance.repository
 import { createAttendanceService } from './modules/attendance/attendance.service.js';
 import { expensesRepository } from './modules/expenses/expenses.repository.js';
 import { createExpensesService } from './modules/expenses/expenses.service.js';
+import { payslipsRepository } from './modules/payslips/payslips.repository.js';
+import { createPayslipsService } from './modules/payslips/payslips.service.js';
+import { sssPartsOf } from './modules/payroll/payroll.sss.js';
 import { historyRepository } from './modules/history/history.repository.js';
 import { createHistoryService } from './modules/history/history.service.js';
 import { referenceRepository } from './modules/reference/reference.repository.js';
@@ -53,6 +56,14 @@ export const container = {
     settings: { get: getSettings, save: saveSettings },
   }),
   history: createHistoryService({ db: prisma, repo: historyRepository }),
+  payslips: createPayslipsService({
+    db: prisma,
+    repo: payslipsRepository,
+    storage: fileStorage,
+    getSettings,
+    sssPartsOf,
+    queueStore: (runId) => enqueue(QUEUES.payslips, { runId }),
+  }),
   expenses: createExpensesService({ db: prisma, repo: expensesRepository, transaction: inTransaction, storage: fileStorage }),
   attendance: createAttendanceService({ db: prisma, repo: attendanceRepository, transaction: inTransaction, getSettings }),
 };
