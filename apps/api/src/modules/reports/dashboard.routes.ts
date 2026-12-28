@@ -1,3 +1,4 @@
+import { container } from "../../container.js";
 import {
   AGING_BUCKET_LABELS,
   AgingBucket,
@@ -10,7 +11,6 @@ import { prisma } from "../../infrastructure/database/prisma.js";
 import { requirePermission } from "../../core/auth/index.js";
 import { isoDate, todayManila } from "../../shared/format.js";
 import { getSettings } from "../../shared/settings.js";
-import { receivables } from "../payments/payments.routes.js";
 import { round2, summarizePayroll } from "././reports.cost.js";
 import {
   employeeScope,
@@ -90,7 +90,7 @@ export async function dashboardData(f: ReportFilter) {
     byClient.set(s.client.code, c);
   }
 
-  const open = await receivables(today, {
+  const open = await container.payments.receivables(today, {
     clientId: f.clientId,
     detachmentId: f.detachmentId,
   });
