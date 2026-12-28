@@ -8,6 +8,8 @@ import { govTablesRepository } from './modules/gov-tables/gov-tables.repository.
 import { createGovTablesService } from './modules/gov-tables/gov-tables.service.js';
 import { attendanceRepository } from './modules/attendance/attendance.repository.js';
 import { createAttendanceService } from './modules/attendance/attendance.service.js';
+import { expensesRepository } from './modules/expenses/expenses.repository.js';
+import { createExpensesService } from './modules/expenses/expenses.service.js';
 import { historyRepository } from './modules/history/history.repository.js';
 import { createHistoryService } from './modules/history/history.service.js';
 import { referenceRepository } from './modules/reference/reference.repository.js';
@@ -51,6 +53,7 @@ export const container = {
     settings: { get: getSettings, save: saveSettings },
   }),
   history: createHistoryService({ db: prisma, repo: historyRepository }),
+  expenses: createExpensesService({ db: prisma, repo: expensesRepository, transaction: inTransaction, storage: fileStorage }),
   attendance: createAttendanceService({ db: prisma, repo: attendanceRepository, transaction: inTransaction, getSettings }),
 };
 
