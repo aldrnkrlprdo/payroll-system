@@ -1,0 +1,46 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 1,
+      "client": {
+        "code": "DEMO",
+        "name": "Demo Client (test data)"
+      },
+      "clientId": 1,
+      "detachment": {
+        "id": 1,
+        "name": "DEMO POST MAKATI"
+      },
+      "receivedDate": "2026-10-20",
+      "amount": "10000.00",
+      "method": "BANK_TRANSFER",
+      "referenceNo": "REF-1",
+      "notes": null,
+      "applied": "10000.00",
+      "allocations": [
+        {
+          "statementId": 1,
+          "statementNo": "SOA-2026-0001",
+          "amount": "6000.00"
+        },
+        {
+          "statementId": 3,
+          "statementNo": "SOA-2026-0003",
+          "amount": "4000.00"
+        }
+      ],
+      "attachments": [
+        {
+          "id": 1,
+          "fileName": "slip.png",
+          "mimeType": "image/png",
+          "size": 70
+        }
+      ]
+    }
+  ]
+}

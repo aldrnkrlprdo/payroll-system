@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Upload a photo (JPG, PNG or WEBP) of the deposit slip, check or receipt"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "created": 1,
+    "warnings": [
+      "DEMO POST MAKATI: already issued, not regenerated. Void it first to bill again."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Period 2026-10-A is open. Billing statements can be generated only while it is locked or finalized."
+  }
+}

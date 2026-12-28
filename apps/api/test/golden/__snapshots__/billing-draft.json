@@ -1,0 +1,97 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 5,
+    "statementNo": null,
+    "status": "DRAFT",
+    "client": {
+      "id": 1,
+      "code": "DEMO",
+      "name": "Demo Client (test data)",
+      "paymentTermsDays": 30
+    },
+    "detachment": {
+      "id": 2,
+      "name": "DEMO POST TAGUIG",
+      "buCode": "D002"
+    },
+    "period": {
+      "id": 2,
+      "code": "2026-09-B",
+      "startDate": "2026-09-16",
+      "endDate": "2026-09-30",
+      "status": "LOCKED"
+    },
+    "statementDate": "2026-09-30",
+    "dueDate": "2026-10-30",
+    "wagesTotal": "6216.73",
+    "agencyFeeTotal": "1032.30",
+    "vatRate": "0.1200",
+    "vatAmount": "123.88",
+    "adjustments": "-100.00",
+    "deductions": [],
+    "deductionsTotal": "0.00",
+    "addOns": [],
+    "totalAmount": "7272.91",
+    "paid": "0.00",
+    "balance": "7272.91",
+    "issuedAt": null,
+    "guards": [
+      {
+        "employeeId": 5,
+        "employeeNo": "DEMO-005",
+        "name": "VILLANUEVA, RAMON",
+        "position": "Officer-in-Charge",
+        "lines": [
+          {
+            "id": 27,
+            "category": "RWD",
+            "rendered": "54.00",
+            "confirmed": "10.00",
+            "wageRate": "86.88",
+            "agencyFeeRate": "8.69",
+            "wages": "868.80",
+            "agencyFee": "469.26",
+            "payrollRate": "86.88"
+          },
+          {
+            "id": 28,
+            "category": "RWD_OT",
+            "rendered": "36.00",
+            "confirmed": "34.20",
+            "wageRate": "108.59",
+            "agencyFeeRate": "10.86",
+            "wages": "3713.78",
+            "agencyFee": "390.96",
+            "payrollRate": "108.59"
+          },
+          {
+            "id": 29,
+            "category": "RWN",
+            "rendered": "8.00",
+            "confirmed": "7.60",
+            "wageRate": "95.57",
+            "agencyFeeRate": "9.56",
+            "wages": "726.33",
+            "agencyFee": "76.48",
+            "payrollRate": "95.56"
+          },
+          {
+            "id": 30,
+            "category": "RWN_OT",
+            "rendered": "8.00",
+            "confirmed": "7.60",
+            "wageRate": "119.45",
+            "agencyFeeRate": "11.95",
+            "wages": "907.82",
+            "agencyFee": "95.60",
+            "payrollRate": "119.45"
+          }
+        ]
+      }
+    ]
+  }
+}

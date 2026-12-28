@@ -1,0 +1,183 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"Collection report 2026-11-15.xlsx\"",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "Aging summary",
+      "rows": [
+        [
+          "SAMPLE COMPANY INC."
+        ],
+        [
+          "Collection report as of 2026-11-15"
+        ],
+        [
+          "Client",
+          "Detachment / store",
+          "SOA",
+          "Current",
+          "1–30 days",
+          "31–60 days",
+          "61–90 days",
+          "Over 90 days",
+          "Total outstanding"
+        ],
+        [
+          "DEMO — Demo Client (test data)",
+          "DEMO POST MAKATI",
+          "",
+          0,
+          63694.77,
+          45367.87,
+          0,
+          0,
+          109062.64
+        ],
+        [
+          "",
+          "",
+          "SOA-2026-0001 (2026-09-A)",
+          null,
+          null,
+          45367.87,
+          null,
+          null,
+          45367.87
+        ],
+        [
+          "",
+          "",
+          "SOA-2026-0003 (2026-09-B)",
+          null,
+          63694.77,
+          null,
+          null,
+          null,
+          63694.77
+        ],
+        [
+          "DEMO — Demo Client (test data)",
+          "DEMO POST TAGUIG",
+          "",
+          0,
+          7272.91,
+          11477.1,
+          0,
+          0,
+          18750.01
+        ],
+        [
+          "",
+          "",
+          "SOA-2026-0002 (2026-09-A)",
+          null,
+          null,
+          11477.1,
+          null,
+          null,
+          11477.1
+        ],
+        [
+          "",
+          "",
+          "SOA-2026-0005 (2026-09-B)",
+          null,
+          7272.91,
+          null,
+          null,
+          null,
+          7272.91
+        ],
+        [
+          "TOTAL",
+          "",
+          "",
+          0,
+          70967.68,
+          56844.97,
+          0,
+          0,
+          127812.65
+        ]
+      ]
+    },
+    {
+      "name": "Statements",
+      "rows": [
+        [
+          "Client",
+          "Statement No.",
+          "Detachment",
+          "Period",
+          "Statement date",
+          "Due date",
+          "Amount",
+          "Paid",
+          "Balance",
+          "Days past due",
+          "Aging",
+          "Status"
+        ],
+        [
+          "DEMO — Demo Client (test data)",
+          "SOA-2026-0001",
+          "DEMO POST MAKATI",
+          "2026-09-A",
+          "2026-09-15",
+          "2026-10-15",
+          51367.87,
+          6000,
+          45367.87,
+          31,
+          "31–60 days",
+          "Overdue"
+        ],
+        [
+          "DEMO — Demo Client (test data)",
+          "SOA-2026-0002",
+          "DEMO POST TAGUIG",
+          "2026-09-A",
+          "2026-09-15",
+          "2026-10-15",
+          11477.1,
+          0,
+          11477.1,
+          31,
+          "31–60 days",
+          "Overdue"
+        ],
+        [
+          "DEMO — Demo Client (test data)",
+          "SOA-2026-0003",
+          "DEMO POST MAKATI",
+          "2026-09-B",
+          "2026-09-30",
+          "2026-10-30",
+          67694.77,
+          4000,
+          63694.77,
+          16,
+          "1–30 days",
+          "Overdue"
+        ],
+        [
+          "DEMO — Demo Client (test data)",
+          "SOA-2026-0005",
+          "DEMO POST TAGUIG",
+          "2026-09-B",
+          "2026-10-05",
+          "2026-11-04",
+          7272.91,
+          0,
+          7272.91,
+          11,
+          "1–30 days",
+          "Overdue"
+        ]
+      ]
+    }
+  ]
+}

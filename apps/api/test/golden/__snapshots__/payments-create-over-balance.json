@@ -1,0 +1,9 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "999999.00 is more than the 51367.87 left on SOA-2026-0001"
+  }
+}

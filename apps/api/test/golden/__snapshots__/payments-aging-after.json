@@ -1,0 +1,81 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "asOf": "2026-12-31",
+    "rows": [
+      {
+        "clientId": 1,
+        "code": "DEMO",
+        "name": "Demo Client (test data)",
+        "detachmentId": 1,
+        "detachment": "DEMO POST MAKATI",
+        "buckets": {
+          "CURRENT": "0.00",
+          "D1_30": "0.00",
+          "D31_60": "0.00",
+          "D61_90": "119062.64",
+          "D90_PLUS": "0.00"
+        },
+        "total": "119062.64",
+        "statements": [
+          {
+            "id": 1,
+            "statementNo": "SOA-2026-0001",
+            "period": "2026-09-A",
+            "dueDate": "2026-10-15",
+            "daysPastDue": 77,
+            "bucket": "D61_90",
+            "balance": "51367.87"
+          },
+          {
+            "id": 3,
+            "statementNo": "SOA-2026-0003",
+            "period": "2026-09-B",
+            "dueDate": "2026-10-30",
+            "daysPastDue": 62,
+            "bucket": "D61_90",
+            "balance": "67694.77"
+          }
+        ]
+      },
+      {
+        "clientId": 1,
+        "code": "DEMO",
+        "name": "Demo Client (test data)",
+        "detachmentId": 2,
+        "detachment": "DEMO POST TAGUIG",
+        "buckets": {
+          "CURRENT": "0.00",
+          "D1_30": "0.00",
+          "D31_60": "7272.91",
+          "D61_90": "11477.10",
+          "D90_PLUS": "0.00"
+        },
+        "total": "18750.01",
+        "statements": [
+          {
+            "id": 2,
+            "statementNo": "SOA-2026-0002",
+            "period": "2026-09-A",
+            "dueDate": "2026-10-15",
+            "daysPastDue": 77,
+            "bucket": "D61_90",
+            "balance": "11477.10"
+          },
+          {
+            "id": 5,
+            "statementNo": "SOA-2026-0005",
+            "period": "2026-09-B",
+            "dueDate": "2026-11-04",
+            "daysPastDue": 57,
+            "bucket": "D31_60",
+            "balance": "7272.91"
+          }
+        ]
+      }
+    ]
+  }
+}

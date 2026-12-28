@@ -1,0 +1,45 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 5,
+      "statementNo": null,
+      "status": "DRAFT",
+      "client": {
+        "id": 1,
+        "code": "DEMO",
+        "name": "Demo Client (test data)",
+        "paymentTermsDays": 30
+      },
+      "detachment": {
+        "id": 2,
+        "name": "DEMO POST TAGUIG",
+        "buCode": "D002"
+      },
+      "period": {
+        "id": 2,
+        "code": "2026-09-B",
+        "startDate": "2026-09-16",
+        "endDate": "2026-09-30",
+        "status": "LOCKED"
+      },
+      "statementDate": "2026-09-30",
+      "dueDate": "2026-10-30",
+      "wagesTotal": "10320.92",
+      "agencyFeeTotal": "1032.30",
+      "vatRate": "0.1200",
+      "vatAmount": "123.88",
+      "adjustments": "0.00",
+      "deductions": [],
+      "deductionsTotal": "0.00",
+      "addOns": [],
+      "totalAmount": "11477.10",
+      "paid": "0.00",
+      "balance": "11477.10",
+      "issuedAt": null
+    }
+  ]
+}

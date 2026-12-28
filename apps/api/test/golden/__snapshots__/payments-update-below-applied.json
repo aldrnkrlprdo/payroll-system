@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "10000.00 of this payment is applied to statements, so the amount can't be lower",
+    "details": [
+      {
+        "path": "amount",
+        "message": "10000.00 of this payment is applied to statements, so the amount can't be lower"
+      }
+    ]
+  }
+}
