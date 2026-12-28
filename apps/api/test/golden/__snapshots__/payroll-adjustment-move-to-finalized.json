@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Period 2026-09-A is finalized. Adjustments can be added only while it is open or locked."
+  }
+}

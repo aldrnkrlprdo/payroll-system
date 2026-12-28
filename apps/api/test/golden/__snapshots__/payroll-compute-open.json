@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Period 2026-10-A is open. Payroll can be computed only while it is locked."
+  }
+}

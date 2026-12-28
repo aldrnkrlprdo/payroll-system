@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Please check the highlighted fields",
+    "details": [
+      {
+        "path": "amount",
+        "message": "Enter a non-zero amount"
+      }
+    ]
+  }
+}

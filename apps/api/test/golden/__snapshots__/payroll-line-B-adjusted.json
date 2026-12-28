@@ -1,0 +1,140 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 13,
+    "employeeId": 1,
+    "employeeNo": "DEMO-001",
+    "employeeName": "SANTOS, JUAN",
+    "position": "Security Guard",
+    "detachment": "DEMO POST MAKATI",
+    "client": "DEMO",
+    "dailyRate": "695.00",
+    "minimumWageEarner": true,
+    "daysPerMonth": null,
+    "officer": false,
+    "fixedPayDays": null,
+    "leavePay": "0.00",
+    "basicPay": "9035.00",
+    "silIncentive": "0.00",
+    "nightDiffPay": "0.00",
+    "overtimePay": "5646.88",
+    "restDayPay": "0.00",
+    "holidayPay": "0.00",
+    "allowance": "250.00",
+    "grossPay": "14931.88",
+    "sssEe": "451.75",
+    "sssEr": "903.50",
+    "sssEc": "5.00",
+    "philhealthEe": "225.88",
+    "philhealthEr": "225.88",
+    "pagibigEe": "100.00",
+    "pagibigEr": "100.00",
+    "withholdingTax": "0.00",
+    "otherDeductions": "50.00",
+    "loanTotal": "1000.00",
+    "totalDeductions": "1827.63",
+    "reimbursements": "0.00",
+    "adjustments": "300.00",
+    "netPay": "13404.25",
+    "runId": 3,
+    "runStatus": "DRAFT",
+    "period": {
+      "id": 2,
+      "code": "2026-09-B",
+      "startDate": "2026-09-16",
+      "endDate": "2026-09-30",
+      "payDate": "2026-10-10"
+    },
+    "hourlyRate": "86.8750",
+    "taxStatus": null,
+    "sssMsc": null,
+    "details": {
+      "sss": null,
+      "leavePay": "0.00",
+      "rateType": "AREA_MINIMUM",
+      "firstHalf": null,
+      "leaveDays": "0.00",
+      "allowances": [
+        {
+          "days": null,
+          "kind": "EARNING",
+          "name": "Service incentive leave",
+          "rate": "250.00",
+          "basis": "PER_CUTOFF_LESS_ABSENCES",
+          "amount": "250.00",
+          "taxable": true
+        },
+        {
+          "days": null,
+          "kind": "DEDUCTION",
+          "name": "Cash bond",
+          "rate": "50.00",
+          "basis": "PER_CUTOFF",
+          "amount": "50.00",
+          "taxable": false
+        }
+      ],
+      "categories": {
+        "RWD": {
+          "hours": "104.00",
+          "amount": "9035.00",
+          "nightDiff": "0.00"
+        },
+        "RWD_OT": {
+          "hours": "52.00",
+          "amount": "5646.88",
+          "nightDiff": "0.00"
+        }
+      },
+      "detachments": [
+        {
+          "id": 1,
+          "name": "DEMO POST MAKATI",
+          "hours": "156.00"
+        }
+      ],
+      "taxableIncome": "14154.25",
+      "wageDetachment": "DEMO POST MAKATI",
+      "contributionBase": "9035.00"
+    },
+    "loans": [
+      {
+        "agency": "SSS",
+        "type": "Salary loan",
+        "amount": "1000.00",
+        "balance": null
+      }
+    ],
+    "sss": null,
+    "ytd": {
+      "year": "2026",
+      "employee": {
+        "grossPay": "29863.76",
+        "sss": "903.50",
+        "philhealth": "451.76",
+        "pagibig": "200.00",
+        "withholdingTax": "0.00"
+      },
+      "employer": {
+        "sss": "1817.00",
+        "philhealth": "451.76",
+        "pagibig": "200.00"
+      }
+    },
+    "billingRates": {
+      "RWD": "95.57",
+      "RWD_OT": "119.45"
+    },
+    "expenses": [],
+    "adjustmentItems": [
+      {
+        "id": 1,
+        "description": "Underpaid holiday, 2026-09-A",
+        "amount": "300.00"
+      }
+    ]
+  }
+}

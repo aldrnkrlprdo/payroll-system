@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 1,
+      "employeeId": 1,
+      "employeeNo": "DEMO-001",
+      "employeeName": "SANTOS, JUAN",
+      "description": "Underpaid holiday, 2026-09-A",
+      "amount": "300.00",
+      "sourcePeriodId": 1,
+      "sourcePeriod": "2026-09-A",
+      "createdAt": "<datetime>"
+    }
+  ]
+}
