@@ -8,6 +8,8 @@ export type Db = Prisma.TransactionClient | PrismaClient;
 export interface TransactionOptions {
   /** Milliseconds before the transaction is rolled back (Prisma's default is 5 s). */
   timeout?: number;
+  /** Milliseconds to wait for a connection to start it (Prisma's default is 2 s). */
+  maxWait?: number;
 }
 
 /** Runs the work in one database transaction (unit of work). */
