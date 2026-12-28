@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "DEMO POST MAKATI has guards deployed (now or before), DTR uploads, payroll records and billing statements, so it can't be deleted. Mark it inactive instead."
+  }
+}

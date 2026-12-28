@@ -1,0 +1,17 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 25,
+    "clientId": 2,
+    "detachmentId": 4,
+    "positionId": null,
+    "category": "RWD",
+    "wageRate": "80",
+    "agencyFeeRate": "12",
+    "effectiveFrom": "<datetime>",
+    "effectiveTo": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 2,
+      "detachmentId": 4,
+      "detachment": "ACME NORTH MALL",
+      "name": "Volume discount",
+      "appliesTo": "CONFIRMED_HOURS",
+      "type": "DEDUCTION",
+      "percent": "9.00",
+      "effectiveFrom": "2026-05-01",
+      "effectiveTo": null,
+      "isActive": true
+    },
+    {
+      "id": 1,
+      "detachmentId": null,
+      "detachment": null,
+      "name": "Volume discount",
+      "appliesTo": "CONFIRMED_HOURS",
+      "type": "DEDUCTION",
+      "percent": "7.00",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null,
+      "isActive": true
+    }
+  ]
+}

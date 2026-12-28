@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Statement SOA-2026-0001 was issued at this rate, so it can't change. Add a new rate instead."
+  }
+}

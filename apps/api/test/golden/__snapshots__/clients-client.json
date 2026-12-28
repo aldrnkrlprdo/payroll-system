@@ -1,0 +1,48 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 2,
+    "code": "ACME",
+    "name": "Acme Retail Inc.",
+    "address": "2 Test Road",
+    "tin": "123-456",
+    "vatRegistered": false,
+    "paymentTermsDays": 30,
+    "isActive": true,
+    "createdAt": "<datetime>",
+    "updatedAt": "<datetime>",
+    "detachments": [
+      {
+        "id": 4,
+        "clientId": 2,
+        "name": "ACME NORTH MALL",
+        "buCode": "A001",
+        "dayShiftStart": "07:00",
+        "nightShiftStart": "19:00",
+        "zenHours": false,
+        "isActive": true,
+        "primaryApproverId": 2,
+        "primaryApprover": {
+          "id": 2,
+          "fullName": "Test APPROVER"
+        },
+        "secondaryApprovers": [],
+        "secondaryApproverIds": [],
+        "dtrUploaders": [
+          {
+            "id": 3,
+            "fullName": "Test BILLING"
+          }
+        ],
+        "dtrUploaderIds": [
+          3
+        ],
+        "minimumWage": null,
+        "deployedGuards": 0
+      }
+    ]
+  }
+}

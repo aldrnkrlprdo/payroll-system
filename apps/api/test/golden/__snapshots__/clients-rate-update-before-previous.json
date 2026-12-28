@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "The billing rate must start after the one before it (2026-01-01)",
+    "details": [
+      {
+        "path": "effectiveFrom",
+        "message": "The billing rate must start after the one before it (2026-01-01)"
+      }
+    ]
+  }
+}

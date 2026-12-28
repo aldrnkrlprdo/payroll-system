@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 4,
+    "clientId": 2,
+    "name": "ACME NORTH MALL",
+    "buCode": "A001",
+    "dayShiftStart": "07:00",
+    "nightShiftStart": "19:00",
+    "zenHours": false,
+    "isActive": true,
+    "primaryApproverId": 2,
+    "secondaryApproverIds": [],
+    "dtrUploaderIds": [
+      3
+    ]
+  }
+}

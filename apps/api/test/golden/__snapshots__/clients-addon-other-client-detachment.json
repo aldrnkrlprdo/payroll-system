@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Pick one of this client's detachments",
+    "details": [
+      {
+        "path": "detachmentId",
+        "message": "Pick one of this client's detachments"
+      }
+    ]
+  }
+}

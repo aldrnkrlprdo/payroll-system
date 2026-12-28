@@ -1,0 +1,19 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Please check the highlighted fields",
+    "details": [
+      {
+        "path": "code",
+        "message": "Required"
+      },
+      {
+        "path": "name",
+        "message": "Required"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "committed": true,
+    "counts": {
+      "create": 2,
+      "update": 0,
+      "unchanged": 6,
+      "errors": 0
+    },
+    "rows": [
+      {
+        "sheet": "Clients",
+        "row": 2,
+        "action": "unchanged",
+        "name": "Acme Retail Inc.",
+        "key": "ACME",
+        "changes": [],
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "sheet": "Clients",
+        "row": 3,
+        "action": "unchanged",
+        "name": "Demo Client (test data)",
+        "key": "DEMO",
+        "changes": [],
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "sheet": "Clients",
+        "row": 4,
+        "action": "create",
+        "name": "Bulk Client",
+        "key": "BULK",
+        "changes": [],
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "sheet": "Detachments",
+        "row": 2,
+        "action": "unchanged",
+        "name": "ACME NORTH MALL",
+        "key": "ACME",
+        "changes": [],
+        "errors": [],
+        "warnings": [
+          "Shift code: 07:00 is not a shift in Settings"
+        ]
+      },
+      {
+        "sheet": "Detachments",
+        "row": 3,
+        "action": "unchanged",
+        "name": "DEMO POST MAKATI",
+        "key": "DEMO",
+        "changes": [],
+        "errors": [],
+        "warnings": [
+          "Shift code: 06:00 is not a shift in Settings"
+        ]
+      },
+      {
+        "sheet": "Detachments",
+        "row": 4,
+        "action": "unchanged",
+        "name": "DEMO POST PASIG",
+        "key": "DEMO",
+        "changes": [],
+        "errors": [],
+        "warnings": [
+          "Shift code: 06:00 is not a shift in Settings"
+        ]
+      },
+      {
+        "sheet": "Detachments",
+        "row": 5,
+        "action": "unchanged",
+        "name": "DEMO POST TAGUIG",
+        "key": "DEMO",
+        "changes": [],
+        "errors": [],
+        "warnings": [
+          "Shift code: 06:00 is not a shift in Settings"
+        ]
+      },
+      {
+        "sheet": "Detachments",
+        "row": 6,
+        "action": "create",
+        "name": "BULK POST",
+        "key": "BULK",
+        "changes": [],
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  }
+}

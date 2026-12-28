@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 25,
+      "detachment": "ACME NORTH MALL",
+      "detachmentId": 4,
+      "position": null,
+      "positionId": null,
+      "category": "RWD",
+      "wageRate": "80.00",
+      "agencyFeeRate": "12.00",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": null
+    }
+  ]
+}
