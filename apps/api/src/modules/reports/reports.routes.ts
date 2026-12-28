@@ -1,3 +1,5 @@
+import type { PayrollService } from '../payroll/payroll.service.js';
+import { container } from '../../container.js';
 import {
   bocAccountDigits,
   bocAccountProblem,
@@ -26,7 +28,6 @@ import { getSettings } from '../../shared/settings.js';
 import { cipher, employeeInclude, fullName } from '../employees/employees.service.js';
 import { addStatementSheet } from '../billing/billing.excel.js';
 import { statementExport, statementWithLines } from '../billing/billing.serialize.js';
-import { loadRun } from '../payroll/payroll.routes.js';
 import type { LineDetails } from '../payroll/payroll.compute.js';
 import { employerShares, laborCost, laborCostByDetachment, round2 } from './reports.cost.js';
 import { employeeScope, lineScope, rangeLabel, ReportFilterQuery, reportRun, resolvePeriods, scopeLabel } from './reports.filters.js';
@@ -167,7 +168,7 @@ function bocSetupProblems(bank: { bocCompanyCode: string; bocMotherAccount: stri
 }
 
 /** One run's payroll register sheet, with totals and the signatories. */
-function registerSheet(wb: ExcelJS.Workbook, name: string, run: Awaited<ReturnType<typeof loadRun>>, settings: Awaited<ReturnType<typeof getSettings>>, scope: string | null) {
+function registerSheet(wb: ExcelJS.Workbook, name: string, run: Awaited<ReturnType<PayrollService["loadRun"]>>, settings: Awaited<ReturnType<typeof getSettings>>, scope: string | null) {
   const p = run.period;
   const ws = wb.addWorksheet(name, {
     pageSetup: {
@@ -500,7 +501,7 @@ export const reportRoutes: FastifyPluginAsync = async (app) => {
     const wb = new ExcelJS.Workbook();
     const runs = [];
     for (const id of runIds) {
-      const loaded = await loadRun(id);
+      const loaded = await container.payroll.loadRun(id);
       const run = {
         ...loaded,
         lines: loaded.lines.filter((l) => (!q.detachmentId || l.detachmentId === q.detachmentId) && (!ofClient || (l.detachmentId !== null && ofClient.has(l.detachmentId)))),

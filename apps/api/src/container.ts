@@ -17,6 +17,9 @@ import { billingRepository } from './modules/billing/billing.repository.js';
 import { createBillingService } from './modules/billing/billing.service.js';
 import { paymentsRepository } from './modules/payments/payments.repository.js';
 import { createPaymentsService } from './modules/payments/payments.service.js';
+import { computePayrollRun } from './modules/payroll/payroll.compute.js';
+import { payrollRepository } from './modules/payroll/payroll.repository.js';
+import { createPayrollService } from './modules/payroll/payroll.service.js';
 import { historyRepository } from './modules/history/history.repository.js';
 import { createHistoryService } from './modules/history/history.service.js';
 import { referenceRepository } from './modules/reference/reference.repository.js';
@@ -31,6 +34,15 @@ import { getSettings, saveSettings } from './shared/settings.js';
 
 // Composition root: the one place that wires concrete infrastructure into services.
 // Routes take services from here; tests build services with fakes instead.
+
+const payslips = createPayslipsService({
+  db: prisma,
+  repo: payslipsRepository,
+  storage: fileStorage,
+  getSettings,
+  sssPartsOf,
+  queueStore: (runId) => enqueue(QUEUES.payslips, { runId }),
+});
 
 export const container = {
   storage: fileStorage,
@@ -62,14 +74,8 @@ export const container = {
   history: createHistoryService({ db: prisma, repo: historyRepository }),
   billing: createBillingService({ db: prisma, repo: billingRepository, transaction: inTransaction, getSettings }),
   payments: createPaymentsService({ db: prisma, repo: paymentsRepository, transaction: inTransaction, storage: fileStorage, getSettings }),
-  payslips: createPayslipsService({
-    db: prisma,
-    repo: payslipsRepository,
-    storage: fileStorage,
-    getSettings,
-    sssPartsOf,
-    queueStore: (runId) => enqueue(QUEUES.payslips, { runId }),
-  }),
+  payslips,
+  payroll: createPayrollService({ db: prisma, repo: payrollRepository, transaction: inTransaction, compute: computePayrollRun, sssPartsOf, payslips }),
   expenses: createExpensesService({ db: prisma, repo: expensesRepository, transaction: inTransaction, storage: fileStorage }),
   attendance: createAttendanceService({ db: prisma, repo: attendanceRepository, transaction: inTransaction, getSettings }),
 };
