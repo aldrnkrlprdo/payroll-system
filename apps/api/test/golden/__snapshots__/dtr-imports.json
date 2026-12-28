@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 2,
+      "originalName": "dtr.xlsx",
+      "detachment": {
+        "id": 1,
+        "name": "DEMO POST MAKATI",
+        "client": "DEMO"
+      },
+      "status": "COMMITTED",
+      "rowCount": 3,
+      "errorCount": 0,
+      "uploadedBy": "System Administrator",
+      "createdAt": "<datetime>",
+      "committedAt": "<datetime>"
+    },
+    {
+      "id": 1,
+      "originalName": "dtr.xlsx",
+      "detachment": {
+        "id": 1,
+        "name": "DEMO POST MAKATI",
+        "client": "DEMO"
+      },
+      "status": "DISCARDED",
+      "rowCount": 4,
+      "errorCount": 1,
+      "uploadedBy": "System Administrator",
+      "createdAt": "<datetime>",
+      "committedAt": null
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Period 2026-09-B is locked. Its DTR can only change while it is open."
+  }
+}

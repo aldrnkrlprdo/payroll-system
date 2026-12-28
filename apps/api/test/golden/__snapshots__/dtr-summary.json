@@ -1,0 +1,35 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "detachmentId": 1,
+      "name": "DEMO POST MAKATI",
+      "client": "DEMO",
+      "pending": 59,
+      "approved": 1,
+      "rejected": 0,
+      "approver": null
+    },
+    {
+      "detachmentId": 3,
+      "name": "DEMO POST PASIG",
+      "client": "DEMO",
+      "pending": 4,
+      "approved": 0,
+      "rejected": 0,
+      "approver": null
+    },
+    {
+      "detachmentId": 2,
+      "name": "DEMO POST TAGUIG",
+      "client": "DEMO",
+      "pending": 11,
+      "approved": 0,
+      "rejected": 0,
+      "approver": null
+    }
+  ]
+}

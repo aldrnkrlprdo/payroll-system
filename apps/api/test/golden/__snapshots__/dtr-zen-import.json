@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 3,
+    "originalName": "dtr.xlsx",
+    "status": "STAGED",
+    "rowCount": 1,
+    "errorCount": 1,
+    "warningCount": 1,
+    "uploadedBy": "System Administrator",
+    "createdAt": "<datetime>",
+    "committedAt": null,
+    "period": {
+      "id": 3,
+      "code": "2026-10-A",
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-15",
+      "status": "OPEN"
+    },
+    "detachment": {
+      "id": 3,
+      "name": "DEMO POST PASIG",
+      "client": "DEMO"
+    },
+    "rows": [
+      {
+        "id": 18,
+        "rowNumber": 9,
+        "raw": {
+          "RWD": "40",
+          "employeeNo": "Z-77",
+          "employeeName": "DOE, JOHN"
+        },
+        "employeeId": null,
+        "employeeName": null,
+        "employeeNo": null,
+        "issues": [
+          {
+            "field": "employeeNo",
+            "message": "Employee ID \"Z-77\" isn't in the masterfile; looked for the name instead",
+            "severity": "warning"
+          },
+          {
+            "field": "employeeName",
+            "message": "No employee found for \"DOE, JOHN\". Pick the employee, or add their Employee ID.",
+            "severity": "error"
+          }
+        ],
+        "isValid": false,
+        "result": null
+      }
+    ],
+    "leave": []
+  }
+}

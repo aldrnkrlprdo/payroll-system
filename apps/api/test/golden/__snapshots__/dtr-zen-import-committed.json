@@ -1,0 +1,60 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 3,
+    "originalName": "dtr.xlsx",
+    "status": "COMMITTED",
+    "rowCount": 1,
+    "errorCount": 0,
+    "warningCount": 1,
+    "uploadedBy": "System Administrator",
+    "createdAt": "<datetime>",
+    "committedAt": "<datetime>",
+    "period": {
+      "id": 3,
+      "code": "2026-10-A",
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-15",
+      "status": "OPEN"
+    },
+    "detachment": {
+      "id": 3,
+      "name": "DEMO POST PASIG",
+      "client": "DEMO"
+    },
+    "rows": [
+      {
+        "id": 20,
+        "rowNumber": 9,
+        "raw": {
+          "RWD": "40",
+          "employeeNo": "Z-77",
+          "employeeName": "DOE, JOHN"
+        },
+        "employeeId": 2,
+        "employeeName": "REYES, MARIA",
+        "employeeNo": "DEMO-002",
+        "issues": [
+          {
+            "field": "employeeNo",
+            "message": "Not assigned to DEMO POST PASIG during this cut-off (reliever?)",
+            "severity": "warning"
+          }
+        ],
+        "isValid": true,
+        "result": {
+          "dayType": null,
+          "lateMinutes": 0,
+          "undertimeMinutes": 0,
+          "hours": {
+            "RWD": "40.00"
+          }
+        }
+      }
+    ],
+    "leave": []
+  }
+}

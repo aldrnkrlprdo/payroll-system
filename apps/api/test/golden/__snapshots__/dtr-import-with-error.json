@@ -1,0 +1,155 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 1,
+    "originalName": "dtr.xlsx",
+    "status": "STAGED",
+    "rowCount": 4,
+    "errorCount": 1,
+    "warningCount": 1,
+    "uploadedBy": "System Administrator",
+    "createdAt": "<datetime>",
+    "committedAt": null,
+    "period": {
+      "id": 3,
+      "code": "2026-10-A",
+      "startDate": "2026-10-01",
+      "endDate": "2026-10-15",
+      "status": "OPEN"
+    },
+    "detachment": {
+      "id": 1,
+      "name": "DEMO POST MAKATI",
+      "client": "DEMO"
+    },
+    "rows": [
+      {
+        "id": 1,
+        "rowNumber": 5,
+        "raw": {
+          "date": "2026-10-04",
+          "employeeNo": "DEMO-003",
+          "employeeName": "CRUZ, PEDRO",
+          "regularHours": "30",
+          "overtimeHours": "0",
+          "shiftSchedule": "Day"
+        },
+        "employeeId": 3,
+        "employeeName": "CRUZ, PEDRO",
+        "employeeNo": "DEMO-003",
+        "issues": [
+          {
+            "field": "overtimeHours",
+            "message": "RG and OT add up to more than 24 hours",
+            "severity": "error"
+          },
+          {
+            "field": "regularHours",
+            "message": "More than 8 RG hours (hours past 8 are normally OT)",
+            "severity": "warning"
+          }
+        ],
+        "isValid": false,
+        "result": null
+      },
+      {
+        "id": 2,
+        "rowNumber": 7,
+        "raw": {
+          "date": "2026-10-04",
+          "timeIn": "06:00",
+          "timeOut": "14:00",
+          "employeeNo": "DEMO-002",
+          "employeeName": "REYES, MARIA",
+          "regularHours": "8",
+          "overtimeHours": "0",
+          "shiftSchedule": "Day"
+        },
+        "employeeId": 2,
+        "employeeName": "REYES, MARIA",
+        "employeeNo": "DEMO-002",
+        "issues": [],
+        "isValid": true,
+        "result": {
+          "dayType": "REGULAR",
+          "lateMinutes": 0,
+          "undertimeMinutes": 0,
+          "hours": {
+            "RWD": "8.00"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "rowNumber": 8,
+        "raw": {
+          "date": "2026-10-04",
+          "timeIn": "06:00",
+          "timeOut": "16:00",
+          "employeeNo": "DEMO-001",
+          "employeeName": "SANTOS, JUAN",
+          "regularHours": "8",
+          "overtimeHours": "2",
+          "shiftSchedule": "Day"
+        },
+        "employeeId": 1,
+        "employeeName": "SANTOS, JUAN",
+        "employeeNo": "DEMO-001",
+        "issues": [],
+        "isValid": true,
+        "result": {
+          "dayType": "REGULAR",
+          "lateMinutes": 0,
+          "undertimeMinutes": 0,
+          "hours": {
+            "RWD": "8.00",
+            "RWD_OT": "2.00"
+          }
+        }
+      },
+      {
+        "id": 4,
+        "rowNumber": 8,
+        "raw": {
+          "date": "2026-10-11",
+          "timeIn": "06:00",
+          "timeOut": "14:00",
+          "employeeNo": "DEMO-001",
+          "employeeName": "SANTOS, JUAN",
+          "regularHours": "8",
+          "overtimeHours": "0",
+          "shiftSchedule": "Day"
+        },
+        "employeeId": 1,
+        "employeeName": "SANTOS, JUAN",
+        "employeeNo": "DEMO-001",
+        "issues": [],
+        "isValid": true,
+        "result": {
+          "dayType": "REGULAR",
+          "lateMinutes": 0,
+          "undertimeMinutes": 0,
+          "hours": {
+            "RWD": "8.00"
+          }
+        }
+      }
+    ],
+    "leave": [
+      {
+        "code": "VL",
+        "date": "2026-10-11",
+        "hours": "8.00",
+        "issues": [],
+        "rowNumber": 7,
+        "employeeId": 2,
+        "employeeNo": "DEMO-002",
+        "employeeName": "REYES, MARIA",
+        "status": null
+      }
+    ]
+  }
+}

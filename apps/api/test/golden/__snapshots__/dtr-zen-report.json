@@ -1,0 +1,223 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"DTR check DEMO POST PASIG 2026-10-A.xlsx\"; filename*=UTF-8''DTR%20check%20DEMO%20POST%20PASIG%202026-10-A.xlsx",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "Zen Hours",
+      "rows": [
+        [
+          "DTR check — DEMO POST PASIG — 2026-10-A"
+        ],
+        [
+          "Employee ID",
+          "NAME",
+          "POSITION",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL RENDERED HOURS",
+          "TOTAL",
+          "Issues"
+        ],
+        [
+          "Employee ID",
+          "NAME",
+          "POSITION",
+          "REGULAR WORK DAY",
+          "REGULAR WORK DAY",
+          "REGULAR WORK DAY",
+          "REGULAR WORK DAY",
+          "REGULAR HOLIDAY",
+          "REGULAR HOLIDAY",
+          "REGULAR HOLIDAY",
+          "REGULAR HOLIDAY",
+          "REGULAR HOLIDAY",
+          "REGULAR HOLIDAY",
+          "REGULAR HOLIDAY",
+          "REGULAR HOLIDAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "SPECIAL LOCAL HOLIDAY / SPECIAL LOCAL HOLIDAY ON REST DAY",
+          "REST DAY",
+          "REST DAY",
+          "REST DAY",
+          "REST DAY",
+          "TOTAL",
+          "Issues"
+        ],
+        [
+          "Employee ID",
+          "NAME",
+          "POSITION",
+          "RWD",
+          "RWD-OT",
+          "RWN",
+          "RWN-OT",
+          "RHD",
+          "RHD-OT",
+          "RHN",
+          "RHN-OT",
+          "RDRH",
+          "RDRH-OT",
+          "RDRHN",
+          "RDRHN-OT",
+          "RD/SH/LHD",
+          "RD/SH/LHD-OT",
+          "RD/SH/LHN",
+          "RD/SH/LHN-OT",
+          "RD-SH/LHD",
+          "RD-SH/LHD-OT",
+          "RD-SH/LHN",
+          "RD-SH/LHN-OT",
+          "RD",
+          "RD-OT",
+          "RDN",
+          "RDN-OT",
+          "TOTAL",
+          "Issues"
+        ],
+        [
+          "Z-77",
+          "DOE, JOHN",
+          null,
+          40,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUM(D5:AA5)"
+          },
+          "Not assigned to DEMO POST PASIG during this cut-off (reliever?)"
+        ],
+        [
+          null,
+          "TOTAL NO. OF HOURS",
+          null,
+          {
+            "formula": "SUM(D5:D5)"
+          },
+          {
+            "formula": "SUM(E5:E5)"
+          },
+          {
+            "formula": "SUM(F5:F5)"
+          },
+          {
+            "formula": "SUM(G5:G5)"
+          },
+          {
+            "formula": "SUM(H5:H5)"
+          },
+          {
+            "formula": "SUM(I5:I5)"
+          },
+          {
+            "formula": "SUM(J5:J5)"
+          },
+          {
+            "formula": "SUM(K5:K5)"
+          },
+          {
+            "formula": "SUM(L5:L5)"
+          },
+          {
+            "formula": "SUM(M5:M5)"
+          },
+          {
+            "formula": "SUM(N5:N5)"
+          },
+          {
+            "formula": "SUM(O5:O5)"
+          },
+          {
+            "formula": "SUM(P5:P5)"
+          },
+          {
+            "formula": "SUM(Q5:Q5)"
+          },
+          {
+            "formula": "SUM(R5:R5)"
+          },
+          {
+            "formula": "SUM(S5:S5)"
+          },
+          {
+            "formula": "SUM(T5:T5)"
+          },
+          {
+            "formula": "SUM(U5:U5)"
+          },
+          {
+            "formula": "SUM(V5:V5)"
+          },
+          {
+            "formula": "SUM(W5:W5)"
+          },
+          {
+            "formula": "SUM(X5:X5)"
+          },
+          {
+            "formula": "SUM(Y5:Y5)"
+          },
+          {
+            "formula": "SUM(Z5:Z5)"
+          },
+          {
+            "formula": "SUM(AA5:AA5)"
+          },
+          {
+            "formula": "SUM(AB5:AB5)"
+          }
+        ]
+      ]
+    }
+  ]
+}

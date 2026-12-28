@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "entries": 1,
+    "leave": {
+      "filed": 0,
+      "replaced": 0,
+      "kept": []
+    }
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "attachment; filename=\"DTR check DEMO POST MAKATI 2026-10-A.xlsx\"; filename*=UTF-8''DTR%20check%20DEMO%20POST%20MAKATI%202026-10-A.xlsx",
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  "body": [
+    {
+      "name": "DTR",
+      "rows": [
+        [
+          "DTR check — DEMO POST MAKATI — 2026-10-A"
+        ],
+        [
+          "No.",
+          "Employee ID",
+          "Name",
+          "Shift Schedule",
+          "Position",
+          "THU",
+          "THU",
+          "FRI",
+          "FRI",
+          "SAT",
+          "SAT",
+          "SUN",
+          "SUN",
+          "MON",
+          "MON",
+          "TUE",
+          "TUE",
+          "WED",
+          "WED",
+          "THU",
+          "THU",
+          "FRI",
+          "FRI",
+          "SAT",
+          "SAT",
+          "SUN",
+          "SUN",
+          "MON",
+          "MON",
+          "TUE",
+          "TUE",
+          "WED",
+          "WED",
+          "THU",
+          "THU",
+          "RG HRS",
+          "OT HRS",
+          "TO HRS",
+          "DAYS",
+          "Issues"
+        ],
+        [
+          "No.",
+          "Employee ID",
+          "Name",
+          "Shift Schedule",
+          "Position",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "<datetime>",
+          "RG HRS",
+          "OT HRS",
+          "TO HRS",
+          "DAYS",
+          "Issues"
+        ],
+        [
+          "No.",
+          "Employee ID",
+          "Name",
+          "Shift Schedule",
+          "Position",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG",
+          "OT",
+          "RG HRS",
+          "OT HRS",
+          "TO HRS",
+          "DAYS",
+          "Issues"
+        ],
+        [
+          1,
+          "DEMO-003",
+          "CRUZ, PEDRO",
+          "Day",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          30,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F5:AI5)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F5:AI5)"
+          },
+          {
+            "formula": "AJ5+AK5"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F5:AI5,\">0\")"
+          },
+          "More than 8 RG hours (hours past 8 are normally OT); RG and OT add up to more than 24 hours"
+        ],
+        [
+          2,
+          "DEMO-002",
+          "REYES, MARIA",
+          "Day",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          8,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F6:AI6)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F6:AI6)"
+          },
+          {
+            "formula": "AJ6+AK6"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F6:AI6,\">0\")"
+          }
+        ],
+        [
+          3,
+          "DEMO-001",
+          "SANTOS, JUAN",
+          "Day",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          8,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          8,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"RG\",F7:AI7)"
+          },
+          {
+            "formula": "SUMIF($F$4:$AI$4,\"OT\",F7:AI7)"
+          },
+          {
+            "formula": "AJ7+AK7"
+          },
+          {
+            "formula": "COUNTIFS($F$4:$AI$4,\"RG\",F7:AI7,\">0\")"
+          }
+        ],
+        [
+          null,
+          null,
+          "Total # of Hours",
+          null,
+          null,
+          {
+            "formula": "SUM(F5:F7)"
+          },
+          {
+            "formula": "SUM(G5:G7)"
+          },
+          {
+            "formula": "SUM(H5:H7)"
+          },
+          {
+            "formula": "SUM(I5:I7)"
+          },
+          {
+            "formula": "SUM(J5:J7)"
+          },
+          {
+            "formula": "SUM(K5:K7)"
+          },
+          {
+            "formula": "SUM(L5:L7)"
+          },
+          {
+            "formula": "SUM(M5:M7)"
+          },
+          {
+            "formula": "SUM(N5:N7)"
+          },
+          {
+            "formula": "SUM(O5:O7)"
+          },
+          {
+            "formula": "SUM(P5:P7)"
+          },
+          {
+            "formula": "SUM(Q5:Q7)"
+          },
+          {
+            "formula": "SUM(R5:R7)"
+          },
+          {
+            "formula": "SUM(S5:S7)"
+          },
+          {
+            "formula": "SUM(T5:T7)"
+          },
+          {
+            "formula": "SUM(U5:U7)"
+          },
+          {
+            "formula": "SUM(V5:V7)"
+          },
+          {
+            "formula": "SUM(W5:W7)"
+          },
+          {
+            "formula": "SUM(X5:X7)"
+          },
+          {
+            "formula": "SUM(Y5:Y7)"
+          },
+          {
+            "formula": "SUM(Z5:Z7)"
+          },
+          {
+            "formula": "SUM(AA5:AA7)"
+          },
+          {
+            "formula": "SUM(AB5:AB7)"
+          },
+          {
+            "formula": "SUM(AC5:AC7)"
+          },
+          {
+            "formula": "SUM(AD5:AD7)"
+          },
+          {
+            "formula": "SUM(AE5:AE7)"
+          },
+          {
+            "formula": "SUM(AF5:AF7)"
+          },
+          {
+            "formula": "SUM(AG5:AG7)"
+          },
+          {
+            "formula": "SUM(AH5:AH7)"
+          },
+          {
+            "formula": "SUM(AI5:AI7)"
+          },
+          {
+            "formula": "SUM(AJ5:AJ7)"
+          },
+          {
+            "formula": "SUM(AK5:AK7)"
+          },
+          {
+            "formula": "SUM(AL5:AL7)"
+          },
+          {
+            "formula": "SUM(AM5:AM7)"
+          }
+        ],
+        [
+          null,
+          null,
+          "Total # of Days",
+          null,
+          null,
+          {
+            "formula": "COUNTIF(F5:F7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(H5:H7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(J5:J7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(L5:L7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(N5:N7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(P5:P7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(R5:R7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(T5:T7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(V5:V7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(X5:X7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(Z5:Z7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AB5:AB7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AD5:AD7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AF5:AF7,\">0\")"
+          },
+          null,
+          {
+            "formula": "COUNTIF(AH5:AH7,\">0\")"
+          }
+        ]
+      ]
+    }
+  ]
+}

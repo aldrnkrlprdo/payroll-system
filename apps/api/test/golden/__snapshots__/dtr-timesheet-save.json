@@ -1,0 +1,13 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "removed": 0,
+    "created": 1,
+    "leaveRemoved": 0,
+    "leaveCreated": 0,
+    "submitted": 0
+  }
+}

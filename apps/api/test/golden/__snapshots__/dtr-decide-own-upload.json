@@ -1,0 +1,9 @@
+{
+  "status": 403,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "1 of the selected shifts is your own data entry (your own DTR, or from a DTR upload you made). Another approver has to decide it."
+  }
+}

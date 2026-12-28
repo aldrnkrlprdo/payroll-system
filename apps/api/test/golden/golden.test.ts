@@ -133,6 +133,6 @@ describe('reads', () => {
 
 describe('writes', () => {
   it('the write scenarios behave as before', async () => {
-    await writeScenarios({ admin, ids, expectGolden });
+    await writeScenarios({ admin, ids, expectGolden, newClient: client });
   }, 600_000);
 });

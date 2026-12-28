@@ -1,0 +1,15 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 2,
+    "layout": "summary",
+    "rowCount": 3,
+    "leave": 1,
+    "errorCount": 0,
+    "skipped": 0,
+    "noDtr": []
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "summary": {
+      "PENDING": 2,
+      "APPROVED": 0,
+      "REJECTED": 0
+    },
+    "shiftsListed": false,
+    "shiftChoices": [
+      {
+        "key": "DAY",
+        "code": "D",
+        "label": "Day"
+      },
+      {
+        "key": "NIGHT",
+        "code": "N",
+        "label": "Night"
+      }
+    ],
+    "holidays": [],
+    "entries": [
+      {
+        "id": 204,
+        "employeeId": 6,
+        "employeeNo": "DEMO-006",
+        "employeeName": "MENDOZA, CARLO",
+        "position": "Security Guard",
+        "detachment": {
+          "id": 3,
+          "name": "DEMO POST PASIG",
+          "buCode": "D003",
+          "zenHours": true
+        },
+        "workDate": "2026-10-01",
+        "shift": null,
+        "shiftCode": null,
+        "shiftKey": null,
+        "timeIn": null,
+        "timeOut": null,
+        "scheduledIn": null,
+        "scheduledOut": null,
+        "isRestDay": false,
+        "regularHours": null,
+        "breakMinutes": 0,
+        "dayType": "REGULAR",
+        "lateMinutes": 0,
+        "undertimeMinutes": 0,
+        "hours": {
+          "RWD": "112.00",
+          "RWD_OT": "56.00"
+        },
+        "status": "PENDING",
+        "draft": false,
+        "remarks": "Test data",
+        "importId": null,
+        "own": true,
+        "decidedBy": null,
+        "decidedAt": null
+      },
+      {
+        "id": 211,
+        "employeeId": 6,
+        "employeeNo": "DEMO-006",
+        "employeeName": "MENDOZA, CARLO",
+        "position": "Security Guard",
+        "detachment": {
+          "id": 1,
+          "name": "DEMO POST MAKATI",
+          "buCode": "D001",
+          "zenHours": false
+        },
+        "workDate": "2026-10-04",
+        "shift": "DAY",
+        "shiftCode": null,
+        "shiftKey": "DAY",
+        "timeIn": "06:00",
+        "timeOut": "14:00",
+        "scheduledIn": null,
+        "scheduledOut": null,
+        "isRestDay": false,
+        "regularHours": "8.00",
+        "breakMinutes": 0,
+        "dayType": "REGULAR",
+        "lateMinutes": 0,
+        "undertimeMinutes": 0,
+        "hours": {
+          "RWD": "8.00"
+        },
+        "status": "PENDING",
+        "draft": true,
+        "remarks": "Entered on the Timesheet",
+        "importId": null,
+        "own": true,
+        "decidedBy": null,
+        "decidedAt": null
+      }
+    ],
+    "assignedDetachments": [],
+    "defaultShift": null,
+    "leaveCodes": [
+      {
+        "code": "VL",
+        "name": "Vacation leave",
+        "type": "VACATION"
+      },
+      {
+        "code": "SL",
+        "name": "Sick leave",
+        "type": "SICK"
+      },
+      {
+        "code": "EL",
+        "name": "Emergency leave",
+        "type": "EMERGENCY"
+      },
+      {
+        "code": "SIL",
+        "name": "Service incentive leave",
+        "type": "SERVICE_INCENTIVE"
+      },
+      {
+        "code": "ML",
+        "name": "Maternity leave",
+        "type": "MATERNITY"
+      },
+      {
+        "code": "PL",
+        "name": "Paternity leave",
+        "type": "PATERNITY"
+      },
+      {
+        "code": "SPL",
+        "name": "Solo parent leave",
+        "type": "SOLO_PARENT"
+      }
+    ],
+    "hoursPerDay": 8,
+    "leave": []
+  }
+}
