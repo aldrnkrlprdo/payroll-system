@@ -4,6 +4,8 @@ import { fileStorage } from './infrastructure/storage/storage.js';
 import { enqueue, QUEUES } from './infrastructure/queue/jobs.js';
 import { logger } from './infrastructure/logging/logger.js';
 import { createAuthService } from './modules/auth/auth.service.js';
+import { referenceRepository } from './modules/reference/reference.repository.js';
+import { createReferenceService } from './modules/reference/reference.service.js';
 import { recalculateEntries } from './modules/dtr/dtr.recalculate.js';
 import { periodsRepository } from './modules/periods/periods.repository.js';
 import { createPeriodsService } from './modules/periods/periods.service.js';
@@ -34,6 +36,7 @@ export const container = {
     queuePayslips: (runId) => enqueue(QUEUES.payslips, { runId }),
     onQueueError: (err) => logger.error({ err }, 'could not queue payslip generation'),
   }),
+  reference: createReferenceService({ db: prisma, repo: referenceRepository }),
 };
 
 export type Container = typeof container;
