@@ -1,6 +1,7 @@
 import type { Client, expectGolden as ExpectGolden } from './harness.js';
 import { attendanceScenario } from './scenarios/attendance.js';
 import { expensesScenario } from './scenarios/expenses.js';
+import { payslipsScenario } from './scenarios/payslips.js';
 import { govTablesScenario } from './scenarios/gov-tables.js';
 
 export interface ScenarioContext {
@@ -14,4 +15,5 @@ export async function writeScenarios(ctx: ScenarioContext) {
   await govTablesScenario(ctx);
   await attendanceScenario(ctx);
   await expensesScenario(ctx);
+  await payslipsScenario(ctx);
 }

@@ -1,0 +1,10 @@
+{
+  "status": 200,
+  "headers": {
+    "content-disposition": "inline; filename=\"payslip-1.pdf\"",
+    "content-type": "application/pdf"
+  },
+  "body": {
+    "pdf": true
+  }
+}

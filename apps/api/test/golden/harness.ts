@@ -121,3 +121,8 @@ export async function expectRecorded(name: string, res: Response) {
 export async function expectGolden(client: Client, name: string, method: InjectOptions['method'], url: string, payload?: unknown) {
   return expectRecorded(name, await client.request(method, url, payload));
 }
+
+/** Compares a value computed in the test (not a response) with the snapshot of that name. */
+export async function expectValue(name: string, value: unknown) {
+  await expect(JSON.stringify(normalize(value), null, 2) + '\n').toMatchFileSnapshot(`./__snapshots__/${name}.json`);
+}

@@ -1,0 +1,378 @@
+[
+  {
+    "lineId": 1,
+    "periodCode": "2026-09-A",
+    "company": "SAMPLE COMPANY INC.",
+    "companyAddress": "1 Sample Street",
+    "period": {
+      "code": "2026-09-A",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-15",
+      "payDate": "2026-09-25"
+    },
+    "employee": {
+      "name": "CRUZ, PEDRO",
+      "employeeNo": "DEMO-003",
+      "position": "Security Guard",
+      "detachment": "DEMO POST MAKATI"
+    },
+    "dailyRate": "695.00",
+    "categories": {
+      "RWD": {
+        "hours": "52.00",
+        "amount": "4517.50",
+        "nightDiff": "0.00"
+      },
+      "RWN": {
+        "hours": "52.00",
+        "amount": "4517.50",
+        "nightDiff": "451.75"
+      },
+      "RWN_OT": {
+        "hours": "52.00",
+        "amount": "5646.88",
+        "nightDiff": "564.69"
+      }
+    },
+    "leaveDays": "0.00",
+    "allowances": [
+      {
+        "days": null,
+        "kind": "EARNING",
+        "name": "Service incentive leave",
+        "rate": "250.00",
+        "basis": "PER_CUTOFF_LESS_ABSENCES",
+        "amount": "250.00",
+        "taxable": true
+      },
+      {
+        "days": null,
+        "kind": "DEDUCTION",
+        "name": "Cash bond",
+        "rate": "50.00",
+        "basis": "PER_CUTOFF",
+        "amount": "50.00",
+        "taxable": false
+      }
+    ],
+    "amounts": {
+      "leavePay": "0.00",
+      "nightDiffPay": "1016.44",
+      "grossPay": "15948.32",
+      "sssEe": "451.75",
+      "philhealthEe": "225.88",
+      "pagibigEe": "100.00",
+      "withholdingTax": "0.00",
+      "totalDeductions": "1227.63",
+      "reimbursements": "0.00",
+      "adjustments": "0.00",
+      "netPay": "14720.69"
+    },
+    "loans": [
+      {
+        "agency": "PAGIBIG",
+        "type": "Calamity loan",
+        "amount": "400.00",
+        "balance": null
+      }
+    ],
+    "sss": null,
+    "employerShares": {
+      "sss": "908.50",
+      "philhealth": "225.88",
+      "pagibig": "100.00"
+    },
+    "ytd": {
+      "year": "2026",
+      "employee": {
+        "grossPay": "15948.32",
+        "sss": "451.75",
+        "philhealth": "225.88",
+        "pagibig": "100.00",
+        "withholdingTax": "0.00"
+      },
+      "employer": {
+        "sss": "908.50",
+        "philhealth": "225.88",
+        "pagibig": "100.00"
+      }
+    },
+    "draft": true
+  },
+  {
+    "lineId": 2,
+    "periodCode": "2026-09-A",
+    "company": "SAMPLE COMPANY INC.",
+    "companyAddress": "1 Sample Street",
+    "period": {
+      "code": "2026-09-A",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-15",
+      "payDate": "2026-09-25"
+    },
+    "employee": {
+      "name": "REYES, MARIA",
+      "employeeNo": "DEMO-002",
+      "position": "Lady Guard",
+      "detachment": "DEMO POST MAKATI"
+    },
+    "dailyRate": "695.00",
+    "categories": {
+      "RWD": {
+        "hours": "104.00",
+        "amount": "9035.00",
+        "nightDiff": "0.00"
+      }
+    },
+    "leaveDays": "0.00",
+    "allowances": [
+      {
+        "days": null,
+        "kind": "EARNING",
+        "name": "Service incentive leave",
+        "rate": "250.00",
+        "basis": "PER_CUTOFF_LESS_ABSENCES",
+        "amount": "250.00",
+        "taxable": true
+      },
+      {
+        "days": null,
+        "kind": "DEDUCTION",
+        "name": "Cash bond",
+        "rate": "50.00",
+        "basis": "PER_CUTOFF",
+        "amount": "50.00",
+        "taxable": false
+      }
+    ],
+    "amounts": {
+      "leavePay": "0.00",
+      "nightDiffPay": "0.00",
+      "grossPay": "9285.00",
+      "sssEe": "451.75",
+      "philhealthEe": "225.88",
+      "pagibigEe": "100.00",
+      "withholdingTax": "0.00",
+      "totalDeductions": "1327.63",
+      "reimbursements": "0.00",
+      "adjustments": "0.00",
+      "netPay": "7957.37"
+    },
+    "loans": [
+      {
+        "agency": "PAGIBIG",
+        "type": "Multi-purpose loan",
+        "amount": "500.00",
+        "balance": null
+      }
+    ],
+    "sss": null,
+    "employerShares": {
+      "sss": "908.50",
+      "philhealth": "225.88",
+      "pagibig": "100.00"
+    },
+    "ytd": {
+      "year": "2026",
+      "employee": {
+        "grossPay": "9285.00",
+        "sss": "451.75",
+        "philhealth": "225.88",
+        "pagibig": "100.00",
+        "withholdingTax": "0.00"
+      },
+      "employer": {
+        "sss": "908.50",
+        "philhealth": "225.88",
+        "pagibig": "100.00"
+      }
+    },
+    "draft": true
+  },
+  {
+    "lineId": 3,
+    "periodCode": "2026-09-A",
+    "company": "SAMPLE COMPANY INC.",
+    "companyAddress": "1 Sample Street",
+    "period": {
+      "code": "2026-09-A",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-15",
+      "payDate": "2026-09-25"
+    },
+    "employee": {
+      "name": "SANTOS, JUAN",
+      "employeeNo": "DEMO-001",
+      "position": "Security Guard",
+      "detachment": "DEMO POST MAKATI"
+    },
+    "dailyRate": "695.00",
+    "categories": {
+      "RWD": {
+        "hours": "104.00",
+        "amount": "9035.00",
+        "nightDiff": "0.00"
+      },
+      "RWD_OT": {
+        "hours": "52.00",
+        "amount": "5646.88",
+        "nightDiff": "0.00"
+      }
+    },
+    "leaveDays": "0.00",
+    "allowances": [
+      {
+        "days": null,
+        "kind": "EARNING",
+        "name": "Service incentive leave",
+        "rate": "250.00",
+        "basis": "PER_CUTOFF_LESS_ABSENCES",
+        "amount": "250.00",
+        "taxable": true
+      },
+      {
+        "days": null,
+        "kind": "DEDUCTION",
+        "name": "Cash bond",
+        "rate": "50.00",
+        "basis": "PER_CUTOFF",
+        "amount": "50.00",
+        "taxable": false
+      }
+    ],
+    "amounts": {
+      "leavePay": "0.00",
+      "nightDiffPay": "0.00",
+      "grossPay": "14931.88",
+      "sssEe": "451.75",
+      "philhealthEe": "225.88",
+      "pagibigEe": "100.00",
+      "withholdingTax": "0.00",
+      "totalDeductions": "827.63",
+      "reimbursements": "0.00",
+      "adjustments": "0.00",
+      "netPay": "14104.25"
+    },
+    "loans": [],
+    "sss": null,
+    "employerShares": {
+      "sss": "908.50",
+      "philhealth": "225.88",
+      "pagibig": "100.00"
+    },
+    "ytd": {
+      "year": "2026",
+      "employee": {
+        "grossPay": "14931.88",
+        "sss": "451.75",
+        "philhealth": "225.88",
+        "pagibig": "100.00",
+        "withholdingTax": "0.00"
+      },
+      "employer": {
+        "sss": "908.50",
+        "philhealth": "225.88",
+        "pagibig": "100.00"
+      }
+    },
+    "draft": true
+  },
+  {
+    "lineId": 4,
+    "periodCode": "2026-09-A",
+    "company": "SAMPLE COMPANY INC.",
+    "companyAddress": "1 Sample Street",
+    "period": {
+      "code": "2026-09-A",
+      "startDate": "2026-09-01",
+      "endDate": "2026-09-15",
+      "payDate": "2026-09-25"
+    },
+    "employee": {
+      "name": "VILLANUEVA, RAMON",
+      "employeeNo": "DEMO-005",
+      "position": "Officer-in-Charge",
+      "detachment": "DEMO POST TAGUIG"
+    },
+    "dailyRate": "695.00",
+    "categories": {
+      "RWD": {
+        "hours": "112.00",
+        "amount": "9730.00",
+        "nightDiff": "0.00"
+      },
+      "RWN": {
+        "hours": "8.00",
+        "amount": "695.00",
+        "nightDiff": "69.50"
+      },
+      "RWD_OT": {
+        "hours": "52.00",
+        "amount": "5646.88",
+        "nightDiff": "0.00"
+      },
+      "RWN_OT": {
+        "hours": "8.00",
+        "amount": "868.75",
+        "nightDiff": "86.88"
+      }
+    },
+    "leaveDays": "0.00",
+    "allowances": [
+      {
+        "days": null,
+        "kind": "EARNING",
+        "name": "Service incentive leave",
+        "rate": "250.00",
+        "basis": "PER_CUTOFF_LESS_ABSENCES",
+        "amount": "250.00",
+        "taxable": true
+      },
+      {
+        "days": null,
+        "kind": "DEDUCTION",
+        "name": "Cash bond",
+        "rate": "50.00",
+        "basis": "PER_CUTOFF",
+        "amount": "50.00",
+        "taxable": false
+      }
+    ],
+    "amounts": {
+      "leavePay": "0.00",
+      "nightDiffPay": "156.38",
+      "grossPay": "17347.01",
+      "sssEe": "521.25",
+      "philhealthEe": "260.63",
+      "pagibigEe": "100.00",
+      "withholdingTax": "0.00",
+      "totalDeductions": "931.88",
+      "reimbursements": "0.00",
+      "adjustments": "0.00",
+      "netPay": "16415.13"
+    },
+    "loans": [],
+    "sss": null,
+    "employerShares": {
+      "sss": "1047.50",
+      "philhealth": "260.63",
+      "pagibig": "100.00"
+    },
+    "ytd": {
+      "year": "2026",
+      "employee": {
+        "grossPay": "17347.01",
+        "sss": "521.25",
+        "philhealth": "260.63",
+        "pagibig": "100.00",
+        "withholdingTax": "0.00"
+      },
+      "employer": {
+        "sss": "1047.50",
+        "philhealth": "260.63",
+        "pagibig": "100.00"
+      }
+    },
+    "draft": true
+  }
+]

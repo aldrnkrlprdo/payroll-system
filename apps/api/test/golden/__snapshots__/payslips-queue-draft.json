@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Payslips are stored once the period is finalized. Draft payslips can be printed any time."
+  }
+}
