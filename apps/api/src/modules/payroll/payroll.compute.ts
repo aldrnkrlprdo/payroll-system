@@ -30,7 +30,7 @@ import type { Prisma } from '@prisma/client';
 import { isoDate } from '../../shared/format.js';
 import { getSettings } from '../../shared/settings.js';
 import type { SssParts } from './payroll.sss.js';
-import { inForce, loadRateTables, minimumWages } from '../gov-tables/gov-tables.repository.js';
+import { inForce, loadRateTables, minimumWages } from '../gov-tables/gov-tables.loader.js';
 import { fullName } from '../employees/employees.service.js';
 
 // Builds a payroll run for a locked period: one line per employee with approved DTR, paid leave,

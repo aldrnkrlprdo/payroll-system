@@ -9,7 +9,7 @@ import { deleteFromChain, editInChain, type AffectedDates } from '../../shared/e
 import { dayBefore, isoDate, money, todayManila, toDate } from '../../shared/format.js';
 import { assertUnused, badRequest, idParam, notFound } from '../../core/http/index.js';
 import { addOnScope, addOnSnapshot, assertNotIssued, fitIntoChain } from './clients.chains.js';
-import { inForce } from '../gov-tables/gov-tables.repository.js';
+import { inForce } from '../gov-tables/gov-tables.loader.js';
 
 /**
  * The roles whose users can be a detachment's approvers: those who approve every detachment's DTR

@@ -3,7 +3,7 @@ import { HOUR_CATEGORY_INFO, workDayCategory, type HourCategory, type StatementA
 import type { Prisma } from '@prisma/client';
 import { isoDate, toDate } from '../../shared/format.js';
 import { getSettings } from '../../shared/settings.js';
-import { inForce } from '../gov-tables/gov-tables.repository.js';
+import { inForce } from '../gov-tables/gov-tables.loader.js';
 import { applyLineAddOns, lineAmounts, pickAddOns, pickRate, statementTotals, type AddOn, type BillingRate } from './billing.calc.js';
 
 const d = (v: Prisma.Decimal | string): Dec => dec(v.toString());

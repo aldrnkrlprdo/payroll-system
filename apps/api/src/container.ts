@@ -4,6 +4,8 @@ import { fileStorage } from './infrastructure/storage/storage.js';
 import { enqueue, QUEUES } from './infrastructure/queue/jobs.js';
 import { logger } from './infrastructure/logging/logger.js';
 import { createAuthService } from './modules/auth/auth.service.js';
+import { govTablesRepository } from './modules/gov-tables/gov-tables.repository.js';
+import { createGovTablesService } from './modules/gov-tables/gov-tables.service.js';
 import { referenceRepository } from './modules/reference/reference.repository.js';
 import { createReferenceService } from './modules/reference/reference.service.js';
 import { recalculateEntries } from './modules/dtr/dtr.recalculate.js';
@@ -12,7 +14,7 @@ import { createPeriodsService } from './modules/periods/periods.service.js';
 import { lockPeriodRow } from './shared/period-status.js';
 import { usersRepository } from './modules/users/users.repository.js';
 import { createUsersService } from './modules/users/users.service.js';
-import { getSettings } from './shared/settings.js';
+import { getSettings, saveSettings } from './shared/settings.js';
 
 // Composition root: the one place that wires concrete infrastructure into services.
 // Routes take services from here; tests build services with fakes instead.
@@ -37,6 +39,13 @@ export const container = {
     onQueueError: (err) => logger.error({ err }, 'could not queue payslip generation'),
   }),
   reference: createReferenceService({ db: prisma, repo: referenceRepository }),
+  govTables: createGovTablesService({
+    db: prisma,
+    repo: govTablesRepository,
+    transaction: inTransaction,
+    recalculateEntries,
+    settings: { get: getSettings, save: saveSettings },
+  }),
 };
 
 export type Container = typeof container;
