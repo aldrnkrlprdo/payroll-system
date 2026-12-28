@@ -1,7 +1,7 @@
 import { leaveDaysInRange, leaveRowCode, type LeaveCodeSetting } from '@payroll/shared';
 import type { LeaveRecord, Prisma } from '@prisma/client';
 import { isoDate } from '../../shared/format.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 import type { SummaryEmployee } from './attendance.repository.js';
 
 const round2 = (n: number) => Math.round(n * 100) / 100;

@@ -6,7 +6,7 @@ import { isoDate, toDate } from '../src/shared/format.js';
 import { getSettings } from '../src/shared/settings.js';
 import { generateStatements, nextStatementNo } from '../src/modules/billing/billing.statements.js';
 import { entryHours, loadHolidays, totalsByDayType } from '../src/modules/dtr/dtr.service.js';
-import { employeeColumns } from '../src/modules/employees/employees.service.js';
+import { employeeColumns } from '../src/modules/employees/employees.domain.js';
 import { computePayrollRun } from '../src/modules/payroll/payroll.compute.js';
 
 // Sample data for trying the app out: a DEMO client with three posts, eight guards (one an OIC working

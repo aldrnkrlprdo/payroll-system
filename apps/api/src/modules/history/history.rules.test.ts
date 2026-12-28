@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toHistoryEntry } from '././history.rules.js';
+import { toHistoryEntry } from './history.rules.js';
 
 const row = (fields: { action: string; before?: unknown; after?: unknown }) =>
   ({ id: 7n, createdAt: new Date('2026-11-01T02:00:00Z'), user: { fullName: 'Ana Cruz' }, before: null, after: null, ...fields }) as unknown as Parameters<typeof toHistoryEntry>[0];

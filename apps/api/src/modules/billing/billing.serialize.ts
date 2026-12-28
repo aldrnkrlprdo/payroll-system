@@ -2,7 +2,7 @@ import type { BillingDeduction, StatementAddOn } from '@payroll/shared';
 import type { Prisma } from '@prisma/client';
 import { isoDate, money } from '../../shared/format.js';
 import type { getSettings } from '../../shared/settings.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 import type { StatementExport } from './billing.excel.js';
 import type { RatesByCategory } from './billing.rates.js';
 

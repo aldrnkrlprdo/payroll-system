@@ -23,6 +23,9 @@ import { createPayrollService } from './modules/payroll/payroll.service.js';
 import { createClientImport } from './modules/clients/clients.import.js';
 import { clientsRepository } from './modules/clients/clients.repository.js';
 import { createClientsService } from './modules/clients/clients.service.js';
+import { createEmployeeImport } from './modules/employees/employees.import.js';
+import { employeesRepository } from './modules/employees/employees.repository.js';
+import { createEmployeesService } from './modules/employees/employees.service.js';
 import { historyRepository } from './modules/history/history.repository.js';
 import { createHistoryService } from './modules/history/history.service.js';
 import { referenceRepository } from './modules/reference/reference.repository.js';
@@ -74,6 +77,8 @@ export const container = {
     recalculateEntries,
     settings: { get: getSettings, save: saveSettings },
   }),
+  employees: createEmployeesService({ db: prisma, repo: employeesRepository, transaction: inTransaction, getSettings }),
+  employeeImport: createEmployeeImport({ db: prisma, transaction: inTransaction }),
   clients: createClientsService({ db: prisma, repo: clientsRepository, transaction: inTransaction }),
   clientImport: createClientImport({ db: prisma, transaction: inTransaction }),
   history: createHistoryService({ db: prisma, repo: historyRepository }),

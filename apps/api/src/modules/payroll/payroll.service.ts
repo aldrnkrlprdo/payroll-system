@@ -5,7 +5,7 @@ import type { Db, Transaction } from '../../infrastructure/database/prisma.js';
 import { isoDate, money } from '../../shared/format.js';
 import { assertPeriodStatus } from '../../shared/period-status.js';
 import { billingRatesOf } from '../billing/billing.rates.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 import type { PayslipsService } from '../payslips/payslips.service.js';
 import type { computePayrollRun, LineDetails } from './payroll.compute.js';
 import type { PayrollRepository } from './payroll.repository.js';

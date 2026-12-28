@@ -11,7 +11,7 @@ import { badRequest, conflict, idParam, notFound } from '../../core/http/index.j
 import { assertPeriodOpen } from '../../shared/period-status.js';
 import { getSettings } from '../../shared/settings.js';
 import { fileStorage } from '../../infrastructure/storage/storage.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 import {
   entryHours,
   hasErrors,

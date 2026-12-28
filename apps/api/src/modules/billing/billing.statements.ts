@@ -4,7 +4,7 @@ import type { Prisma } from '@prisma/client';
 import { isoDate, toDate } from '../../shared/format.js';
 import { getSettings } from '../../shared/settings.js';
 import { inForce } from '../gov-tables/gov-tables.loader.js';
-import { applyLineAddOns, lineAmounts, pickAddOns, pickRate, statementTotals, type AddOn, type BillingRate } from '././billing.calc.js';
+import { applyLineAddOns, lineAmounts, pickAddOns, pickRate, statementTotals, type AddOn, type BillingRate } from './billing.calc.js';
 
 const d = (v: Prisma.Decimal | string): Dec => dec(v.toString());
 const addDays = (iso: string, n: number) => isoDate(new Date(Date.parse(`${iso}T00:00:00Z`) + n * 86_400_000))!;

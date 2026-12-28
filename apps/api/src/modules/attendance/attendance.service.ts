@@ -6,9 +6,9 @@ import { isoDate } from '../../shared/format.js';
 import { assertNotOwnEntries, isOwnEntry, type Decider } from '../../shared/own-entry.js';
 import type { getSettings } from '../../shared/settings.js';
 import type { AttendanceRepository, LeaveFilter, LeaveRow } from './attendance.repository.js';
-import { assertLeaveEditable } from '././leave.rules.js';
+import { assertLeaveEditable } from './leave.rules.js';
 import { leaveSummary } from './leave.summary.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 
 // Leave filed on DTR Entry: the list DTR Review shows, its approval there, and the Leave Summary.
 // Paid leave is added by the payroll run.

@@ -6,7 +6,7 @@ import type { Db } from '../../infrastructure/database/prisma.js';
 import type { FileStorage } from '../../infrastructure/storage/storage.js';
 import { isoDate, money } from '../../shared/format.js';
 import type { getSettings } from '../../shared/settings.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 import type { LineDetails } from '../payroll/payroll.compute.js';
 import type { sssPartsOf } from '../payroll/payroll.sss.js';
 import { payslipDocument, renderPdf, type PayslipData } from './payslips.pdf.js';

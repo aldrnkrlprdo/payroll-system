@@ -1,6 +1,6 @@
 import type { Prisma } from '@prisma/client';
 import { money } from '../../shared/format.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 import type { LineDetails } from './payroll.compute.js';
 
 /** Money columns of a payroll line, summed into run totals. */

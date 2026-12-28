@@ -7,7 +7,7 @@ import { safeFileName, verifyUpload } from '../../infrastructure/security/file-s
 import type { FileStorage } from '../../infrastructure/storage/storage.js';
 import { isoDate, money, toDate } from '../../shared/format.js';
 import { assertPeriodOpen } from '../../shared/period-status.js';
-import { fullName } from '../employees/employees.service.js';
+import { fullName } from '../employees/employees.domain.js';
 import type { ExpensesRepository } from './expenses.repository.js';
 
 // Expense reimbursements: filed with receipts, approved or rejected, then paid through the
