@@ -25,7 +25,7 @@ import { badRequest, notFound } from '../../core/http/index.js';
 import { getSettings } from '../../shared/settings.js';
 import { cipher, employeeInclude, fullName } from '../employees/employees.service.js';
 import { addStatementSheet } from '../billing/billing.excel.js';
-import { statementExport, statementWithLines } from '../billing/billing.routes.js';
+import { statementExport, statementWithLines } from '../billing/billing.serialize.js';
 import { loadRun } from '../payroll/payroll.routes.js';
 import type { LineDetails } from '../payroll/payroll.compute.js';
 import { employerShares, laborCost, laborCostByDetachment, round2 } from './reports.cost.js';

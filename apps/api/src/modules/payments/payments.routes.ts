@@ -12,7 +12,7 @@ import { badRequest, idParam, notFound } from '../../core/http/index.js';
 import { getSettings } from '../../shared/settings.js';
 import { safeFileName, verifyUpload } from '../../infrastructure/security/file-signature.js';
 import { fileStorage } from '../../infrastructure/storage/storage.js';
-import { serializeStatement } from '../billing/billing.routes.js';
+import { serializeStatement } from '../billing/billing.serialize.js';
 
 // Client payments against issued statements, collection status, and aging.
 

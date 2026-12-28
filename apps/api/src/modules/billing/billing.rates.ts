@@ -1,5 +1,5 @@
 import type { HourCategory } from '@payroll/shared';
-import { prisma } from '../../infrastructure/database/prisma.js';
+import type { Db } from '../../infrastructure/database/prisma.js';
 import type { LineDetails } from '../payroll/payroll.compute.js';
 
 // Payroll and billing rates per hour, side by side: what a guard is paid for an hour of a category
@@ -14,10 +14,10 @@ const perHour = (amount: number, hours: number) => (hours > 0 ? (amount / hours)
  * the latest draft): the category's pay plus night differential, divided by its hours. Blended over
  * detachments when the guard worked at several with different wages. Empty before payroll is computed.
  */
-export async function payrollRatesByEmployee(periodId: number, employeeIds: number[]): Promise<Map<number, RatesByCategory>> {
-  const run = await prisma.payrollRun.findFirst({ where: { periodId }, orderBy: [{ status: 'desc' }, { computedAt: 'desc' }], select: { id: true } });
+export async function payrollRatesByEmployee(db: Db, periodId: number, employeeIds: number[]): Promise<Map<number, RatesByCategory>> {
+  const run = await db.payrollRun.findFirst({ where: { periodId }, orderBy: [{ status: 'desc' }, { computedAt: 'desc' }], select: { id: true } });
   if (!run || !employeeIds.length) return new Map();
-  const lines = await prisma.payrollLine.findMany({ where: { runId: run.id, employeeId: { in: employeeIds } }, select: { employeeId: true, details: true } });
+  const lines = await db.payrollLine.findMany({ where: { runId: run.id, employeeId: { in: employeeIds } }, select: { employeeId: true, details: true } });
   return new Map(
     lines.map((l) => {
       const categories = (l.details as unknown as LineDetails).categories;
@@ -35,8 +35,8 @@ export async function payrollRatesByEmployee(periodId: number, employeeIds: numb
  * What the client was billed per hour of each category for an employee in a period: wages plus
  * agency fee, divided by confirmed hours, over the period's statements that aren't void.
  */
-export async function billingRatesOf(periodId: number, employeeId: number): Promise<RatesByCategory> {
-  const lines = await prisma.billingLine.findMany({
+export async function billingRatesOf(db: Db, periodId: number, employeeId: number): Promise<RatesByCategory> {
+  const lines = await db.billingLine.findMany({
     where: { employeeId, statement: { periodId, status: { not: 'VOID' } } },
     select: { category: true, confirmedHours: true, wagesAmount: true, agencyFeeAmount: true },
   });

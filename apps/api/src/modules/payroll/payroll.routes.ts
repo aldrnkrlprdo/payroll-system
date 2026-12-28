@@ -143,7 +143,7 @@ export const payrollRoutes: FastifyPluginAsync = async (app) => {
     const [adjustments, loans, billingRates, sss, ytd] = await Promise.all([
       prisma.payrollAdjustment.findMany({ where: { periodId: line.run.periodId, employeeId: line.employeeId } }),
       container.payslips.loanDeductionsByLine({ id }),
-      billingRatesOf(line.run.periodId, line.employeeId),
+      billingRatesOf(prisma, line.run.periodId, line.employeeId),
       sssPartsOf([line]),
       container.payslips.yearToDate([line]),
     ]);

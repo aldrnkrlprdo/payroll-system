@@ -13,6 +13,8 @@ import { createExpensesService } from './modules/expenses/expenses.service.js';
 import { payslipsRepository } from './modules/payslips/payslips.repository.js';
 import { createPayslipsService } from './modules/payslips/payslips.service.js';
 import { sssPartsOf } from './modules/payroll/payroll.sss.js';
+import { billingRepository } from './modules/billing/billing.repository.js';
+import { createBillingService } from './modules/billing/billing.service.js';
 import { historyRepository } from './modules/history/history.repository.js';
 import { createHistoryService } from './modules/history/history.service.js';
 import { referenceRepository } from './modules/reference/reference.repository.js';
@@ -56,6 +58,7 @@ export const container = {
     settings: { get: getSettings, save: saveSettings },
   }),
   history: createHistoryService({ db: prisma, repo: historyRepository }),
+  billing: createBillingService({ db: prisma, repo: billingRepository, transaction: inTransaction, getSettings }),
   payslips: createPayslipsService({
     db: prisma,
     repo: payslipsRepository,

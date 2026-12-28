@@ -4,7 +4,7 @@ import { config } from '../src/config/env.js';
 import { prisma } from '../src/infrastructure/database/prisma.js';
 import { isoDate, toDate } from '../src/shared/format.js';
 import { getSettings } from '../src/shared/settings.js';
-import { generateStatements, nextStatementNo } from '../src/modules/billing/billing.service.js';
+import { generateStatements, nextStatementNo } from '../src/modules/billing/billing.statements.js';
 import { entryHours, loadHolidays, totalsByDayType } from '../src/modules/dtr/dtr.service.js';
 import { employeeColumns } from '../src/modules/employees/employees.service.js';
 import { computePayrollRun } from '../src/modules/payroll/payroll.compute.js';
