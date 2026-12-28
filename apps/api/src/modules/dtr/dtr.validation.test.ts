@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absoluteSpan, entryHours, findOverlaps, shiftFromStaging, shiftOf, totalsByDayType, validateZenHours, type ShiftRef } from './dtr.service.js';
+import { absoluteSpan, entryHours, findOverlaps, shiftFromStaging, shiftOf, totalsByDayType, validateZenHours, type ShiftRef } from './dtr.validation.js';
 import { parseZenHoursRow, type ParsedRow } from './dtr.sheet.js';
 
 const fileRow = (rowNumber: number, employeeId: number, date: string, timeIn: string, timeOut: string): ShiftRef => ({

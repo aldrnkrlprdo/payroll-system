@@ -13,7 +13,7 @@ import { assertPeriodOpen } from '../../shared/period-status.js';
 import { getSettings } from '../../shared/settings.js';
 import { leaveIsPaid } from '../attendance/leave.rules.js';
 import { fullName } from '../employees/employees.domain.js';
-import { absoluteSpan, entryHours, loadHolidays, shiftOf } from './dtr.service.js';
+import { absoluteSpan, entryHours, loadHolidays, shiftOf } from './dtr.validation.js';
 import { recalculateEntries } from './dtr.recalculate.js';
 
 // Review and approval of committed DTR entries. Only approved entries go to payroll and billing.

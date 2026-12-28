@@ -65,7 +65,11 @@ export const requireDtr =
 
 /** Refuses any detachment outside the user's scope: an unassigned detachment is closed in every way. */
 export async function assertDetachments(req: FastifyRequest, access: DtrAccess, detachmentIds: Iterable<number | null>) {
-  const scope = await scopeOf(req, access);
+  assertInScope(await scopeOf(req, access), access, detachmentIds);
+}
+
+/** Refuses any detachment outside a scope (null: one that no detachment owns, open to 'ALL' only). */
+export function assertInScope(scope: DtrScope, access: DtrAccess, detachmentIds: Iterable<number | null>) {
   for (const id of detachmentIds) {
     if (id === null ? scope !== 'ALL' : !scopeHas(scope, id)) {
       throw new HttpError(403, `You aren't assigned to ${access === 'upload' ? 'upload DTR for' : 'approve DTR of'} this detachment.`);

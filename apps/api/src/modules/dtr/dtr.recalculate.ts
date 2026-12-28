@@ -1,7 +1,7 @@
 import type { HourCategory } from '@payroll/shared';
 import type { Prisma } from '@prisma/client';
 import { isoDate } from '../../shared/format.js';
-import { entryHours, loadHolidays } from './dtr.service.js';
+import { entryHours, loadHolidays } from './dtr.validation.js';
 
 /**
  * Recomputes the day type, lateness and hours of the shifts that match, from their times and the

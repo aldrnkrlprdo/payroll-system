@@ -2,7 +2,7 @@ import { EmployeeInput, type HourCategory } from '@payroll/shared';
 import { config } from '../src/config/env.js';
 import { prisma } from '../src/infrastructure/database/prisma.js';
 import { isoDate, toDate } from '../src/shared/format.js';
-import { entryHours, loadHolidays } from '../src/modules/dtr/dtr.service.js';
+import { entryHours, loadHolidays } from '../src/modules/dtr/dtr.validation.js';
 import { employeeColumns } from '../src/modules/employees/employees.domain.js';
 
 // Test data for DTR review of employees who work at more than one BU in a cut-off. It uses the open
