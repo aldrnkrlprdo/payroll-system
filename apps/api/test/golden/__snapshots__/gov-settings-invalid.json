@@ -1,0 +1,31 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Please check the highlighted fields",
+    "details": [
+      {
+        "path": "company",
+        "message": "Invalid input: expected object, received number"
+      },
+      {
+        "path": "payroll",
+        "message": "Invalid input: expected object, received undefined"
+      },
+      {
+        "path": "billing",
+        "message": "Invalid input: expected object, received undefined"
+      },
+      {
+        "path": "signatories",
+        "message": "Invalid input: expected array, received undefined"
+      },
+      {
+        "path": "loanTypes",
+        "message": "Invalid input: expected array, received undefined"
+      }
+    ]
+  }
+}

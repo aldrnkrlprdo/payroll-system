@@ -1,0 +1,166 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "company": {
+      "name": "SAMPLE COMPANY INC.",
+      "typeOfBusiness": "SECURITY AGENCY",
+      "address": "1 Sample Street",
+      "tin": ""
+    },
+    "payroll": {
+      "hoursPerDay": 8,
+      "cutoffsPerYear": 24,
+      "firstCutoffEndDay": 15,
+      "vlCreditsPerYear": 5,
+      "slCreditsPerYear": 5,
+      "headOfficeDaysPerMonth": 26,
+      "officerEmployeeNos": [
+        "1",
+        "2",
+        "10"
+      ],
+      "contractualPositionIds": [
+        1
+      ]
+    },
+    "billing": {
+      "vatRate": "0.12",
+      "statementPrefix": "SOA",
+      "deductions": []
+    },
+    "bank": {
+      "bocCompanyCode": "",
+      "bocMotherAccount": ""
+    },
+    "statutory": {
+      "sss": {
+        "enabled": true,
+        "method": "PERCENT",
+        "percentOf": "BASIC",
+        "employee": "5",
+        "employer": "10",
+        "beforeTax": true,
+        "ec": "5.00"
+      },
+      "philhealth": {
+        "enabled": true,
+        "method": "PERCENT",
+        "percentOf": "BASIC",
+        "employee": "2.5",
+        "employer": "2.5",
+        "beforeTax": true
+      },
+      "pagibig": {
+        "enabled": true,
+        "method": "FIXED",
+        "percentOf": "BASIC",
+        "employee": "100.00",
+        "employer": "100.00",
+        "beforeTax": true
+      }
+    },
+    "signatories": [
+      {
+        "name": "PREPARED BY",
+        "position": "PAYROLL OFFICER"
+      },
+      {
+        "name": "CHECKED BY",
+        "position": "FINANCE MANAGER"
+      },
+      {
+        "name": "APPROVED BY",
+        "position": "GENERAL MANAGER"
+      }
+    ],
+    "shifts": [],
+    "loanTypes": [
+      {
+        "agency": "SSS",
+        "name": "Salary loan"
+      },
+      {
+        "agency": "SSS",
+        "name": "Calamity loan"
+      },
+      {
+        "agency": "SSS",
+        "name": "Emergency loan"
+      },
+      {
+        "agency": "PAGIBIG",
+        "name": "Multi-purpose loan"
+      },
+      {
+        "agency": "PAGIBIG",
+        "name": "Calamity loan"
+      }
+    ],
+    "leaveCodes": [
+      {
+        "code": "VL",
+        "name": "Vacation leave",
+        "type": "VACATION"
+      },
+      {
+        "code": "SL",
+        "name": "Sick leave",
+        "type": "SICK"
+      },
+      {
+        "code": "EL",
+        "name": "Emergency leave",
+        "type": "EMERGENCY"
+      },
+      {
+        "code": "SIL",
+        "name": "Service incentive leave",
+        "type": "SERVICE_INCENTIVE"
+      },
+      {
+        "code": "ML",
+        "name": "Maternity leave",
+        "type": "MATERNITY"
+      },
+      {
+        "code": "PL",
+        "name": "Paternity leave",
+        "type": "PATERNITY"
+      },
+      {
+        "code": "SPL",
+        "name": "Solo parent leave",
+        "type": "SOLO_PARENT"
+      }
+    ],
+    "allowances": [
+      {
+        "name": "Service incentive leave",
+        "kind": "EARNING",
+        "amount": "250.00",
+        "basis": "PER_CUTOFF_LESS_ABSENCES",
+        "taxable": true,
+        "appliesTo": "ALL",
+        "ids": [],
+        "method": "FIXED",
+        "percentOf": "GROSS",
+        "beforeTax": false
+      },
+      {
+        "name": "Cash bond",
+        "kind": "DEDUCTION",
+        "amount": "50.00",
+        "basis": "PER_CUTOFF",
+        "taxable": false,
+        "appliesTo": "ALL",
+        "ids": [],
+        "method": "FIXED",
+        "percentOf": "GROSS",
+        "beforeTax": false
+      }
+    ]
+  }
+}

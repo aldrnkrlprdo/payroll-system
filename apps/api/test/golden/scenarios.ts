@@ -1,4 +1,5 @@
 import type { Client, expectGolden as ExpectGolden } from './harness.js';
+import { govTablesScenario } from './scenarios/gov-tables.js';
 
 export interface ScenarioContext {
   admin: Client;
@@ -7,4 +8,6 @@ export interface ScenarioContext {
 }
 
 /** Write scenarios, run in order against the shared database after the reads. */
-export async function writeScenarios(_ctx: ScenarioContext) {}
+export async function writeScenarios(ctx: ScenarioContext) {
+  await govTablesScenario(ctx);
+}

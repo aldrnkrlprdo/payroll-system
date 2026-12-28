@@ -1,0 +1,31 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Please check the highlighted fields",
+    "details": [
+      {
+        "path": "effectiveFrom",
+        "message": "Invalid ISO date"
+      },
+      {
+        "path": "premiumRate",
+        "message": "Invalid input: expected string, received undefined"
+      },
+      {
+        "path": "eeShare",
+        "message": "Invalid input: expected string, received undefined"
+      },
+      {
+        "path": "floor",
+        "message": "Invalid input: expected string, received undefined"
+      },
+      {
+        "path": "ceiling",
+        "message": "Invalid input: expected string, received undefined"
+      }
+    ]
+  }
+}
