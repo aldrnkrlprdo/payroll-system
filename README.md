@@ -97,3 +97,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the layering rules and desi
 4. **Finalize:** the run becomes final, reimbursements are marked paid, and the worker stores the payslips.
 5. **Billing:** generate statements from the approved DTR and issue them.
 6. **Collections:** record payments against issued statements, then export the reports.
+
+## License
+
+[MIT](LICENSE)

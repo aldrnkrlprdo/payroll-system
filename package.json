@@ -1,5 +1,6 @@
 {
   "name": "payroll-system",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "workspaces": [
