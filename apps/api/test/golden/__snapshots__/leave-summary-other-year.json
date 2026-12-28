@@ -1,0 +1,240 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "year": 2025,
+    "codes": [
+      {
+        "code": "VL",
+        "name": "Vacation leave",
+        "type": "VACATION"
+      },
+      {
+        "code": "SL",
+        "name": "Sick leave",
+        "type": "SICK"
+      },
+      {
+        "code": "EL",
+        "name": "Emergency leave",
+        "type": "EMERGENCY"
+      },
+      {
+        "code": "SIL",
+        "name": "Service incentive leave",
+        "type": "SERVICE_INCENTIVE"
+      },
+      {
+        "code": "ML",
+        "name": "Maternity leave",
+        "type": "MATERNITY"
+      },
+      {
+        "code": "PL",
+        "name": "Paternity leave",
+        "type": "PATERNITY"
+      },
+      {
+        "code": "SPL",
+        "name": "Solo parent leave",
+        "type": "SOLO_PARENT"
+      }
+    ],
+    "rows": [
+      {
+        "employeeId": 1,
+        "employeeNo": "DEMO-001",
+        "employeeName": "SANTOS, JUAN",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      },
+      {
+        "employeeId": 2,
+        "employeeNo": "DEMO-002",
+        "employeeName": "REYES, MARIA",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      },
+      {
+        "employeeId": 3,
+        "employeeNo": "DEMO-003",
+        "employeeName": "CRUZ, PEDRO",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      },
+      {
+        "employeeId": 4,
+        "employeeNo": "DEMO-004",
+        "employeeName": "GARCIA, ANA",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      },
+      {
+        "employeeId": 5,
+        "employeeNo": "DEMO-005",
+        "employeeName": "VILLANUEVA, RAMON",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      },
+      {
+        "employeeId": 6,
+        "employeeNo": "DEMO-006",
+        "employeeName": "MENDOZA, CARLO",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      },
+      {
+        "employeeId": 7,
+        "employeeNo": "DEMO-007",
+        "employeeName": "BAUTISTA, LIZA",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      },
+      {
+        "employeeId": 8,
+        "employeeNo": "DEMO-008",
+        "employeeName": "NAVARRO, JOSE",
+        "group": "GUARD",
+        "status": "ACTIVE",
+        "vacation": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "sick": {
+          "credits": null,
+          "used": 0,
+          "pending": 0,
+          "left": null
+        },
+        "byCode": {},
+        "approved": 0,
+        "paid": 0,
+        "unpaid": 0,
+        "pending": 0
+      }
+    ]
+  }
+}

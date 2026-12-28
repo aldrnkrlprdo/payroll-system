@@ -1,0 +1,62 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 2,
+      "employeeId": 2,
+      "employeeNo": "DEMO-002",
+      "employeeName": "REYES, MARIA",
+      "position": "Lady Guard",
+      "type": "SICK",
+      "code": "SL",
+      "startDate": "2026-10-08",
+      "endDate": "2026-10-09",
+      "days": "2.00",
+      "hours": "16.00",
+      "isPaid": false,
+      "status": "PENDING",
+      "remarks": null,
+      "createdAt": "<datetime>",
+      "own": false
+    },
+    {
+      "id": 1,
+      "employeeId": 1,
+      "employeeNo": "DEMO-001",
+      "employeeName": "SANTOS, JUAN",
+      "position": "Security Guard",
+      "type": "VACATION",
+      "code": "VL",
+      "startDate": "2026-10-07",
+      "endDate": "2026-10-07",
+      "days": "1.00",
+      "hours": "8.00",
+      "isPaid": false,
+      "status": "PENDING",
+      "remarks": null,
+      "createdAt": "<datetime>",
+      "own": false
+    },
+    {
+      "id": 3,
+      "employeeId": 3,
+      "employeeNo": "DEMO-003",
+      "employeeName": "CRUZ, PEDRO",
+      "position": "Security Guard",
+      "type": "VACATION",
+      "code": "VL",
+      "startDate": "2026-09-03",
+      "endDate": "2026-09-03",
+      "days": "1.00",
+      "hours": "8.00",
+      "isPaid": false,
+      "status": "PENDING",
+      "remarks": null,
+      "createdAt": "<datetime>",
+      "own": false
+    }
+  ]
+}
