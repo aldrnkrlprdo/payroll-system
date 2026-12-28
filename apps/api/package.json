@@ -24,27 +24,27 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@fastify/cookie": "^11.0.0",
+    "@fastify/cookie": "^11.1.6",
     "@fastify/helmet": "^13.2.1",
     "@fastify/multipart": "^9.4.0",
     "@fastify/rate-limit": "^10.3.0",
     "@payroll/payroll-engine": "*",
     "@payroll/shared": "*",
     "@prisma/client": "^6.16.0",
-    "argon2": "^0.44.0",
+    "argon2": "^0.45.3",
     "decimal.js": "^10.6.0",
     "exceljs": "^4.4.0",
     "fastify": "^5.6.0",
-    "pdfmake": "^0.2.20",
+    "pdfmake": "^0.3.16",
     "pg-boss": "^10.3.0",
     "pino": "^10.4.0",
     "zod": "^4.1.0"
   },
   "devDependencies": {
-    "@types/pdfmake": "^0.2.13",
-    "dotenv-cli": "^11.0.0",
+    "@types/pdfmake": "^0.3.6",
+    "dotenv-cli": "^11.1.0",
     "prisma": "^6.16.0",
     "tsup": "^8.5.0",
-    "tsx": "^4.20.0"
+    "tsx": "^4.23.16"
   }
 }
