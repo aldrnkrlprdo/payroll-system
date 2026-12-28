@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Overlaps the Transport entry from 2026-10-01 (ongoing). Set an Until Date on it first.",
+    "details": [
+      {
+        "path": "startDate",
+        "message": "Overlaps the Transport entry from 2026-10-01 (ongoing). Set an Until Date on it first."
+      }
+    ]
+  }
+}

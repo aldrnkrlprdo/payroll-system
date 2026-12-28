@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Before the loan's From Date (2026-10-16)",
+    "details": [
+      {
+        "path": "endDate",
+        "message": "Before the loan's From Date (2026-10-16)"
+      }
+    ]
+  }
+}

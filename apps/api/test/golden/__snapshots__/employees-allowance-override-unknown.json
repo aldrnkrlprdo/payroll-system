@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Rice is not an allowance in Settings",
+    "details": [
+      {
+        "path": "name",
+        "message": "Rice is not an allowance in Settings"
+      }
+    ]
+  }
+}

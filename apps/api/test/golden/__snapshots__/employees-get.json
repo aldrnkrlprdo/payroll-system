@@ -1,0 +1,57 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 9,
+    "employeeNo": "T-100",
+    "lastName": "DELA CRUZ",
+    "firstName": "PEDRO",
+    "middleName": "REYES",
+    "suffix": null,
+    "fullName": "DELA CRUZ, PEDRO R.",
+    "taxStatus": null,
+    "maritalStatus": null,
+    "dateOfBirth": null,
+    "bankAccount": null,
+    "tin": "123456789",
+    "sssNo": "3412345678",
+    "philhealthNo": "123456789012",
+    "pagibigNo": "123456789012",
+    "sensitiveMasked": false,
+    "licenseNo": null,
+    "licenseExpiry": null,
+    "dateHired": "2026-10-01",
+    "position": {
+      "id": 2,
+      "code": "SECURITY_GUARD",
+      "name": "Security Guard"
+    },
+    "status": "ACTIVE",
+    "statusEffectiveDate": null,
+    "payFrequency": "SEMI_MONTHLY",
+    "group": "GUARD",
+    "vlCredits": null,
+    "slCredits": null,
+    "contractualDeductions": [],
+    "detachment": {
+      "id": 2,
+      "name": "DEMO POST TAGUIG",
+      "buCode": "D002",
+      "client": {
+        "id": 1,
+        "code": "DEMO",
+        "name": "Demo Client (test data)"
+      },
+      "since": "2026-10-01"
+    },
+    "rate": {
+      "rateType": "AREA_MINIMUM",
+      "dailyRate": null,
+      "monthlyRate": null,
+      "since": "2026-10-01"
+    },
+    "updatedAt": "<datetime>"
+  }
+}

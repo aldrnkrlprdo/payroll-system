@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Please check the highlighted fields",
+    "details": [
+      {
+        "path": "sort",
+        "message": "Invalid option: expected one of \"name\"|\"employeeNo\"|\"position\"|\"detachment\"|\"dateHired\"|\"status\""
+      }
+    ]
+  }
+}

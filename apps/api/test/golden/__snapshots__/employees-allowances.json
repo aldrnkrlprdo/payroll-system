@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 2,
+      "employeeId": 9,
+      "mode": "EXCLUDE",
+      "name": "Cash bond",
+      "kind": "DEDUCTION",
+      "amount": null,
+      "basis": null,
+      "taxable": false,
+      "startDate": "2026-10-01",
+      "endDate": "2026-12-31",
+      "notes": null
+    },
+    {
+      "id": 3,
+      "employeeId": 9,
+      "mode": "OVERRIDE",
+      "name": "SSS",
+      "kind": "DEDUCTION",
+      "amount": "100.00",
+      "basis": "PER_CUTOFF",
+      "taxable": false,
+      "startDate": "2026-10-01",
+      "endDate": null,
+      "notes": null
+    },
+    {
+      "id": 1,
+      "employeeId": 9,
+      "mode": "ADD",
+      "name": "Transport",
+      "kind": "EARNING",
+      "amount": "45.00",
+      "basis": "PER_DAY",
+      "taxable": false,
+      "startDate": "2026-10-01",
+      "endDate": "2026-12-31",
+      "notes": null
+    }
+  ]
+}

@@ -126,3 +126,17 @@ export async function expectGolden(client: Client, name: string, method: InjectO
 export async function expectValue(name: string, value: unknown) {
   await expect(JSON.stringify(normalize(value), null, 2) + '\n').toMatchFileSnapshot(`./__snapshots__/${name}.json`);
 }
+
+export const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+
+/** Appends a row to a template sheet, by column header. */
+export function addSheetRow(ws: ExcelJS.Worksheet, cells: Record<string, string | number>) {
+  const headers = (ws.getRow(1).values as unknown[]).map((v) => String(v ?? ''));
+  const row = ws.getRow(ws.actualRowCount + 1);
+  for (const [header, value] of Object.entries(cells)) {
+    const col = headers.indexOf(header);
+    if (col < 1) throw new Error(`No column "${header}" on ${ws.name}: ${headers.join(', ')}`);
+    row.getCell(col).value = value;
+  }
+  row.commit();
+}

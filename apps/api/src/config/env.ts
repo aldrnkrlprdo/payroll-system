@@ -15,6 +15,8 @@ const Env = z.object({
    * log) are read from X-Forwarded-For only through that many hops; 0 trusts no proxy header.
    */
   TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  /** Requests one client may make per minute; routes such as login set a much lower limit of their own. */
+  RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(300),
   DATABASE_URL: z.string().min(1),
   SESSION_IDLE_MINUTES: z.coerce.number().int().positive().default(30),
   FIELD_ENCRYPTION_KEY: z

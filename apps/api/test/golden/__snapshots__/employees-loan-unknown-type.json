@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Housing loan is not a SSS loan type in Settings",
+    "details": [
+      {
+        "path": "type",
+        "message": "Housing loan is not a SSS loan type in Settings"
+      }
+    ]
+  }
+}

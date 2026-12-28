@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "A record with the same employee_no already exists"
+  }
+}

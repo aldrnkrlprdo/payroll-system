@@ -26,6 +26,8 @@ beforeAll(async () => {
     APP_URL: 'http://localhost:5180',
     DATABASE_URL: url,
     FIELD_ENCRYPTION_KEY: process.env.FIELD_ENCRYPTION_KEY ?? 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=',
+    // The suite makes far more requests a minute than a person; login keeps its own limit.
+    RATE_LIMIT_PER_MINUTE: '100000',
     LOCAL_STORAGE_DIR: process.env.GOLDEN_STORAGE_DIR ?? './storage-golden',
   });
   const { buildApp } = await import('../../src/app.js');

@@ -1,0 +1,37 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "committed": false,
+    "counts": {
+      "create": 2,
+      "update": 0,
+      "unchanged": 0,
+      "errors": 1
+    },
+    "rows": [
+      {
+        "row": 2,
+        "action": "create",
+        "name": "BULK, ANA",
+        "key": "T-200",
+        "changes": [],
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "row": 3,
+        "action": "create",
+        "name": "BULK, BEN",
+        "key": "T-201",
+        "changes": [],
+        "errors": [
+          "Position: \"Astronaut\" is not a position"
+        ],
+        "warnings": []
+      }
+    ]
+  }
+}

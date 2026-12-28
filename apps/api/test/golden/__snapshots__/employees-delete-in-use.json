@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "SANTOS, JUAN has DTR entries, leave or attendance records, payroll records and billing records, so it can't be deleted. Set their status to Resigned or Terminated instead."
+  }
+}

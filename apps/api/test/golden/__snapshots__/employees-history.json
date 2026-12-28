@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "rates": [
+      {
+        "rateType": "MONTHLY",
+        "dailyRate": null,
+        "monthlyRate": "25000.00",
+        "effectiveFrom": "2026-12-01",
+        "effectiveTo": null
+      },
+      {
+        "rateType": "AREA_MINIMUM",
+        "dailyRate": null,
+        "monthlyRate": null,
+        "effectiveFrom": "2026-10-01",
+        "effectiveTo": "2026-11-30"
+      }
+    ],
+    "assignments": [
+      {
+        "detachment": "DEMO POST TAGUIG",
+        "client": "DEMO",
+        "startDate": "2026-10-01",
+        "endDate": "2026-11-30"
+      }
+    ]
+  }
+}

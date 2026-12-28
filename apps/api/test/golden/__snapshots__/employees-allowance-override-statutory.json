@@ -1,0 +1,19 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 3,
+    "employeeId": 9,
+    "mode": "OVERRIDE",
+    "name": "SSS",
+    "kind": "DEDUCTION",
+    "amount": "100.00",
+    "basis": "PER_CUTOFF",
+    "taxable": false,
+    "startDate": "2026-10-01",
+    "endDate": null,
+    "notes": null
+  }
+}

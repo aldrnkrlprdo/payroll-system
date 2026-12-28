@@ -8,6 +8,8 @@ const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 export interface SecurityOptions {
   /** The web app's URL. Unsafe requests from any other origin are refused. */
   appUrl: string;
+  /** Requests one client may make per minute. */
+  rateLimitPerMinute: number;
 }
 
 type RequestLike = Pick<FastifyRequest, 'method' | 'headers'>;
@@ -37,7 +39,7 @@ export function isCrossSiteRequest(req: RequestLike, appOrigin: string): boolean
 }
 
 /** Security headers, a global rate limit, CSRF origin checks and no caching of API responses. */
-export async function registerSecurity(app: FastifyInstance, { appUrl }: SecurityOptions) {
+export async function registerSecurity(app: FastifyInstance, { appUrl, rateLimitPerMinute }: SecurityOptions) {
   const appOrigin = new URL(appUrl).origin;
 
   // The API returns JSON and file downloads, never pages: lock everything down.
@@ -47,7 +49,7 @@ export async function registerSecurity(app: FastifyInstance, { appUrl }: Securit
   });
 
   // Generous for normal use; routes such as login set a much lower limit of their own.
-  await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
+  await app.register(rateLimit, { global: true, max: rateLimitPerMinute, timeWindow: '1 minute' });
 
   // Runs before the session is loaded, so a refusal reveals nothing about sessions or records.
   app.addHook('onRequest', async (req, reply) => {

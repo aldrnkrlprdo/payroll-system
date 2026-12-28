@@ -1,0 +1,19 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 1,
+    "employeeId": 9,
+    "mode": "ADD",
+    "name": "Transport",
+    "kind": "EARNING",
+    "amount": "45.00",
+    "basis": "PER_DAY",
+    "taxable": false,
+    "startDate": "2026-10-01",
+    "endDate": "2026-12-31",
+    "notes": null
+  }
+}

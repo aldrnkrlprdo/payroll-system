@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Cash bond is an allowance in Settings: override it or leave it out instead",
+    "details": [
+      {
+        "path": "name",
+        "message": "Cash bond is an allowance in Settings: override it or leave it out instead"
+      }
+    ]
+  }
+}

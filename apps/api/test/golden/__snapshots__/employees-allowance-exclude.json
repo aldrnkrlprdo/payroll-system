@@ -1,0 +1,19 @@
+{
+  "status": 201,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 2,
+    "employeeId": 9,
+    "mode": "EXCLUDE",
+    "name": "Cash bond",
+    "kind": "DEDUCTION",
+    "amount": null,
+    "basis": null,
+    "taxable": false,
+    "startDate": "2026-10-01",
+    "endDate": "2026-12-31",
+    "notes": null
+  }
+}

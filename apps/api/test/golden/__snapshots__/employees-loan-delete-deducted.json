@@ -1,0 +1,9 @@
+{
+  "status": 409,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "This SSS Salary loan has payroll deductions, so it can't be deleted. Deactivate it first."
+  }
+}

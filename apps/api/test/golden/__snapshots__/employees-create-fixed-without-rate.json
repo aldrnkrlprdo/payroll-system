@@ -1,0 +1,15 @@
+{
+  "status": 400,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "message": "Enter the daily rate",
+    "details": [
+      {
+        "path": "dailyRate",
+        "message": "Required for this rate"
+      }
+    ]
+  }
+}

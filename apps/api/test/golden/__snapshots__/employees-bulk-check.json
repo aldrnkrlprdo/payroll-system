@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "headers": {
+    "content-type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "committed": false,
+    "counts": {
+      "create": 1,
+      "update": 1,
+      "unchanged": 0,
+      "errors": 0
+    },
+    "rows": [
+      {
+        "row": 2,
+        "action": "create",
+        "name": "BULK, ANA",
+        "key": "T-200",
+        "changes": [],
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "row": 3,
+        "action": "update",
+        "name": "DELA CRUZ, PEDRO",
+        "key": "T-100",
+        "changes": [
+          "Status",
+          "Status effective date"
+        ],
+        "errors": [],
+        "warnings": []
+      }
+    ]
+  }
+}

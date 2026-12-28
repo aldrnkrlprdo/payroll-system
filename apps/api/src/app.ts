@@ -22,7 +22,7 @@ export async function buildApp() {
   });
 
   registerErrorHandler(app);
-  await registerSecurity(app, { appUrl: config.APP_URL });
+  await registerSecurity(app, { appUrl: config.APP_URL, rateLimitPerMinute: config.RATE_LIMIT_PER_MINUTE });
   await app.register(cookie);
   // One spreadsheet or attachment per upload; 10 MB is far above a cut-off's DTR.
   await app.register(multipart, { limits: { fileSize: 10 * 1024 * 1024, files: 1 } });

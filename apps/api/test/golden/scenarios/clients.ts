@@ -1,20 +1,6 @@
 import ExcelJS from 'exceljs';
-import { expectRecorded } from '../harness.js';
+import { addSheetRow as addRow, expectRecorded, XLSX } from '../harness.js';
 import type { ScenarioContext } from '../scenarios.js';
-
-const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
-
-/** Appends a row to a template sheet, by column header. */
-function addRow(ws: ExcelJS.Worksheet, cells: Record<string, string | number>) {
-  const headers = (ws.getRow(1).values as unknown[]).map((v) => String(v ?? ''));
-  const row = ws.getRow(ws.actualRowCount + 1);
-  for (const [header, value] of Object.entries(cells)) {
-    const col = headers.indexOf(header);
-    if (col < 1) throw new Error(`No column "${header}" on ${ws.name}: ${headers.join(', ')}`);
-    row.getCell(col).value = value;
-  }
-  row.commit();
-}
 
 /** Clients and detachments (with their approver rules), billing and add-on rates, and the bulk upload. */
 export async function clientsScenario({ admin, ids, expectGolden }: ScenarioContext) {
