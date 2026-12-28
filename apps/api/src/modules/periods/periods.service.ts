@@ -35,7 +35,7 @@ export function createPeriodsService(deps: PeriodsServiceDeps) {
 
   /** What still blocks or follows each step, for the period checklist and the lock check. */
   async function checklist(periodId: number, tx: Db = db) {
-    const { dtr, pendingImports, expenses, pendingLeave, run, statements } = await repo.checklistCounts(tx, periodId);
+    const { dtr, pendingImports, expenses, pendingLeave, run, statements, payslipsStored } = await repo.checklistCounts(tx, periodId);
     const count = <T extends { _count: number; status: string }>(groups: T[], value: string) => groups.find((g) => g.status === value)?._count ?? 0;
     // DTR counts are employees, as on the DTR review page: pending = any shift still to review,
     // approved = fully reviewed with at least one approved shift, rejected = any rejected shift.
@@ -47,7 +47,7 @@ export function createPeriodsService(deps: PeriodsServiceDeps) {
       uncommittedImports: pendingImports,
       expenses: { filed: count(expenses, 'FILED'), approved: count(expenses, 'APPROVED'), paid: count(expenses, 'PAID') },
       pendingLeave,
-      payroll: run ? { runId: run.id, status: run.status, computedAt: run.computedAt, lines: run._count.lines } : null,
+      payroll: run ? { runId: run.id, status: run.status, computedAt: run.computedAt, lines: run._count.lines, payslipsStored } : null,
       statements: { draft: count(statements, 'DRAFT'), issued: count(statements, 'ISSUED') },
     };
   }

@@ -10,16 +10,30 @@ export interface SecurityOptions {
   appUrl: string;
 }
 
+type RequestLike = Pick<FastifyRequest, 'method' | 'headers'>;
+
 /**
- * Refuses state-changing requests that a browser sent from another site (CSRF). The session cookie
- * is already SameSite=Strict; this is the second layer, as OWASP recommends. Requests without
- * Origin or Sec-Fetch-Site headers are not from a browser page, so they carry no ambient cookie risk.
+ * Fetch Metadata resource isolation: a request another site triggered is refused, unless it is a
+ * plain link navigation. Browsers send Sec-Fetch-Site on every request; clients without it
+ * (curl, scripts) carry no ambient cookies, so they pass.
  */
-export function isCrossSiteRequest(req: Pick<FastifyRequest, 'method' | 'headers'>, appOrigin: string): boolean {
+function isCrossSiteFetch(req: RequestLike): boolean {
+  if (req.headers['sec-fetch-site'] !== 'cross-site') return false;
+  const navigation = req.method === 'GET' && req.headers['sec-fetch-mode'] === 'navigate';
+  const embedded = ['object', 'embed'].includes(String(req.headers['sec-fetch-dest']));
+  return !navigation || embedded;
+}
+
+/**
+ * Refuses requests another site made a browser send (CSRF and cross-site reads). The session
+ * cookie is already SameSite=Strict; these checks are the second layer. State-changing requests
+ * must also come from the app's own origin when the browser names one.
+ */
+export function isCrossSiteRequest(req: RequestLike, appOrigin: string): boolean {
+  if (isCrossSiteFetch(req)) return true;
   if (!UNSAFE_METHODS.has(req.method)) return false;
   const origin = req.headers.origin;
-  if (origin) return origin !== appOrigin;
-  return req.headers['sec-fetch-site'] === 'cross-site';
+  return origin !== undefined && origin !== appOrigin;
 }
 
 /** Security headers, a global rate limit, CSRF origin checks and no caching of API responses. */
@@ -35,7 +49,9 @@ export async function registerSecurity(app: FastifyInstance, { appUrl }: Securit
   // Generous for normal use; routes such as login set a much lower limit of their own.
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
 
-  app.addHook('onRequest', async (req) => {
+  // Runs before the session is loaded, so a refusal reveals nothing about sessions or records.
+  app.addHook('onRequest', async (req, reply) => {
+    reply.header('vary', 'Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site');
     if (isCrossSiteRequest(req, appOrigin)) throw new HttpError(403, 'Cross-site request refused');
   });
 

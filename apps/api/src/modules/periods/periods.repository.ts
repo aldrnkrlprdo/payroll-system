@@ -74,7 +74,8 @@ export const periodsRepository = {
       db.payrollRun.findFirst({ where: { periodId }, orderBy: { computedAt: 'desc' }, include: { _count: { select: { lines: true } } } }),
       db.billingStatement.groupBy({ by: ['status'], where: { periodId }, _count: true }),
     ]);
-    return { dtr, pendingImports, expenses, pendingLeave, run, statements };
+    const payslipsStored = run ? await db.payslip.count({ where: { line: { runId: run.id } } }) : 0;
+    return { dtr, pendingImports, expenses, pendingLeave, run, statements, payslipsStored };
   },
 
   countDraftRuns: (db: Db, periodId: number) => db.payrollRun.count({ where: { periodId, status: 'DRAFT' } }),

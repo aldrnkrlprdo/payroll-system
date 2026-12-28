@@ -37,31 +37,36 @@ function Step({ title, children, to, link }: { title: string; children: ReactNod
   );
 }
 
-/** Finalizing succeeded but the payslip job could not be queued: offer to queue it again. */
-function warnPayslipsNotQueued(runId: number) {
-  const id = `payslips-${runId}`;
-  const retry = () =>
-    post(`/payroll/runs/${runId}/payslips`).then(
-      () => {
-        notifications.hide(id);
-        notifications.show({ color: 'green', message: 'Payslip generation queued.' });
-      },
-      notifyError,
-    );
-  notifications.show({
-    id,
-    color: 'yellow',
-    autoClose: false,
-    title: 'Payslips not generated yet',
-    message: (
-      <Stack gap="xs">
-        <Text size="sm">The period is finalized, but the payslip job could not be queued.</Text>
-        <Button size="xs" variant="light" onClick={retry}>
-          Queue payslips again
-        </Button>
-      </Stack>
-    ),
+/**
+ * A finalized period whose payslips are not all stored yet. Shown inline (not only as a toast) so the
+ * problem and the action to fix it stay on the page until the payslips exist.
+ */
+function MissingPayslips({ periodId, runId, stored, expected, canQueue }: { periodId: number; runId: number; stored: number; expected: number; canQueue: boolean }) {
+  const queryClient = useQueryClient();
+  const queue = useMutation({
+    mutationFn: () => post(`/payroll/runs/${runId}/payslips`),
+    onSuccess: () => {
+      notifySaved('Payslip generation queued. Refresh in a minute to see them.');
+      queryClient.invalidateQueries({ queryKey: ['period-checklist', periodId] });
+    },
+    onError: notifyError,
   });
+  return (
+    <Alert color="yellow" title="Payslips not all stored" mt="sm">
+      <Stack gap="xs">
+        <Text size="sm">
+          {stored} of {expected} payslips are stored. Generation may still be running, or the background job could not be queued.
+        </Text>
+        {canQueue && (
+          <Group>
+            <Button size="xs" variant="light" loading={queue.isPending} onClick={() => queue.mutate()}>
+              Queue payslips
+            </Button>
+          </Group>
+        )}
+      </Stack>
+    </Alert>
+  );
 }
 
 function Checklist({ period }: { period: Period }) {
@@ -75,7 +80,10 @@ function Checklist({ period }: { period: Period }) {
       queryClient.invalidateQueries({ queryKey: ['period-checklist', period.id] });
       queryClient.invalidateQueries({ queryKey: ['payroll-run'] });
       notifications.show({ color: 'green', message: `Period ${period.code} is now ${r.status.toLowerCase()}.` });
-      if (r.payslipsQueued === false && r.runId) warnPayslipsNotQueued(r.runId);
+      if (r.payslipsQueued === false) {
+        // The checklist shows the lasting notice and the "Queue payslips" action; this only announces it.
+        notifications.show({ color: 'yellow', autoClose: false, title: 'Payslips not generated yet', message: 'The payslip job could not be queued. See the period checklist to queue it again.' });
+      }
     },
     onError: (err) => notifications.show({ color: 'red', title: 'Not done', message: err instanceof Error ? err.message : 'Something went wrong' }),
   });
@@ -209,6 +217,15 @@ function Checklist({ period }: { period: Period }) {
         <Text size="sm" c="dimmed">
           Finalized {dateTime(period.finalizedAt)}. Corrections go in as payroll adjustments in an open period.
         </Text>
+      )}
+      {period.status === 'FINALIZED' && c?.payroll?.status === 'FINAL' && c.payroll.payslipsStored < c.payroll.lines && (
+        <MissingPayslips
+          periodId={period.id}
+          runId={c.payroll.runId}
+          stored={c.payroll.payslipsStored}
+          expected={c.payroll.lines}
+          canQueue={can('payroll.compute')}
+        />
       )}
     </Paper>
   );

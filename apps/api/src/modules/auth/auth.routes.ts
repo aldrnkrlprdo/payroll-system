@@ -21,6 +21,8 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
   app.post('/auth/logout', async (req, reply) => {
     await auth.recordLogout(req, req.user);
     await destroySession(req, reply);
+    // Wipe anything the browser kept for this origin: cookies, storage and cached responses.
+    reply.header('clear-site-data', '"cookies", "storage", "cache"');
     return { ok: true };
   });
 

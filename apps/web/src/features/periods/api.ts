@@ -22,7 +22,7 @@ export interface PeriodChecklist {
   uncommittedImports: number;
   expenses: { filed: number; approved: number; paid: number };
   pendingLeave: number;
-  payroll: { runId: number; status: 'DRAFT' | 'FINAL'; computedAt: string; lines: number } | null;
+  payroll: { runId: number; status: 'DRAFT' | 'FINAL'; computedAt: string; lines: number; payslipsStored: number } | null;
   statements: { draft: number; issued: number };
 }
 

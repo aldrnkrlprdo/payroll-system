@@ -5,8 +5,14 @@ const APP = 'https://payroll.example.com';
 const req = (method: string, headers: Record<string, string> = {}) => ({ method, headers });
 
 describe('isCrossSiteRequest', () => {
-  it('allows reads from anywhere', () => {
-    expect(isCrossSiteRequest(req('GET', { origin: 'https://evil.example' }), APP)).toBe(false);
+  it('allows same-origin reads and plain link navigations from other sites', () => {
+    expect(isCrossSiteRequest(req('GET', { 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors' }), APP)).toBe(false);
+    expect(isCrossSiteRequest(req('GET', { 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document' }), APP)).toBe(false);
+  });
+
+  it('refuses reads another site triggers with fetch or embeds', () => {
+    expect(isCrossSiteRequest(req('GET', { 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'cors' }), APP)).toBe(true);
+    expect(isCrossSiteRequest(req('GET', { 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'embed' }), APP)).toBe(true);
   });
 
   it('allows changes from the app origin', () => {

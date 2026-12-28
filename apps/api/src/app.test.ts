@@ -50,6 +50,18 @@ describe('HTTP pipeline', () => {
     expect(res.statusCode).toBe(403);
   });
 
+  it('refuses cross-site reads before checking the session', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/users', headers: { 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'cors' } });
+    expect(res.statusCode).toBe(403);
+    expect(res.headers.vary).toContain('Sec-Fetch-Site');
+  });
+
+  it('clears site data on logout', async () => {
+    const res = await app.inject({ method: 'POST', url: '/api/auth/logout', headers: { origin: APP_URL } });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['clear-site-data']).toBe('"cookies", "storage", "cache"');
+  });
+
   it('rejects invalid input with field details before touching the database', async () => {
     const res = await app.inject({ method: 'POST', url: '/api/auth/login', headers: { origin: APP_URL }, payload: {} });
     expect(res.statusCode).toBe(400);

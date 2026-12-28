@@ -8,7 +8,7 @@ type Status = 'OPEN' | 'LOCKED' | 'FINALIZED';
 function setup(status: Status, repo: Partial<Record<keyof PeriodsRepository, unknown>> = {}, deps: Partial<PeriodsServiceDeps> = {}) {
   const tx = { auditLog: { create: vi.fn() } } as unknown as Db;
   const fakeRepo = {
-    checklistCounts: vi.fn(async () => ({ dtr: [], pendingImports: 0, expenses: [], pendingLeave: 0, run: null, statements: [] })),
+    checklistCounts: vi.fn(async () => ({ dtr: [], pendingImports: 0, expenses: [], pendingLeave: 0, run: null, statements: [], payslipsStored: 0 })),
     setStatus: vi.fn(),
     latestDraftRun: vi.fn(async () => ({ id: 7 })),
     finalizeRun: vi.fn(async () => ({ expensesPaid: 2 })),
@@ -40,7 +40,7 @@ describe('periods service', () => {
 
   it('refuses to lock while DTR is pending review', async () => {
     const { service, repo } = setup('OPEN', {
-      checklistCounts: vi.fn(async () => ({ dtr: [{ employeeId: 3, status: 'PENDING' }], pendingImports: 0, expenses: [], pendingLeave: 0, run: null, statements: [] })),
+      checklistCounts: vi.fn(async () => ({ dtr: [{ employeeId: 3, status: 'PENDING' }], pendingImports: 0, expenses: [], pendingLeave: 0, run: null, statements: [], payslipsStored: 0 })),
     });
     await expect(service.lock(actor, 1)).rejects.toThrow('1 employees have DTR entries pending review');
     expect(repo.setStatus).not.toHaveBeenCalled();

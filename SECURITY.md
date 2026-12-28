@@ -17,9 +17,11 @@ Please do not open a public issue. Use GitHub's **private vulnerability reportin
 - DTR access is further limited to the posts a user is assigned to (`modules/dtr/dtr.scope.ts`).
 - The web app hides what a role cannot use, but the API is the boundary.
 
-### Cross-site request forgery
+### Cross-site requests
 - `SameSite=Strict` session cookie.
-- State-changing requests from an origin other than `APP_URL` are refused (`Origin`, falling back to `Sec-Fetch-Site`).
+- Fetch Metadata isolation: any request another site makes a browser send (`Sec-Fetch-Site: cross-site`) is refused before the session is loaded, except plain link navigations. Responses carry `Vary: Sec-Fetch-*`.
+- State-changing requests that name an origin other than `APP_URL` are refused.
+- Logout sends `Clear-Site-Data: "cookies", "storage", "cache"`.
 
 ### Data protection
 - Government IDs and bank account numbers are encrypted with AES-256-GCM (`FIELD_ENCRYPTION_KEY`) and masked in responses unless the role may see them.
@@ -34,7 +36,8 @@ Please do not open a public issue. Use GitHub's **private vulnerability reportin
 
 ### Transport and headers
 - API: helmet with `default-src 'none'`, `frame-ancestors 'none'` and same-origin resource policy.
-- Web (nginx): CSP, HSTS, `X-Frame-Options: DENY`, Referrer-Policy and Permissions-Policy.
+- Web (nginx): CSP with `script-src 'self'`, `object-src 'none'`, `base-uri 'none'` and `frame-ancestors 'none'`; a report-only Trusted Types trial (`require-trusted-types-for 'script'`) to enforce once a release shows no violations; COOP `same-origin-allow-popups`; CORP `same-origin`; `X-Frame-Options: DENY`; Referrer-Policy; Permissions-Policy.
+- HSTS starts at `max-age=300`. Raise it to a year in `deploy/security-headers.conf` once HTTPS is confirmed everywhere.
 - `X-Forwarded-For` is trusted only through `TRUST_PROXY` hops, so clients cannot spoof their IP to get around rate limits or falsify the audit log.
 
 ## Operating it safely
