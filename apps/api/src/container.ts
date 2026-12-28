@@ -20,6 +20,8 @@ import { createPaymentsService } from './modules/payments/payments.service.js';
 import { computePayrollRun } from './modules/payroll/payroll.compute.js';
 import { payrollRepository } from './modules/payroll/payroll.repository.js';
 import { createPayrollService } from './modules/payroll/payroll.service.js';
+import { createDashboardService } from './modules/reports/dashboard.service.js';
+import { createReportsService } from './modules/reports/reports.service.js';
 import { createClientImport } from './modules/clients/clients.import.js';
 import { clientsRepository } from './modules/clients/clients.repository.js';
 import { createClientsService } from './modules/clients/clients.service.js';
@@ -51,6 +53,9 @@ const payslips = createPayslipsService({
   sssPartsOf,
   queueStore: (runId) => enqueue(QUEUES.payslips, { runId }),
 });
+
+const payments = createPaymentsService({ db: prisma, repo: paymentsRepository, transaction: inTransaction, storage: fileStorage, getSettings });
+const payroll = createPayrollService({ db: prisma, repo: payrollRepository, transaction: inTransaction, compute: computePayrollRun, sssPartsOf, payslips });
 
 export const container = {
   storage: fileStorage,
@@ -87,9 +92,11 @@ export const container = {
   clientImport: createClientImport({ db: prisma, transaction: inTransaction }),
   history: createHistoryService({ db: prisma, repo: historyRepository }),
   billing: createBillingService({ db: prisma, repo: billingRepository, transaction: inTransaction, getSettings }),
-  payments: createPaymentsService({ db: prisma, repo: paymentsRepository, transaction: inTransaction, storage: fileStorage, getSettings }),
+  payments,
   payslips,
-  payroll: createPayrollService({ db: prisma, repo: payrollRepository, transaction: inTransaction, compute: computePayrollRun, sssPartsOf, payslips }),
+  payroll,
+  reports: createReportsService({ db: prisma, getSettings, loadRun: payroll.loadRun }),
+  dashboard: createDashboardService({ db: prisma, getSettings, receivables: payments.receivables }),
   expenses: createExpensesService({ db: prisma, repo: expensesRepository, transaction: inTransaction, storage: fileStorage }),
   attendance: createAttendanceService({ db: prisma, repo: attendanceRepository, transaction: inTransaction, getSettings }),
 };

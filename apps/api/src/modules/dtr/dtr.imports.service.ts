@@ -5,7 +5,7 @@ import type { Db, Transaction } from '../../infrastructure/database/prisma.js';
 import { audit, type AuditActor } from '../../core/audit/audit.js';
 import { assertInScope, withinScope } from './dtr.scope.js';
 import { isoDate, toDate } from '../../shared/format.js';
-import { badRequest, conflict, idParam, notFound } from '../../core/http/index.js';
+import { badRequest, conflict, notFound } from '../../core/http/index.js';
 import { assertPeriodOpen } from '../../shared/period-status.js';
 import type { getSettings as GetSettings } from '../../shared/settings.js';
 import { getSettings as settingsOf } from '../../shared/settings.js';
