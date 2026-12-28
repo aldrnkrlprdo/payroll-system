@@ -26,7 +26,7 @@ import {
   type ValidatedRow,
   type ValidationContext,
 } from './dtr.service.js';
-import { leaveIsPaid } from '../attendance/leave.service.js';
+import { leaveIsPaid } from '../attendance/leave.rules.js';
 import { idKey, nameKey } from './dtr.names.js';
 import { readDtrWorkbook, SheetError, type ParsedSheet, type ReadOptions, type ShiftStarts } from './dtr.sheet.js';
 import { buildReport, buildSummaryReport, buildTemplate, buildZenHoursReport, buildZenHoursTemplate } from './dtr.workbooks.js';

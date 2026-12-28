@@ -11,7 +11,7 @@ import { badRequest, conflict, HttpError, idParam, notFound } from '../../core/h
 import { assertNotOwnEntries, isOwnEntry, type Decider } from '../../shared/own-entry.js';
 import { assertPeriodOpen } from '../../shared/period-status.js';
 import { getSettings } from '../../shared/settings.js';
-import { leaveIsPaid } from '../attendance/leave.service.js';
+import { leaveIsPaid } from '../attendance/leave.rules.js';
 import { fullName } from '../employees/employees.service.js';
 import { absoluteSpan, entryHours, loadHolidays, shiftOf } from './dtr.service.js';
 import { recalculateEntries } from './dtr.recalculate.js';
